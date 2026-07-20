@@ -9,7 +9,6 @@ export function JsonLdSchema() {
     image: `${baseURL}/images/avatar.png`,
     jobTitle: "Full-Stack Developer",
     email: person.email,
-    telephone: "",
     sameAs: [
       "https://github.com/KathiravanBCS",
       "https://www.linkedin.com/in/kathiravan-vittobha-182569317/",

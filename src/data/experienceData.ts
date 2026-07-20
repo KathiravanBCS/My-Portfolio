@@ -52,8 +52,8 @@ export const experienceData: Experience[] = [
     iconType: "code",
     technologies: ["React", "TypeScript", "HTML", "CSS", "JavaScript"],
     logo: "/images/avatar.png",
-    certificate: "/assets/softtechasharam certificate.jpg",
-    certificatePreview: "/assets/softtechasharam certificate.jpg",
+    certificate: "/assets/softtechasharam certificate.jpeg",
+    certificatePreview: "/assets/softtechasharam certificate.jpeg",
     left: true,
   },
   {
@@ -66,6 +66,8 @@ export const experienceData: Experience[] = [
     iconType: "academic",
     technologies: ["Computer Science", "Programming", "Data Structures", "Web Development"],
     logo: "/images/avatar.png",
+    certificate: "/assets/BSc Computer Science certificate.jpeg",
+    certificatePreview: "/assets/BSc Computer Science certificate.jpeg",
     left: false,
   },
   {

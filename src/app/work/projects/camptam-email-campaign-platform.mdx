@@ -1,0 +1,305 @@
+---
+title: "CampTam: Email Campaign & Unified Inbox Platform for the Tamil Market"
+publishedAt: "2026-05-09"
+summary: "Built a full-stack email marketing platform that sends campaigns with provider failover, syncs Gmail + Outlook into one inbox, classifies mail with AI, and streams 500+ messages progressively via NDJSON. Purpose-built for Tamil Nadu SMBs and the Tamil diaspora."
+color: "from-orange-600 to-rose-600"
+images:
+  - "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1557200134-90327ee9fafa?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&fit=crop"
+challenges:
+  - "Designing a send pipeline that survives free-tier rate limits by auto-failing over from Resend to Brevo mid-campaign without duplicating or dropping recipients"
+  - "Rendering 500+ inbox messages without a blocking request — solved with NDJSON streaming over ReadableStream plus a virtualized list"
+  - "Making AI classification safe and affordable: prompt-injection gating, PII scrubbing, and Groq-to-OpenRouter failover so the free tier carries most of the load"
+  - "Keeping Tamil Unicode intact end to end — through the editor, the database, the send providers, and Windows-based build tooling that silently corrupts UTF-8"
+  - "Migrating a live codebase across Next.js 14 → 16, Pages Router → App Router, and MUI v5 → v9 in incremental phases without a feature freeze"
+team:
+  - name: "Kathiravan V"
+    role: "Full-Stack Developer & Architect"
+    avatar: "/images/avatar.png"
+    linkedIn: "https://linkedin.com/in/kathiravan"
+---
+
+## Project Overview
+
+CampTam is an email campaign and inbox platform built for a market that mainstream tools ignore: Tamil Nadu SMBs, the Tamil diaspora, and Indian small businesses that need to run marketing email in Tamil without fighting broken fonts, unaffordable per-contact pricing, or English-only interfaces.
+
+It does three jobs in one application — **send** marketing campaigns with delivery tracking, **receive** mail from Gmail and Outlook in a single unified inbox, and **understand** that mail through AI classification that ranks priority, action category, and risk.
+
+## Business Problem Statement
+
+### Pain Point 1: Tamil renders badly everywhere
+Most email tools treat Tamil as an afterthought. Subject lines break in list views, festival greetings arrive as mojibake, and template editors strip the Unicode on paste.
+
+### Pain Point 2: Pricing built for Western SaaS
+Per-contact pricing designed for US markets prices out a Coimbatore textile business with 8,000 customers. Free tiers exist but each provider caps out fast.
+
+### Pain Point 3: Inbox and outbox live in different tools
+Small business owners send campaigns from one tool and answer replies in Gmail. Nothing connects a reply back to the campaign that caused it.
+
+### Pain Point 4: No triage at volume
+A campaign to 5,000 contacts generates hundreds of replies — order enquiries, complaints, and unsubscribes all in one undifferentiated list.
+
+## Solution Architecture
+
+```
+┌──────────────────────────────────────────────────┐
+│  Next.js 16 App Router (Turbopack dev)           │
+│  Server Components → feature Client Components   │
+└────────────────────────┬─────────────────────────┘
+                         │
+┌────────────────────────▼─────────────────────────┐
+│  Route Handlers  /app/api/*/route.js             │
+│  withSession · Zod parseJsonBody · typed replies │
+└────────────────────────┬─────────────────────────┘
+                         │
+     ┌───────────────────┼───────────────────┐
+     │                   │                   │
+┌────▼──────┐   ┌────────▼────────┐   ┌──────▼──────┐
+│  Send     │   │  Inbox Sync     │   │  AI Layer   │
+│  Pipeline │   │  Gmail / Graph  │   │  classify   │
+└────┬──────┘   └────────┬────────┘   └──────┬──────┘
+     │                   │                   │
+┌────▼──────┐      ┌─────▼─────┐      ┌──────▼──────┐
+│Resend →   │      │  NDJSON   │      │  Groq →     │
+│Brevo      │      │  stream   │      │  OpenRouter │
+│(failover) │      └───────────┘      │  (failover) │
+└────┬──────┘                         └─────────────┘
+     │
+┌────▼──────────────────────────────────────────────┐
+│  PostgreSQL + Prisma 5  (BigInt IDs, Status FKs)  │
+└───────────────────────────────────────────────────┘
+```
+
+## Key Features
+
+### Campaign Builder
+- **WYSIWYG editor** built on Rooster JS, Microsoft's lightweight contentEditable engine
+- **Handlebars template tokens** — `{{firstName}}`, `{{city}}` merged per recipient at send time
+- **15+ festival templates** covering Pongal, Deepavali, Tamil New Year and more
+- **Custom HTML sanitizer** so pasted markup can't smuggle scripts into a send
+
+### Send with Failover
+- Resend as primary (100/day free), Brevo as automatic fallback (300/day free)
+- Per-recipient delivery rows, so a mid-campaign provider switch never double-sends
+- Scheduled sends flushed by a cron-style endpoint
+
+### Real-Time Delivery Tracking
+Provider webhooks land on `/api/webhooks/[provider]`, get signature-validated, and walk each recipient through `sent → delivered → opened → clicked`. Events are idempotent via a hash, because providers retry.
+
+### Unified Multi-Source Inbox
+Gmail (Google API) and Outlook (Microsoft Graph) normalize into a single `Email` table — one list, one search, one triage flow regardless of origin.
+
+### Smart Inbox with AI
+Groq's Llama 3.3 70B classifies each message for priority, action category, and risk, with OpenRouter as a paid fallback when the free tier is exhausted. Results stream in as NDJSON so 500 messages render progressively instead of blocking on one response.
+
+### Contact Management
+CSV-friendly import, groups and segmentation, and 13 regional Tamil city presets so a business can target Madurai separately from Chennai without building segments by hand.
+
+### Analytics
+Funnel chart, send-time heatmap, top recipient domains, conversion gauge, and AI-generated insights on campaign performance.
+
+## Technology Stack
+
+### Frontend
+```
+Framework      → Next.js 16 (App Router, Turbopack dev)
+UI             → MUI v9 + Emotion
+Charts / Grid  → @mui/x-charts + @mui/x-data-grid
+Server state   → TanStack Query v5
+Client state   → Zustand (theme, topbar)
+Editor         → Rooster JS
+Virtualization → @tanstack/react-virtual
+Typography     → Noto Sans Tamil fallback
+```
+
+### Backend
+```
+Runtime        → Node.js on Next.js Route Handlers
+Database       → PostgreSQL + Prisma 5
+Auth           → NextAuth v4 (Google, Azure AD, Credentials)
+Validation     → Zod on every API input
+HTTP client    → Axios wrapped in apiClient interceptors
+Streaming      → NDJSON over ReadableStream
+Templating     → Handlebars + custom sanitizer
+```
+
+### Email & AI
+```
+Send primary   → Resend
+Send fallback  → Brevo
+Inbox sources  → Google Gmail API, Microsoft Graph
+AI primary     → Groq (Llama 3.3 70B, free tier)
+AI fallback    → OpenRouter (Claude 3.5)
+AI safety      → injection gate, PII scrub, output validation
+```
+
+### Infrastructure
+```
+Hosting        → Vercel
+Database       → Render / Railway managed Postgres
+Webhook dev    → ngrok tunnel to localhost:3080
+CI             → GitHub Actions
+```
+
+## Implementation Details
+
+### Provider Failover
+
+The send pipeline treats providers as interchangeable adapters behind a single contract. A rate limit on the primary is a routing decision, not a failure.
+
+```js
+// lib/email/send/providers/provider-manager.js
+export async function sendWithFailover(payload) {
+  for (const adapter of [resendAdapter, brevoAdapter]) {
+    try {
+      const result = await adapter.send(payload);
+      await logDelivery(payload.recipientId, adapter.name, result);
+      return result;
+    } catch (err) {
+      if (!isRetryableOnNextProvider(err)) throw err;
+      await logProviderSwitch(adapter.name, err);
+    }
+  }
+  throw new Error("All providers exhausted");
+}
+```
+
+### NDJSON Streaming
+
+Route handlers return a live stream instead of a completed array, so the client paints the first message in milliseconds rather than waiting on the last one.
+
+```js
+// app/api/smart-inbox/messages/route.js
+export const GET = withSession(async (request, _ctx, { userId }) => {
+  const { writer, response } = createNdjsonStream();
+
+  (async () => {
+    const ids = await listMessageIds(userId);
+    writer.write({ type: "meta", total: ids.length });
+
+    for (const id of ids) {
+      writer.write({ type: "item", data: await fetchMessage(userId, id) });
+    }
+
+    writer.write({ type: "done" });
+    writer.close();
+  })();
+
+  return response;
+});
+```
+
+The client consumes it through a custom `useNdjsonStream` hook that appends to an array a virtualized list renders from — messages appear as they arrive.
+
+### Route Handler Convention
+
+Every endpoint uses the same set of helpers, which made the 40-route migration to App Router mechanical rather than bespoke.
+
+```js
+import { withSession, parseJsonBody, ok, created } from "@/lib/utils/api/app-route";
+
+export const GET = withSession(async (_request, _context, { userId }) =>
+  ok({ contacts: await listContacts(userId) })
+);
+
+export const POST = withSession(async (request, _context, { userId }) => {
+  const parsed = await parseJsonBody(contactSchema, request);
+  if (parsed.response) return parsed.response;
+  return created({ contact: await createContact(userId, parsed.data) });
+});
+```
+
+### AI Safety Pipeline
+
+User email content reaching an LLM is untrusted input. Every classification call passes through a gate before it leaves the server.
+
+```
+raw email → injection detector → PII scrubber → prompt builder
+          → Groq (or OpenRouter) → schema validation → audit log
+```
+
+Outputs are Zod-validated before they touch the database, so a hallucinated category never becomes a status row.
+
+## Architecture Decisions
+
+### Web-First, Not Mobile-First
+
+Native apps were explicitly deferred. For this market the reasoning held up:
+
+| Factor | Web | Native apps |
+|---|---|---|
+| Reach in Tamil Nadu | ~95% (any browser) | 70–80% (install friction) |
+| Time to first release | 12 weeks | 20+ weeks |
+| Codebases to maintain | 1 | 2 additional |
+| Tamil Unicode support | Native in browser | Needs per-platform tuning |
+| Ship a fix | Instant | App store review |
+
+SMB owners in this segment run their business on a desktop and check mail on a phone browser. A PWA covers both. Native apps get revisited at 3,000+ active users, not before.
+
+### Feature-Based Folders Over Layer-Based
+
+Code is grouped by feature (`features/campaigns/`, `features/smart-inbox/`) rather than by type. Each feature owns its components, hooks, and API calls and exposes one barrel `index.js`. Features never import each other directly — shared code moves to `shared/` or `lib/`. Routes in `app/` are thin Server Component shells that render a feature's content component and nothing else.
+
+## Challenges & Solutions
+
+### Challenge 1: Free-Tier Send Limits
+**Problem**: Resend caps at 100 emails/day free — unusable for a 2,000-contact campaign.
+
+**Solution**: Adapter pattern with automatic failover to Brevo (300/day), per-recipient delivery logging so a switch never duplicates a send, and a shared contract file that every provider implements. Result: 400/day at zero cost, and adding a third provider is a single new adapter.
+
+### Challenge 2: 500 Messages Blocking the UI
+**Problem**: Fetching a full Smart Inbox page took 20+ seconds before anything rendered.
+
+**Solution**: NDJSON streaming from the route handler paired with `@tanstack/react-virtual`. Result: first message paints in well under a second and the rest fill in progressively, with only visible rows in the DOM.
+
+### Challenge 3: Tamil Unicode Corruption in Tooling
+**Problem**: Bulk file rewrites through Windows PowerShell 5.1 `Get-Content`/`Set-Content` silently round-tripped UTF-8 through cp1252, turning Tamil characters into mojibake across the codebase.
+
+**Solution**: Banned those cmdlets for file IO in favour of `System.IO.File` with an explicit non-BOM UTF-8 encoder, and documented the rule in the project's contributor guide. Result: no further encoding regressions.
+
+### Challenge 4: Migrating a Live Codebase
+**Problem**: The app needed Next.js 14 → 16, Pages Router → App Router, and MUI v5 → v9 — three breaking migrations on a codebase that couldn't stop shipping.
+
+**Solution**: Split into 22 numbered phases, each independently shippable and reversible, tracked in the README with explicit done/skipped/deferred status. Server Actions and the NextAuth v5 upgrade were consciously deferred rather than half-done. Result: the migration completed without a feature freeze, and any contributor can see exactly what state the codebase is in.
+
+### Challenge 5: AI Cost at Volume
+**Problem**: Classifying every inbound message through a paid model would have cost more than the product could charge.
+
+**Solution**: Groq's free Llama 3.3 70B tier handles the default path, with OpenRouter's Claude 3.5 as failover only when Groq is unavailable or the task needs more capability. Result: the overwhelming majority of classifications run at zero marginal cost.
+
+## Engineering Practices
+
+- **Single source of truth for URLs** — every third-party URL lives in `lib/config/external-urls.js`, every internal endpoint in `lib/api/api-endpoints.js`. No feature file ever constructs a URL string.
+- **No raw fetch in components** — components call hooks, hooks call services, services call `apiClient`. The one documented exception is a binary blob download.
+- **Zod at the boundary** — the server is the only source of truth for validation; the client may pre-validate for UX only.
+- **`/** Used by: */` headers** on every route handler, documenting callers rather than restating the code.
+- **Archive, don't delete** — removed routes and legacy helpers move to `_archive/` with a reason, so migration history stays inspectable.
+
+## AI-Assisted Code Review
+
+Every pull request is reviewed automatically by a GitHub Actions workflow that sends the diff to Groq with project-specific rules — App Router patterns, MUI v9 APIs, TanStack Query v5 conventions, plus security checks for SQL injection, XSS, PII leakage, and prompt injection. It posts a markdown summary with risk and quality scores before a human opens the PR.
+
+## Lessons Learned
+
+- **Design for the free tier and paid scale falls out of it.** Building failover because free limits forced it produced an architecture that also survives paid-tier outages.
+- **Streaming is a UX decision, not a performance optimization.** The total time barely changed; the perceived speed changed completely.
+- **Migrations need numbers.** Twenty-two labelled phases with explicit status made a daunting upgrade tractable and let work pause safely at any boundary.
+- **Localization is infrastructure.** Tamil support wasn't a translation file — it touched fonts, database encoding, editor paste handling, and build tooling.
+- **Deferring is a decision worth recording.** Server Actions and NextAuth v5 are marked skipped and deferred with reasons, not silently omitted.
+
+## Future Improvements
+
+- [ ] PWA offline drafting with background sync
+- [ ] WhatsApp Business and SMS channels alongside email
+- [ ] NextAuth v4 → v5 migration
+- [ ] Public API with per-key rate limiting
+- [ ] Additional Indian languages beyond Tamil
+- [ ] Native iOS and Android apps once active users justify the cost
+
+## Conclusion
+
+CampTam is a full-stack product built around a specific, underserved market rather than a generic feature checklist. The engineering decisions — provider failover, NDJSON streaming, a phased migration strategy, an AI safety pipeline — all trace back to real constraints: free-tier limits, slow mobile connections, a codebase that had to keep shipping, and a language that most tools render badly.
+
+It demonstrates modern full-stack work across App Router architecture, third-party API integration, real-time streaming, LLM integration with safety controls, and the discipline of migrating a production codebase incrementally.

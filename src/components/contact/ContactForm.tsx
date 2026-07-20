@@ -49,13 +49,6 @@ const IconMail = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const IconPhone = ({ className }: { className?: string }) => (
-  <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <title>Phone</title>
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-  </svg>
-);
-
 const IconTerminal = ({ className }: { className?: string }) => (
   <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <title>Terminal</title>
@@ -129,16 +122,10 @@ export default function ContactPage() {
   const [typingText, setTypingText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [time, setTime] = useState({ date: "", time: "" });
-  const [isTerminalMode, setIsTerminalMode] = useState(true);
+  const [isTerminalMode, setIsTerminalMode] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const calendarRef = useRef<HTMLIFrameElement>(null);
-
-  // Detect mobile and set initial terminal mode
-  useEffect(() => {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    setIsTerminalMode(!isMobile);
-  }, []);
 
   // Update time every second
   useEffect(() => {
@@ -545,7 +532,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12"
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12"
             >
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
@@ -555,18 +542,6 @@ export default function ContactPage() {
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
                   <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-pink-500 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <IconPhone className="w-6 h-6 text-pink-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Phone</p>
-                  <a href="tel:+91934276414" className="text-gray-300 hover:text-pink-500 transition font-medium">
-                    +91 9342764141  
                   </a>
                 </div>
               </div>
@@ -597,7 +572,7 @@ export default function ContactPage() {
                     onClick={() => setShowCalendar(false)}
                     className="fixed inset-0 bg-black/50 z-40"
                   />
-                  
+
                   {/* Modal */}
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -743,7 +718,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12"
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12"
             >
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
@@ -753,18 +728,6 @@ export default function ContactPage() {
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
                   <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-pink-500 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <IconPhone className="w-6 h-6 text-pink-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Phone</p>
-                  <a href="tel:+91934276414" className="text-gray-300 hover:text-pink-500 transition font-medium">
-                    +91 9342764141  
                   </a>
                 </div>
               </div>

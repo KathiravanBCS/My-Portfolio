@@ -1,0 +1,203 @@
+---
+title: "thsaiGo: Travel Planning Web App with Multi-Stop Route Building"
+publishedAt: "2026-06-20"
+summary: "Built a feature-sliced React 19 travel planning app — browse destinations, build day-by-day itineraries and multi-stop routes, save places, share posts, and review activity through user and admin dashboards. Runs fully offline against a mock API layer that mirrors the real one."
+color: "from-teal-600 to-cyan-500"
+images:
+  - "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&h=630&fit=crop"
+  - "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&h=630&fit=crop"
+challenges:
+  - "Designing a mock service layer that implements the exact same TypeScript interface as the real HTTP client, so every feature works identically against either with no component changes"
+  - "Enforcing true feature isolation across eleven business capabilities — no cross-feature imports and no barrel files — so each folder stays independently understandable"
+  - "Building multi-stop route planning with map interaction and day-by-day itinerary editing while keeping server state entirely inside TanStack Query"
+  - "Catching a solution-style tsconfig that made `tsc --noEmit` silently typecheck nothing and always pass, giving false confidence in CI"
+  - "Modelling role-based permissions with CASL so user and admin dashboards share components while diverging on what each role may see or do"
+team:
+  - name: "Kathiravan V"
+    role: "Frontend Developer & Architect"
+    avatar: "/images/avatar.png"
+    linkedIn: "https://linkedin.com/in/kathiravan"
+---
+
+## Project Overview
+
+thsaiGo is a travel planning application that takes a trip from inspiration to itinerary. Users browse destinations, assemble multi-day trips, build multi-stop routes on a map, save places into collections, share posts and photo albums with a community feed, and review their travel activity through a personal dashboard — with a separate admin surface for stats, bookings, and revenue.
+
+It is a single-page React application, frontend only. The distinguishing engineering decision is that it runs against an in-memory mock API by default, so the entire product is developable, demonstrable, and testable with no backend running at all.
+
+## The Core Architectural Idea
+
+### One Interface, Two Implementations
+
+Most frontend projects mock data by scattering fixtures through components or stubbing `fetch`. Both approaches rot: the mocks drift from the real API, and removing them means touching every component.
+
+thsaiGo instead defines each resource as a TypeScript interface and provides two implementations that satisfy it — an in-memory mock and a real HTTP client. A single environment flag selects between them at the module boundary.
+
+```
+Component
+   ↓  (never calls fetch, never builds a URL)
+feature query hook          features/*/api/
+   ↓
+api                         lib/api.ts       ← selects implementation here
+   ↓
+apiClient                   lib/api-client.ts
+   ↓
+network
+```
+
+Because both sides satisfy the same interface, a feature cannot tell which one it is talking to. Components stay identical, query hooks stay identical, and the mock is compiler-enforced to keep pace with the real contract — if the interface changes, the mock fails to typecheck.
+
+**What this buys:**
+- The app demos anywhere with `npm install && npm run dev` — no server, no seed data, no database
+- Features can be built before the backend endpoint exists
+- Swapping to a live API is a one-line `.env` change, not a refactor
+- The mock is a specification of the API, not a throwaway
+
+## Feature-Sliced Architecture
+
+Every folder under `src/features/` is a self-contained business capability that owns its pages, components, API hooks, and types.
+
+| Feature | Route | Description |
+|---|---|---|
+| `home` | `/home` | Landing page — destinations, trending trips, categories |
+| `explore` | `/explore`, `/explore/:destinationId` | Destination browse and detail |
+| `trips` | `/trips`, `/trips/:tripId` | Trip list and day-by-day itinerary |
+| `route-planner` | `/route-planner` | Multi-stop route building with map |
+| `saved` | `/saved` | Saved places and collections |
+| `community` | `/community`, `/blogs/new` | Social feed and blog authoring |
+| `gallery` | `/gallery` | Photo albums and media |
+| `user-dashboard` | `/dashboard` | Personal travel stats and recommendations |
+| `admin` | `/admin` | Admin stats, bookings, revenue |
+| `settings` | `/settings` | User preferences |
+| `dashboard` | — | Shared dashboard widgets |
+
+```
+src/
+├── app/          Router, providers, guards — wiring only, zero business logic
+├── components/   Shared UI, used by 2+ features
+├── features/     Business features, self-contained
+├── lib/          api-client, api-endpoints, api, auth, casl, hooks, utils, logger
+├── services/     Mock service implementations and fixture data
+├── theme/        Mantine theme and variants
+├── styles/       Global styles
+└── types/        Shared types
+```
+
+### Two Rules That Carry Most of the Weight
+
+**Features never import from other features.** If `trips` needs something from `saved`, that shared thing moves up into `components/` or `lib/`. This keeps the dependency graph a shallow tree instead of a web, and means any feature folder can be read, changed, or deleted in isolation.
+
+**No barrel `index.ts` files.** Every import points at the file that actually defines the symbol. Barrels obscure the real dependency graph, defeat tree-shaking, and create import cycles that only surface at runtime. Direct imports cost a few extra characters and remove an entire category of problem.
+
+## Technology Stack
+
+### Core
+```
+Framework      → React 19
+Language       → TypeScript 6
+Build          → Vite 8
+Routing        → React Router 7 (createHashRouter)
+```
+
+### UI & Styling
+```
+Components     → Mantine v9
+Styling        → Vanilla Extract (zero-runtime CSS-in-TS)
+Docs / Preview → Storybook
+Theming        → Custom Mantine theme with variants
+```
+
+### State & Data
+```
+Server state   → TanStack Query
+Client state   → Zustand (global UI state only)
+Forms          → react-hook-form
+Validation     → Zod
+Authorization  → CASL
+```
+
+### Tooling
+```
+Lint           → ESLint
+Format         → Prettier
+Typecheck      → tsc -b (project references)
+Runtime        → Node 20+
+```
+
+## Implementation Details
+
+### State Ownership Boundary
+
+The single most common source of state bugs is server data living in a client store, where it silently goes stale. thsaiGo draws a hard line:
+
+- **TanStack Query owns all server state** — anything that came from the API, including its loading, error, and cache-invalidation lifecycle
+- **Zustand holds global UI state only** — theme, sidebar open, active modal
+
+Nothing fetched from the API is ever copied into Zustand. Query is the cache, and it is the only cache.
+
+### Hash Routing as a Deployment Decision
+
+Routing uses `createHashRouter`, so URLs read `#/explore` rather than `/explore`. This is deliberate rather than legacy: the app deploys to static hosting, and hash routing means deep links work without any server-side rewrite rules. No `_redirects` file, no nginx `try_files`, no per-host configuration to get wrong.
+
+### Zero-Runtime Styling
+
+Vanilla Extract compiles styles to static CSS at build time while keeping the authoring experience in TypeScript — style objects are typechecked and refactor with the code. Unlike runtime CSS-in-JS, no style computation ships to the browser.
+
+### Permission Modelling with CASL
+
+User and admin dashboards share widgets but diverge on what each role may view or act on. CASL expresses this as declarative ability rules rather than scattered role checks, so a shared component asks *can this user do this* rather than *is this user an admin* — which keeps a future third role from requiring edits across every component.
+
+## Challenges & Solutions
+
+### Challenge 1: Keeping Mock and Real APIs Honest
+**Problem**: Mock data traditionally drifts away from the real API contract until the switch to production reveals dozens of mismatches at once.
+
+**Solution**: Both implementations satisfy one shared TypeScript interface, and selection happens at a single module boundary in `lib/api.ts`. Drift becomes a compile error rather than a runtime surprise — if the contract changes and the mock isn't updated, the build fails.
+
+### Challenge 2: A Typecheck That Checked Nothing
+**Problem**: `tsconfig.json` is solution-style — it contains only project references and compiles no files itself. This means `npx tsc --noEmit` typechecks zero files and always exits successfully, which looks exactly like a passing typecheck.
+
+**Solution**: Identified the false signal and standardised on `npm run build` (which runs `tsc -b`, the same check CI runs) or an explicit `-p tsconfig.app.json` for app sources alone. The gotcha is documented in the README so no contributor is misled by a green check that verified nothing.
+
+### Challenge 3: Preventing Architectural Drift
+**Problem**: Feature-based structures degrade quietly. One cross-feature import is harmless; fifty produce a codebase where nothing can be changed in isolation.
+
+**Solution**: Two absolute rules — no cross-feature imports, no barrel files — written down in `docs/AGENTS.md` as the source of truth, with lint enforcement. Making the constraint explicit and checkable is what keeps it true after the tenth feature.
+
+### Challenge 4: Secrets in a Frontend Build
+**Problem**: Every `VITE_*` variable is inlined into the browser bundle, making it trivially readable by anyone. It's an easy mistake to put a key there.
+
+**Solution**: An explicit rule that `VITE_*` carries public URLs and feature flags only — never secrets or API keys — documented alongside the config walkthrough rather than left as tribal knowledge.
+
+## Engineering Practices
+
+- **Documentation as source of truth** — `docs/AGENTS.md` defines the coding standards, with separate documents covering the stack, the API layer, and every config file
+- **Components never touch the network** — no `fetch`, no URL construction; the path from component to network is fixed and one-directional
+- **Storybook for shared UI** — components in `components/` are developed and reviewed in isolation before features consume them
+- **Schema-validated forms** — react-hook-form paired with Zod, so validation rules and TypeScript types derive from one definition
+- **Consistent formatting** — Prettier and ESLint run across the repo, with a check-only mode for CI
+
+## Lessons Learned
+
+- **A mock layer designed as a contract is worth far more than fixtures.** Making the mock satisfy the real interface turned it from throwaway scaffolding into a compiler-enforced specification.
+- **Architectural rules only hold if they're written down and checkable.** "Features shouldn't import each other" is a preference; a documented rule with lint enforcement is an invariant.
+- **Verify that your verification works.** A typecheck command that passes because it checks nothing is worse than no typecheck — it manufactures confidence.
+- **Deployment constraints belong in architecture decisions.** Choosing hash routing up front removed an entire class of hosting configuration bugs.
+- **Draw the state ownership line early.** Deciding that Query owns server state and Zustand owns UI state prevented the stale-copy bugs that appear once both stores hold the same data.
+
+## Future Improvements
+
+- [ ] Connect to a live backend by flipping `VITE_USE_MOCK_API` to `false`
+- [ ] Offline itinerary access via service worker caching
+- [ ] Collaborative trip planning with multiple contributors
+- [ ] Route optimisation for the multi-stop planner
+- [ ] Automated accessibility testing in the Storybook pipeline
+- [ ] End-to-end test coverage across the primary booking flows
+
+## Conclusion
+
+thsaiGo is a study in frontend architecture as much as it is a travel product. The mock-and-real dual implementation, the strict feature isolation, the explicit state ownership boundary, and the deliberate choice of hash routing for static deployment are all decisions aimed at one outcome: a codebase where any individual feature can be understood, changed, or removed without reading the rest of it.
+
+It demonstrates modern React practice at scale — React 19 with TypeScript, server state managed properly, zero-runtime styling, declarative authorization, and documented standards that keep the structure intact as the surface area grows.
