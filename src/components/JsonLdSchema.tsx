@@ -6,7 +6,7 @@ export function JsonLdSchema() {
     "@type": "Person",
     name: person.name,
     url: baseURL,
-    image: `${baseURL}/images/avatar.png`,
+    image: `${baseURL}${person.avatar}`,
     jobTitle: "Full-Stack Developer",
     email: person.email,
     sameAs: [

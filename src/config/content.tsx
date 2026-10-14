@@ -5,7 +5,7 @@ const person: Person = {
   lastName: "V",
   name: "Kathiravan V",
   role: "Full-Stack Developer",
-  avatar: "/images/avatar.png",
+  avatar: "/images/kathiravan-profile.jpg",
   email: "kathiravanvittopa717@gmail.com",
   location: "Asia/Chennai",
   timeZone: "Asia/Kolkata",
@@ -55,7 +55,7 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `${person.name} Full-Stack Developer`,
+  title: `${person.name} | ${person.role}`,
   description:
     "Full-Stack Developer specializing in React, Next.js, NestJS, and AI integration. Building scalable web applications.",
   headline: <>Building intelligent, scalable web experiences</>,

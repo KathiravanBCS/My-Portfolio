@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Geist, Geist_Mono, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { Header, Footer, RouteGuard, Providers } from "@/components";
 import OnekoCat from "@/components/common/OnekoCat";
@@ -9,24 +9,32 @@ import BackToTop from "@/components/BackToTop";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { baseURL, home } from "@/config";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-inter",
-  subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  display: "swap",
   variable: "--font-jetbrains",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

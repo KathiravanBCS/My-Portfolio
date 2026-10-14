@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProfilePortrait } from "@/components/common/ProfilePortrait";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { about, person, social } from "@/config";
@@ -41,20 +41,9 @@ export function AboutContent() {
         className="flex flex-col sm:flex-row gap-8 items-center sm:items-start mb-12"
       >
         {about.avatar.display && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-            className="shrink-0"
-          >
-            <Image
-              src={person.avatar}
-              alt={person.name}
-              width={160}
-              height={160}
-              className="rounded-2xl border-2 border-pink-200 dark:border-pink-800/60"
-            />
-          </motion.div>
+          <div className="w-full max-w-[280px] shrink-0 sm:w-52">
+            <ProfilePortrait compact priority />
+          </div>
         )}
         <div className="flex flex-col items-center sm:items-start gap-4">
           <div className="text-center sm:text-left">

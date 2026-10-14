@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { person } from "@/config";
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import { useTheme } from 'next-themes';
@@ -13,7 +14,7 @@ import {
   Cpu, Zap, Briefcase, Mail, Sparkles, RefreshCw,
 } from 'lucide-react';
 
-const AVATAR_SRC = '/images/avatar.png';
+const AVATAR_SRC = person.avatar;
 
 const QUICK_QUESTIONS = [
   { text: 'What technologies does Kathiravan work with?', icon: Cpu, label: 'Tech Stack' },

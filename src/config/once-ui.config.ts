@@ -1,4 +1,4 @@
-import { home } from "./content";
+import { home, person } from "./content";
 
 const baseURL: string = "https://kathiravanvittobha.com";
 
@@ -28,7 +28,7 @@ const schema = {
   type: "Person",
   name: "Kathiravan V",
   description: home.description,
-  image: `${baseURL}/images/avatar.png`,
+  image: `${baseURL}${person.avatar}`,
   email: "kathiravanvittopa717@gmail.com",
   jobTitle: "Full-Stack Developer",
   sameAs: [
