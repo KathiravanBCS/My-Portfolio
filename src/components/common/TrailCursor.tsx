@@ -3,8 +3,9 @@
 import { useEffect, useRef } from 'react';
 
 const RING_SIZE = 22;
-const DOT_SIZE = 34;
-const TRAIL_EASE = 0.16;
+const DOT_SIZE = 46;
+const TRAIL_EASE = 0.075;
+const FRAME_MS = 1000 / 60;
 
 const CLICKABLE = 'a, button, [role="button"], label, select, summary, input, textarea';
 
@@ -27,18 +28,22 @@ export function TrailCursor() {
     let dotX = -100;
     let dotY = -100;
     let frame = 0;
+    let lastTime = 0;
     let visible = false;
     let lastTarget: Element | null = null;
     let hovering = false;
 
-    const tick = () => {
+    const tick = (now: number) => {
       frame = 0;
-      const k = reduceMotion.matches ? 1 : TRAIL_EASE;
+      const elapsed = lastTime ? Math.min(now - lastTime, 100) : FRAME_MS;
+      lastTime = now;
+      const k = reduceMotion.matches ? 1 : 1 - Math.pow(1 - TRAIL_EASE, elapsed / FRAME_MS);
       dotX += (mouseX - dotX) * k;
       dotY += (mouseY - dotY) * k;
       if (Math.abs(mouseX - dotX) < 0.1 && Math.abs(mouseY - dotY) < 0.1) {
         dotX = mouseX;
         dotY = mouseY;
+        lastTime = 0;
       } else {
         frame = requestAnimationFrame(tick);
       }
