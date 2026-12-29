@@ -23,6 +23,9 @@ type Metadata = {
   link?: string;
   liveUrl?: string;
   githubUrl?: string;
+  video?: string;
+  videoPoster?: string;
+  videoCaptions?: string;
 };
 
 function getMDXFiles(dir: string) {
@@ -54,6 +57,9 @@ function readMDXFile(filePath: string) {
     link: data.link || "",
     liveUrl: data.liveUrl || "",
     githubUrl: data.githubUrl || "",
+    video: data.video || "",
+    videoPoster: data.videoPoster || "",
+    videoCaptions: data.videoCaptions || "",
   };
 
   return { metadata, content };

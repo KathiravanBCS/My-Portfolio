@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.225
+Your users live in tables.
+
+2
+00:00:02.175 --> 00:00:03.854
+Orders, invoices,
+
+3
+00:00:03.854 --> 00:00:05.732
+employees, reports.
+
+4
+00:00:05.732 --> 00:00:07.595
+And most tables slow them down.
+
+5
+00:00:08.250 --> 00:00:09.632
+Big lists freeze.
+
+6
+00:00:09.582 --> 00:00:11.865
+Filters can't answer real questions.
+
+7
+00:00:11.865 --> 00:00:14.197
+Editing and exporting happen somewhere else.
+
+8
+00:00:14.850 --> 00:00:16.435
+Meet the KVMB Data Grid:
+
+9
+00:00:16.435 --> 00:00:18.614
+an enterprise React data grid for
+
+10
+00:00:18.614 --> 00:00:21.124
+Mantine, built for real business apps.
+
+11
+00:00:21.750 --> 00:00:23.570
+Search every column at once,
+
+12
+00:00:23.570 --> 00:00:24.740
+filter any column,
+
+13
+00:00:24.740 --> 00:00:27.471
+or build AND, OR rules with nested groups.
+
+14
+00:00:27.421 --> 00:00:28.671
+Save them as presets,
+
+15
+00:00:28.671 --> 00:00:30.576
+and send the same JSON filter to
+
+16
+00:00:30.576 --> 00:00:31.291
+your server.
+
+17
+00:00:31.950 --> 00:00:33.975
+Edit right in the cell with text,
+
+18
+00:00:33.974 --> 00:00:35.815
+number, date and list editors,
+
+19
+00:00:35.815 --> 00:00:37.779
+validation, and optimistic saves
+
+20
+00:00:37.779 --> 00:00:40.050
+that roll back if the server says no.
+
+21
+00:00:40.650 --> 00:00:43.016
+Scroll tens of thousands of rows smoothly.
+
+22
+00:00:42.967 --> 00:00:44.914
+Only the visible rows are drawn.
+
+23
+00:00:45.583 --> 00:00:47.691
+Select rows for bulk actions,
+
+24
+00:00:47.691 --> 00:00:50.307
+copy cell ranges like a spreadsheet,
+
+25
+00:00:50.307 --> 00:00:51.470
+and pin, resize,
+
+26
+00:00:51.470 --> 00:00:53.215
+reorder or hide columns.
+
+27
+00:00:53.816 --> 00:00:56.027
+Show tree data and detail panels,
+
+28
+00:00:56.027 --> 00:00:58.037
+then export to CSV or a styled
+
+29
+00:00:58.037 --> 00:00:59.645
+Excel file in one click.
+
+30
+00:01:00.249 --> 00:01:02.032
+It follows your Mantine theme in
+
+31
+00:01:02.032 --> 00:01:03.147
+light and dark mode,
+
+32
+00:01:03.147 --> 00:01:04.818
+with full keyboard support and
+
+33
+00:01:04.818 --> 00:01:06.378
+screen reader announcements.
+
+34
+00:01:06.983 --> 00:01:08.437
+KVMB Data Grid.
+
+35
+00:01:08.387 --> 00:01:09.554
+Less table code,
+
+36
+00:01:09.554 --> 00:01:10.502
+more product.
+
+37
+00:01:10.502 --> 00:01:12.269
+Try the live examples today.

@@ -27,6 +27,9 @@ interface PostMetadata {
   images?: string[];
   liveUrl?: string;
   githubUrl?: string;
+  video?: string;
+  videoPoster?: string;
+  videoCaptions?: string;
   challenges?: string[];
   team?: TeamMember[];
 }
@@ -255,7 +258,21 @@ export default function ProjectDetailClient({
               </div>
 
               <div className="relative aspect-[16/10] w-full group cursor-pointer bg-gray-900">
-                {post.metadata.images && post.metadata.images.length > 0 ? (
+                {post.metadata.video ? (
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={post.metadata.videoPoster || post.metadata.images?.[0]}
+                    aria-label={post.metadata.title}
+                    className="absolute inset-0 w-full h-full object-contain bg-black"
+                  >
+                    <source src={post.metadata.video} type="video/mp4" />
+                    {post.metadata.videoCaptions && (
+                      <track kind="captions" src={post.metadata.videoCaptions} srcLang="en" label="English" default />
+                    )}
+                  </video>
+                ) : post.metadata.images && post.metadata.images.length > 0 ? (
                   <Image
                     src={post.metadata.images[0]}
                     alt={`${post.metadata.title} - ${post.metadata.summary}`}
