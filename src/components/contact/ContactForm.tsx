@@ -385,7 +385,7 @@ export default function ContactPage() {
     <section className="relative py-12 md:py-20 px-3 md:px-4 bg-white dark:bg-gray-950">
       {!isTerminalMode && (
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 right-1/4 w-1/2 h-1/2 bg-gradient-to-br from-pink-500/10 to-transparent blur-3xl" />
+          <div className="absolute top-1/4 right-1/4 w-1/2 h-1/2 bg-gradient-to-br from-accent-500/10 to-transparent blur-3xl" />
         </div>
       )}
 
@@ -403,7 +403,7 @@ export default function ContactPage() {
             className={`flex items-center gap-2 px-4 py-2 rounded transition-all duration-300 font-medium ${
               isTerminalMode
                 ? "bg-gray-900 border border-gray-700 text-gray-300 hover:text-white dark:bg-gray-800"
-                : "bg-pink-500 text-white hover:bg-pink-600"
+                : "bg-accent-500 text-white hover:bg-accent-600"
             }`}
           >
             {isTerminalMode ? (
@@ -439,13 +439,13 @@ export default function ContactPage() {
                     <div className="w-3 h-3 bg-green-500 rounded-full" />
                   </div>
                   <div className="flex-1 text-center text-sm font-mono text-gray-600 dark:text-gray-400">Terminal — contact.sh</div>
-                  <div className="text-sm font-mono text-pink-500 dark:text-pink-400">{time.time}</div>
+                  <div className="text-sm font-mono text-accent-600 dark:text-accent-400">{time.time}</div>
                 </div>
 
                 <div
                   ref={terminalRef}
-                  className="p-4 h-72 overflow-y-auto bg-gray-50 dark:bg-gray-950 font-mono text-sm font-semibold cursor-text scrollbar-thin scrollbar-thumb-pink-800/60 scrollbar-track-transparent hover:scrollbar-thumb-pink-600/80"
-                  style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(157,23,77,0.5) transparent" }}
+                  className="p-4 h-72 overflow-y-auto bg-gray-50 dark:bg-gray-950 font-mono text-sm font-semibold cursor-text scrollbar-thin scrollbar-thumb-accent-800/60 scrollbar-track-transparent hover:scrollbar-thumb-accent-600/80"
+                  style={{ scrollbarWidth: "thin", scrollbarColor: "rgb(var(--accent) / 0.5) transparent" }}
                   onClick={() => {
                     handleTerminalInteraction();
                     focusInput();
@@ -455,9 +455,9 @@ export default function ContactPage() {
                     if (e.key === "Enter" || e.key === " ") focusInput();
                   }}
                 >
-                  <div className="text-pink-500 dark:text-pink-400 mb-2 font-bold">Last login: {time.date} {time.time}</div>
+                  <div className="text-accent-600 dark:text-accent-400 mb-2 font-bold">Last login: {time.date} {time.time}</div>
                   <div className="mb-4 pb-2 border-b border-gray-200 dark:border-gray-800">
-                    <span className="font-black text-pink-500 dark:text-pink-400">Portfolio Terminal</span> <span className="font-semibold text-gray-600 dark:text-gray-400">v1.0.0 - Type <span className="font-bold text-pink-500 dark:text-pink-400">help</span> for commands</span>
+                    <span className="font-black text-accent-600 dark:text-accent-400">Portfolio Terminal</span> <span className="font-semibold text-gray-600 dark:text-gray-400">v1.0.0 - Type <span className="font-bold text-accent-600 dark:text-accent-400">help</span> for commands</span>
                   </div>
 
                   {commandHistory.map((entry, i) => (
@@ -496,14 +496,14 @@ export default function ContactPage() {
                 <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 p-4 rounded-lg">
                   <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">Terminal Pro Tips</h3>
                   <div className="space-y-2 text-sm font-semibold text-gray-600 dark:text-gray-400">
-                    <div className="flex items-start gap-2"><span className="text-pink-500 dark:text-pink-400 flex-shrink-0">↹</span><p>Press <span className="text-gray-800 dark:text-gray-300 font-bold">Tab</span> to autocomplete</p></div>
-                    <div className="flex items-start gap-2"><span className="text-pink-500 dark:text-pink-400 flex-shrink-0">↑</span><p>Press <span className="text-gray-800 dark:text-gray-300 font-bold">Up Arrow</span> for previous commands</p></div>
-                    <div className="flex items-start gap-2"><span className="text-pink-500 dark:text-pink-400 flex-shrink-0">!</span><p>Click command buttons to execute</p></div>
+                    <div className="flex items-start gap-2"><span className="text-accent-600 dark:text-accent-400 flex-shrink-0">↹</span><p>Press <span className="text-gray-800 dark:text-gray-300 font-bold">Tab</span> to autocomplete</p></div>
+                    <div className="flex items-start gap-2"><span className="text-accent-600 dark:text-accent-400 flex-shrink-0">↑</span><p>Press <span className="text-gray-800 dark:text-gray-300 font-bold">Up Arrow</span> for previous commands</p></div>
+                    <div className="flex items-start gap-2"><span className="text-accent-600 dark:text-accent-400 flex-shrink-0">!</span><p>Click command buttons to execute</p></div>
                   </div>
                   <button
                     type="button"
                     onClick={() => executeCommand(getNextSuggestedCommand())}
-                    className="mt-3 w-full py-2 px-3 text-sm font-black bg-pink-500 hover:bg-pink-600 text-white dark:bg-pink-600 dark:hover:bg-pink-700 rounded flex items-center justify-center gap-1 transition-colors"
+                    className="mt-3 w-full py-2 px-3 text-sm font-black bg-accent-500 hover:bg-accent-600 text-white dark:bg-accent-600 dark:hover:bg-accent-700 rounded flex items-center justify-center gap-1 transition-colors"
                   >
                     Next: {getNextSuggestedCommand()} <IconArrowRight />
                   </button>
@@ -516,7 +516,7 @@ export default function ContactPage() {
                       {!terminalFormState.name && <button type="button" onClick={() => executeCommand("name")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">name</button>}
                       {!terminalFormState.email && <button type="button" onClick={() => executeCommand("email")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">email</button>}
                       {!terminalFormState.message && <button type="button" onClick={() => executeCommand("message")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">message</button>}
-                      {terminalFormState.name && terminalFormState.email && terminalFormState.message && <button type="button" onClick={() => executeCommand("send")} className="px-2 py-1 text-sm font-bold bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700 border border-pink-500 dark:border-pink-600 text-white rounded transition-colors">send</button>}
+                      {terminalFormState.name && terminalFormState.email && terminalFormState.message && <button type="button" onClick={() => executeCommand("send")} className="px-2 py-1 text-sm font-bold bg-accent-500 hover:bg-accent-600 dark:bg-accent-600 dark:hover:bg-accent-700 border border-accent-500 dark:border-accent-600 text-white rounded transition-colors">send</button>}
                       <button type="button" onClick={() => executeCommand("status")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">status</button>
                       <button type="button" onClick={() => executeCommand("help")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">help</button>
                       <button type="button" onClick={() => executeCommand("clear")} className="px-2 py-1 text-sm font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 rounded transition-colors">clear</button>
@@ -536,11 +536,11 @@ export default function ContactPage() {
             >
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <IconMail className="w-6 h-6 text-pink-500" />
+                  <IconMail className="w-6 h-6 text-accent-500" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-pink-500 transition font-medium">
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-accent-500 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -552,11 +552,11 @@ export default function ContactPage() {
                 className="flex items-start gap-4 group w-full hover:opacity-80 transition text-left"
               >
                 <div className="flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition">
-                  <IconCalendar className="w-5 h-5 text-pink-500" />
+                  <IconCalendar className="w-5 h-5 text-accent-500" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
-                  <p className="text-gray-300 group-hover:text-pink-500 transition font-medium">Schedule 1:1</p>
+                  <p className="text-gray-300 group-hover:text-accent-500 transition font-medium">Schedule 1:1</p>
                   <p className="text-xs text-gray-600 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>
               </button>
@@ -637,7 +637,7 @@ export default function ContactPage() {
                 <form onSubmit={handleStandardSubmit} className="p-6 md:p-8 space-y-5">
                   <div className="space-y-2">
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Name <span className="text-pink-500">*</span>
+                      Name <span className="text-accent-500">*</span>
                     </label>
                     <input
                       id="name"
@@ -645,14 +645,14 @@ export default function ContactPage() {
                       value={form.name}
                       onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
                       placeholder="Your name"
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-pink-500 dark:focus:border-pink-500 transition rounded"
+                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded"
                       required
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Email <span className="text-pink-500">*</span>
+                      Email <span className="text-accent-500">*</span>
                     </label>
                     <input
                       id="email"
@@ -660,14 +660,14 @@ export default function ContactPage() {
                       value={form.email}
                       onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))}
                       placeholder="your.email@example.com"
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-pink-500 dark:focus:border-pink-500 transition rounded"
+                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded"
                       required
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Message <span className="text-pink-500">*</span>
+                      Message <span className="text-accent-500">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -675,7 +675,7 @@ export default function ContactPage() {
                       onChange={(e) => setForm(prev => ({ ...prev, message: e.target.value }))}
                       placeholder="Tell me what's on your mind..."
                       rows={6}
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-pink-500 dark:focus:border-pink-500 transition rounded resize-none"
+                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded resize-none"
                       required
                     />
                   </div>
@@ -685,7 +685,7 @@ export default function ContactPage() {
                     disabled={formStatus === "submitting"}
                     whileHover={{ scale: formStatus === "submitting" ? 1 : 1.02 }}
                     whileTap={{ scale: formStatus === "submitting" ? 1 : 0.98 }}
-                    className="w-full py-3 px-6 font-semibold bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-3 px-6 font-semibold bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {formStatus === "submitting" ? "Sending..." : "Send Message"}
                   </motion.button>
@@ -722,11 +722,11 @@ export default function ContactPage() {
             >
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <IconMail className="w-6 h-6 text-pink-500" />
+                  <IconMail className="w-6 h-6 text-accent-500" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-pink-500 transition font-medium">
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-accent-500 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -738,11 +738,11 @@ export default function ContactPage() {
                 className="flex items-start gap-4 group w-full hover:opacity-80 transition text-left"
               >
                 <div className="flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition">
-                  <IconCalendar className="w-5 h-5 text-pink-500" />
+                  <IconCalendar className="w-5 h-5 text-accent-500" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
-                  <p className="text-gray-300 group-hover:text-pink-500 transition font-medium">Schedule 1:1</p>
+                  <p className="text-gray-300 group-hover:text-accent-500 transition font-medium">Schedule 1:1</p>
                   <p className="text-xs text-gray-600 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>
               </button>

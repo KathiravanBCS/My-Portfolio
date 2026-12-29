@@ -13,11 +13,11 @@ export function FeaturedProjects() {
       <div className="flex flex-col items-center gap-8">
         {/* Header */}
         <div className="flex flex-col items-center gap-3">
-          <p className="font-mono text-[#ff4081] text-sm tracking-widest uppercase">
+          <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Featured Work
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            Selected <span className="text-[#ff4081]">Projects</span>
+            Selected <span className="text-accent-600 dark:text-accent-400">Projects</span>
           </h2>
         </div>
 

@@ -75,8 +75,8 @@ export const Header = () => {
                   href={item.path}
                   className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#ff4081] text-white"
-                      : "text-gray-600 dark:text-gray-400 hover:text-[#ff4081] dark:hover:text-[#ff4081] hover:bg-pink-50 dark:hover:bg-pink-950/30"
+                      ? "bg-accent-600 text-white"
+                      : "text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-950/30"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -118,8 +118,8 @@ export const Header = () => {
                 href={item.path}
                 className={`p-2.5 rounded-full transition-colors ${
                   isActive
-                    ? "bg-[#ff4081] text-white"
-                    : "text-gray-500 dark:text-gray-400 hover:text-[#ff4081]"
+                    ? "bg-accent-600 text-white"
+                    : "text-gray-500 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
                 }`}
               >
                 <Icon className="w-5 h-5" />

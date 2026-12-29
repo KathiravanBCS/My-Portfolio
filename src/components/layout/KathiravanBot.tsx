@@ -110,7 +110,7 @@ export default function KathiravanBot() {
     'fixed z-[10001] flex flex-col border backdrop-blur-2xl transition-all duration-300',
     isLight
       ? 'border-gray-200 bg-white/95 shadow-[0_35px_80px_rgba(0,0,0,0.15)] ring-1 ring-gray-200/50'
-      : 'border-white/10 bg-[#0d0d12]/95 shadow-[0_35px_80px_rgba(0,0,0,0.75)] ring-1 ring-white/5',
+      : 'border-white/10 bg-gray-950/95 shadow-[0_35px_80px_rgba(0,0,0,0.75)] ring-1 ring-white/5',
     isMobileViewport
       ? `${isKeyboardVisible ? 'bottom-2' : 'bottom-36'} left-4 right-4`
       : 'bottom-20 right-4 md:right-6 h-[480px] w-[340px]',
@@ -135,8 +135,8 @@ export default function KathiravanBot() {
           50% { transform: translateY(-8px); }
         }
         @keyframes glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 0 25px 60px rgba(0,0,0,0.25); }
-          50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.8), 0 25px 60px rgba(0,0,0,0.35); }
+          0%, 100% { box-shadow: 0 0 20px rgb(var(--accent) / 0.5), 0 25px 60px rgba(0,0,0,0.25); }
+          50% { box-shadow: 0 0 30px rgb(var(--accent) / 0.8), 0 25px 60px rgba(0,0,0,0.35); }
         }
         .bot-button-glow { animation: glow 2s ease-in-out infinite; }
         .bot-button-float { animation: float-pulse 3s ease-in-out infinite; }
@@ -151,14 +151,14 @@ export default function KathiravanBot() {
               'pointer-events-auto bot-button-float group relative flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-xl',
               'transition-all active:scale-95',
               isLight
-                ? 'border-purple-300/50 bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-[0_25px_60px_rgba(168,85,247,0.25)] hover:border-purple-400 hover:shadow-[0_25px_70px_rgba(168,85,247,0.35)]'
-                : 'border-purple-500/40 bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-[0_25px_60px_rgba(168,85,247,0.4)] hover:border-purple-400/60 hover:shadow-[0_25px_70px_rgba(168,85,247,0.5)]',
+                ? 'border-accent-300/50 bg-gradient-to-br from-accent-600 to-accent2-600 text-white shadow-[0_25px_60px_rgb(var(--accent)_/_0.25)] hover:border-accent-400 hover:shadow-[0_25px_70px_rgb(var(--accent2)_/_0.35)]'
+                : 'border-accent-400/40 bg-gradient-to-br from-accent-600 to-accent2-600 text-white shadow-[0_25px_60px_rgb(var(--accent)_/_0.4)] hover:border-accent2-400/60 hover:shadow-[0_25px_70px_rgb(var(--accent2)_/_0.5)]',
             ].join(' ')}
             style={{ animation: !isOpen ? 'glow 2s ease-in-out infinite' : 'none' }}
           >
             {/* Pulsing background ring */}
             {!isOpen && (
-              <div className="absolute inset-0 rounded-full border border-purple-400/30 animate-pulse" />
+              <div className="absolute inset-0 rounded-full border border-accent2-400/40 animate-pulse" />
             )}
             {isOpen
               ? <X size={20} className="transition-transform duration-200 group-hover:rotate-90" />
@@ -181,7 +181,7 @@ export default function KathiravanBot() {
             {/* Header */}
             <div className={[
               'relative flex items-center gap-3 border-b px-4 py-2.5',
-              isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-[#0d0d12]',
+              isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-gray-950',
             ].join(' ')}>
               <div className="relative h-7 w-7 shrink-0">
                 <Image
@@ -196,7 +196,7 @@ export default function KathiravanBot() {
                 />
                 <span className={[
                   'absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full border',
-                  isLight ? 'border-gray-50 bg-gray-50' : 'border-[#0d0d12] bg-[#0d0d12]',
+                  isLight ? 'border-gray-50 bg-gray-50' : 'border-gray-950 bg-gray-950',
                 ].join(' ')}>
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 </span>
@@ -209,8 +209,8 @@ export default function KathiravanBot() {
                 <span className={[
                   'flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-bold border shrink-0',
                   isLight
-                    ? 'bg-pink-100 text-pink-600 border-pink-200'
-                    : 'bg-pink-500/10 text-pink-400 border-pink-500/20',
+                    ? 'bg-accent-100 text-accent-600 border-accent-200'
+                    : 'bg-accent-500/10 text-accent-400 border-accent-500/20',
                 ].join(' ')}>
                   <Sparkles size={7} /> AI
                 </span>
@@ -226,7 +226,7 @@ export default function KathiravanBot() {
                     'shrink-0 p-2 transition-all',
                     isLight
                       ? 'text-gray-400 hover:bg-gray-200 hover:text-gray-700'
-                      : 'text-slate-400 hover:bg-white/5 hover:text-white',
+                      : 'text-gray-400 hover:bg-white/5 hover:text-white',
                   ].join(' ')}
                 >
                   <RefreshCw size={16} />
@@ -239,7 +239,7 @@ export default function KathiravanBot() {
                     'shrink-0 p-2 transition-all',
                     isLight
                       ? 'text-gray-400 hover:bg-red-100 hover:text-red-500'
-                      : 'text-slate-400 hover:bg-red-500/10 hover:text-red-400',
+                      : 'text-gray-400 hover:bg-red-500/10 hover:text-red-400',
                   ].join(' ')}
                 >
                   <X size={18} />
@@ -255,7 +255,7 @@ export default function KathiravanBot() {
                 'scrollbar-thin scrollbar-track-transparent',
                 isLight
                   ? 'bg-white scrollbar-thumb-gray-200'
-                  : 'bg-[#080810] scrollbar-thumb-white/10',
+                  : 'bg-gray-950 scrollbar-thumb-white/10',
               ].join(' ')}
             >
               <div className={[
@@ -277,17 +277,17 @@ export default function KathiravanBot() {
                     'max-w-[85%] px-5 py-4 shadow-sm text-[14.5px] leading-relaxed',
                     message.role === 'user'
                       ? isLight
-                        ? 'bg-pink-600 text-white font-medium'
-                        : 'bg-[#2a1a20] border border-pink-500/30 text-white font-medium'
+                        ? 'bg-accent-600 text-white font-medium'
+                        : 'bg-accent-600 border border-accent-400/30 text-white font-medium'
                       : isLight
                         ? 'bg-gray-100 border border-gray-200 text-gray-800'
-                        : 'bg-[#0d0d18] border border-white/10 text-slate-200',
+                        : 'bg-gray-900 border border-white/10 text-gray-200',
                   ].join(' ')}>
                     <div className={[
                       'prose prose-sm max-w-none prose-p:my-1.5 prose-pre:my-3 prose-pre:border',
                       isLight
                         ? 'prose-gray prose-strong:text-gray-900 prose-headings:text-gray-900 prose-pre:bg-gray-200 prose-pre:border-gray-300'
-                        : 'prose-invert prose-strong:text-white prose-headings:text-white prose-ul:text-slate-300 prose-pre:bg-[#15171f] prose-pre:border-white/10',
+                        : 'prose-invert prose-strong:text-white prose-headings:text-white prose-ul:text-gray-300 prose-pre:bg-gray-950 prose-pre:border-white/10',
                     ].join(' ')}>
                       {message.parts?.map((part, i) => {
                         if (part.type === 'text' && part.text) {
@@ -303,8 +303,8 @@ export default function KathiravanBot() {
                                     rel="noopener noreferrer"
                                     className={`underline transition-all ${
                                       isLight
-                                        ? 'text-pink-600 decoration-pink-600/30 hover:decoration-pink-600'
-                                        : 'text-pink-400 decoration-pink-400/30 hover:decoration-pink-400'
+                                        ? 'text-accent-600 decoration-accent-600/30 hover:decoration-accent-600'
+                                        : 'text-accent-400 decoration-accent-400/30 hover:decoration-accent-400'
                                     }`}
                                   />
                                 ),
@@ -319,7 +319,7 @@ export default function KathiravanBot() {
                           if (result?.message) {
                             return (
                               <div key={`${part.type}-${i}`} className={`italic text-xs mt-2 border-t pt-2 ${
-                                isLight ? 'text-gray-500 border-gray-200' : 'text-slate-500 border-white/5'
+                                isLight ? 'text-gray-500 border-gray-200' : 'text-gray-500 border-white/5'
                               }`}>
                                 {result.message}
                               </div>
@@ -340,12 +340,12 @@ export default function KathiravanBot() {
                   className="flex justify-start"
                 >
                   <div className={`border px-4 py-3 ${
-                    isLight ? 'bg-gray-100 border-gray-200' : 'bg-[#0d0d18] border-white/10'
+                    isLight ? 'bg-gray-100 border-gray-200' : 'bg-gray-900 border-white/10'
                   }`}>
                     <div className="flex items-center gap-1.5">
-                      <div className="h-1.5 w-1.5 animate-bounce bg-pink-500 [animation-delay:-0.3s]" />
-                      <div className="h-1.5 w-1.5 animate-bounce bg-pink-500 [animation-delay:-0.15s]" />
-                      <div className="h-1.5 w-1.5 animate-bounce bg-pink-500" />
+                      <div className="h-1.5 w-1.5 animate-bounce bg-accent-500 [animation-delay:-0.3s]" />
+                      <div className="h-1.5 w-1.5 animate-bounce bg-accent-500 [animation-delay:-0.15s]" />
+                      <div className="h-1.5 w-1.5 animate-bounce bg-accent-500" />
                     </div>
                   </div>
                 </motion.div>
@@ -377,7 +377,7 @@ export default function KathiravanBot() {
                     </div>
                     <div className="relative flex justify-center">
                       <span className={`px-3 text-[10px] font-medium uppercase tracking-wider ${
-                        isLight ? 'bg-white text-gray-500' : 'bg-[#080810] text-slate-500'
+                        isLight ? 'bg-white text-gray-500' : 'bg-gray-950 text-gray-500'
                       }`}>
                         I can help you with
                       </span>
@@ -393,31 +393,31 @@ export default function KathiravanBot() {
                         className={[
                           'group flex items-center gap-3 w-full border p-3 text-left transition-all',
                           isLight
-                            ? 'border-gray-200 bg-gray-50 hover:border-pink-300 hover:bg-pink-50'
-                            : 'border-white/5 bg-[#0d0d18] hover:border-pink-500/20 hover:bg-[#130d12]',
+                            ? 'border-gray-200 bg-gray-50 hover:border-accent-300 hover:bg-accent-50'
+                            : 'border-white/5 bg-gray-900 hover:border-accent-500/20 hover:bg-gray-800',
                         ].join(' ')}
                       >
                         <div className={[
                           'flex h-8 w-8 shrink-0 items-center justify-center transition-colors',
                           isLight
-                            ? 'bg-gray-200 text-gray-500 group-hover:bg-pink-100 group-hover:text-pink-600'
-                            : 'bg-white/5 text-slate-400 group-hover:bg-pink-500/10 group-hover:text-pink-400',
+                            ? 'bg-gray-200 text-gray-500 group-hover:bg-accent-100 group-hover:text-accent-600'
+                            : 'bg-white/5 text-gray-400 group-hover:bg-accent-500/10 group-hover:text-accent-400',
                         ].join(' ')}>
                           <item.icon size={14} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className={`text-[10px] font-medium mb-0.5 ${isLight ? 'text-gray-500' : 'text-slate-500'}`}>
+                          <p className={`text-[10px] font-medium mb-0.5 ${isLight ? 'text-gray-500' : 'text-gray-500'}`}>
                             {item.label}
                           </p>
                           <p className={`text-[12px] truncate ${
-                            isLight ? 'text-gray-700 group-hover:text-gray-900' : 'text-slate-200 group-hover:text-white'
+                            isLight ? 'text-gray-700 group-hover:text-gray-900' : 'text-gray-200 group-hover:text-white'
                           }`}>
                             {item.text}
                           </p>
                         </div>
                         <ChevronRight size={14} className={[
                           'opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0',
-                          isLight ? 'text-gray-400 group-hover:text-pink-600' : 'text-slate-600 group-hover:text-pink-400',
+                          isLight ? 'text-gray-400 group-hover:text-accent-600' : 'text-gray-600 group-hover:text-accent-400',
                         ].join(' ')} />
                       </button>
                     ))}
@@ -432,15 +432,15 @@ export default function KathiravanBot() {
             <div className={[
               'border-t px-5',
               isMobileViewport ? (isKeyboardVisible ? 'py-2.5' : 'py-3.5') : 'py-4',
-              isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-[#0d0d12]',
+              isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-gray-950',
             ].join(' ')}>
               <form
                 onSubmit={handleSubmit}
                 className={[
                   'flex items-center gap-2 border px-2 py-2 transition-all',
                   isLight
-                    ? 'border-gray-200 bg-white focus-within:border-pink-400 focus-within:shadow-[0_0_20px_-5px_rgba(236,72,153,0.15)]'
-                    : 'border-white/10 bg-[#15171f] focus-within:border-pink-500/30 focus-within:bg-[#1a1020] focus-within:shadow-[0_0_20px_-5px_rgba(236,72,153,0.2)]',
+                    ? 'border-gray-200 bg-white focus-within:border-accent-400 focus-within:shadow-[0_0_20px_-5px_rgb(var(--accent)_/_0.15)]'
+                    : 'border-white/10 bg-gray-900 focus-within:border-accent-500/30 focus-within:bg-gray-800 focus-within:shadow-[0_0_20px_-5px_rgb(var(--accent)_/_0.2)]',
                 ].join(' ')}
               >
                 <input
@@ -456,7 +456,7 @@ export default function KathiravanBot() {
                   className={[
                     'flex-1 bg-transparent px-3 outline-none min-w-0',
                     isMobileViewport ? 'text-base' : 'text-[13px]',
-                    isLight ? 'text-gray-900 placeholder:text-gray-400' : 'text-white placeholder:text-slate-500',
+                    isLight ? 'text-gray-900 placeholder:text-gray-400' : 'text-white placeholder:text-gray-500',
                   ].join(' ')}
                 />
                 <button
@@ -466,7 +466,7 @@ export default function KathiravanBot() {
                   className={[
                     'flex h-9 w-9 shrink-0 items-center justify-center shadow-lg transition-all',
                     'hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100',
-                    isLight ? 'bg-pink-600 text-white' : 'bg-pink-500 text-white',
+                    isLight ? 'bg-accent-600 text-white' : 'bg-accent-600 text-white',
                   ].join(' ')}
                 >
                   <Send size={16} />
@@ -474,7 +474,7 @@ export default function KathiravanBot() {
               </form>
               <div className="mt-2 text-center">
                 <span className={`text-[9px] font-medium tracking-wide ${
-                  isLight ? 'text-gray-400' : 'text-slate-600'
+                  isLight ? 'text-gray-400' : 'text-gray-600'
                 }`}>
                   POWERED BY AI · GROQ
                 </span>

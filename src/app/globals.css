@@ -3,8 +3,73 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Midnight Developer theme tokens.
+   * Every colour is an "R G B" triplet so Tailwind opacity modifiers work
+   * (see tailwind.config.ts). Change the palette here and the whole site follows.
+   *   Dark:  bg #0B1120 · surface #151F32 · accent #3B82F6 · accent-2 #22D3EE
+   *          text #F8FAFC · muted #94A3B8
+   */
   :root {
     --global-font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+
+    /* Neutral scale (slate tuned to the midnight palette) */
+    --gray-50: 248 250 252;   /* #F8FAFC  main text in dark */
+    --gray-100: 241 245 249;
+    --gray-200: 226 232 240;
+    --gray-300: 203 213 225;
+    --gray-400: 148 163 184;  /* #94A3B8  secondary text in dark */
+    --gray-500: 100 116 139;
+    --gray-600: 71 85 105;
+    --gray-700: 44 58 84;
+    --gray-800: 30 42 64;
+    --gray-900: 21 31 50;     /* #151F32  cards / surfaces */
+    --gray-950: 11 17 32;     /* #0B1120  main background */
+
+    /* Primary accent: blue (#3B82F6 = 500) */
+    --accent-50: 239 246 255;
+    --accent-100: 219 234 254;
+    --accent-200: 191 219 254;
+    --accent-300: 147 197 253;
+    --accent-400: 96 165 250;
+    --accent-500: 59 130 246;
+    --accent-600: 37 99 235;
+    --accent-700: 29 78 216;
+    --accent-800: 30 64 175;
+    --accent-900: 30 58 138;
+    --accent-950: 23 37 84;
+
+    /* Secondary accent: cyan (#22D3EE = 400) */
+    --accent2-50: 236 254 255;
+    --accent2-100: 207 250 254;
+    --accent2-200: 165 243 252;
+    --accent2-300: 103 232 249;
+    --accent2-400: 34 211 238;
+    --accent2-500: 6 182 212;
+    --accent2-600: 8 145 178;
+    --accent2-700: 14 116 144;
+    --accent2-800: 21 94 117;
+    --accent2-900: 22 78 99;
+    --accent2-950: 8 51 68;
+
+    /* Semantic tokens: light mode */
+    --color-bg: 255 255;
+    --color-surface: 248 250 252;
+    --color-text: 15 23 42;
+    --color-text-muted: 71 85 105;
+    --accent: 37 99 235;      /* #2563EB, 5.2:1 on white */
+    --accent2: 14 116 144;    /* #0E7490, 5.4:1 on white */
+  }
+
+  .dark {
+    --color-bg: 11 17 32;
+    --color-surface: 21 31 50;
+    --color-text: 248 250 252;
+    --color-text-muted: 148 163 184;
+    --accent: 59 130 246;     /* #3B82F6 */
+    --accent2: 34 211 238;    /* #22D3EE */
+    /* Lift gray-500 so small muted text stays above 4.5:1 on the midnight bg */
+    --gray-500: 124 139 161;
   }
 
   html {
@@ -22,7 +87,7 @@
   }
 
   body {
-    @apply bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100;
+    @apply bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-50;
     font-family: var(--global-font-family);
   }
 
@@ -37,19 +102,19 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(236, 72, 153, 0.35);
+    background: rgb(var(--accent) / 0.35);
     border-radius: 999px;
     transition: background 0.2s;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(236, 72, 153, 0.7);
+    background: rgb(var(--accent) / 0.7);
   }
 
   /* Firefox */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(236, 72, 153, 0.35) transparent;
+    scrollbar-color: rgb(var(--accent) / 0.35) transparent;
   }
 }
 
@@ -122,7 +187,7 @@
   }
 
   .blog-content blockquote {
-    border-left: 3px solid #ff4081;
+    border-left: 3px solid rgb(var(--accent));
     padding-left: 1.25em;
     margin: 1.75em 0;
     font-style: italic;
@@ -183,7 +248,7 @@
   }
 
   .blog-content a {
-    @apply text-[#ff4081] underline underline-offset-2 decoration-[#ff4081]/40 hover:decoration-[#ff4081];
+    @apply text-accent-600 dark:text-accent-400 underline underline-offset-2 decoration-accent/40 hover:decoration-accent;
     transition: text-decoration-color 0.15s;
   }
 
@@ -197,18 +262,18 @@
   }
 
   .toc-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(236, 72, 153, 0.3);
+    background: rgb(var(--accent) / 0.3);
     border-radius: 999px;
   }
 
   .toc-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(236, 72, 153, 0.6);
+    background: rgb(var(--accent) / 0.6);
   }
 
   /* ── end blog prose ── */
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors text-sm;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-accent-600 hover:bg-accent-700 text-white rounded-lg font-medium transition-colors text-sm;
   }
 
   .btn-secondary {
@@ -254,22 +319,22 @@
 }
 
 .trail-cursor__dot > span {
-  background: rgba(255, 64, 129, 0.18);
+  background: rgb(var(--accent2) / 0.18);
   backdrop-filter: blur(1px);
 }
 
 .dark .trail-cursor__dot > span {
-  background: rgba(255, 64, 129, 0.22);
-  box-shadow: 0 0 18px rgba(255, 64, 129, 0.25);
+  background: rgb(var(--accent2) / 0.16);
+  box-shadow: 0 0 18px rgb(var(--accent) / 0.35);
 }
 
 .trail-cursor__ring > span {
-  border: 1.5px solid #ff4081;
+  border: 1.5px solid rgb(var(--accent));
 }
 
 .trail-cursor[data-hover] .trail-cursor__dot > span {
   transform: translate(-50%, -50%) scale(1.5);
-  background: rgba(255, 64, 129, 0.14);
+  background: rgb(var(--accent2) / 0.14);
 }
 
 .trail-cursor[data-hover] .trail-cursor__ring > span {

@@ -61,8 +61,8 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           onClick={() => setActiveFilter("all")}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "all"
-              ? "border-[#ff4081] dark:border-[#ff4081] bg-pink-50 dark:bg-pink-950/40 text-[#ff4081] dark:text-pink-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-pink-300 dark:hover:border-pink-800/60"
+              ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
+              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
           }`}
         >
           <span>✦</span>
@@ -73,8 +73,8 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           onClick={() => setActiveFilter("ai")}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "ai"
-              ? "border-[#ff4081] dark:border-[#ff4081] bg-pink-50 dark:bg-pink-950/40 text-[#ff4081] dark:text-pink-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-pink-300 dark:hover:border-pink-800/60"
+              ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
+              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
           }`}
         >
           <span>◉</span>
@@ -85,11 +85,11 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           onClick={() => setActiveFilter("others")}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "others"
-              ? "border-[#ff4081] dark:border-[#ff4081] bg-pink-50 dark:bg-pink-950/40 text-[#ff4081] dark:text-pink-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-pink-300 dark:hover:border-pink-800/60"
+              ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
+              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
           }`}
         >
-          <span className="text-[#ff4081]">⊗</span>
+          <span className="text-accent-600 dark:text-accent-400">⊗</span>
           Others
         </button>
       </motion.div>
@@ -128,10 +128,10 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
       >
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-pink-300 dark:border-pink-800/60 text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-accent-300 dark:border-accent-800/60 text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors"
         >
           View All Projects
-          <span className="text-[#ff4081]">→</span>
+          <span className="text-accent-600 dark:text-accent-400">→</span>
         </Link>
       </motion.div>
     </>

@@ -87,7 +87,7 @@ const ImagePopup = ({
               <iframe
                 src={`${src}#toolbar=0`}
                 title={alt}
-                className="w-full h-[80vh] rounded-2xl border-2 border-pink-400/30"
+                className="w-full h-[80vh] rounded-2xl border-2 border-accent-400/30"
               />
             ) : (
               <Image
@@ -95,7 +95,7 @@ const ImagePopup = ({
                 alt={alt}
                 width={800}
                 height={600}
-                className="w-full h-[80vh] object-contain border-2 border-pink-400/30"
+                className="w-full h-[80vh] object-contain border-2 border-accent-400/30"
               />
             )}
           </motion.div>
@@ -109,10 +109,10 @@ const ImagePopup = ({
 
 const getTypeColor = (type: string) => {
   switch (type) {
-    case "achievement": return "from-pink-500 to-rose-500";
-    case "experience":  return "from-pink-400 to-pink-600";
-    case "education":   return "from-pink-300 to-pink-500";
-    default:            return "from-pink-400 to-pink-600";
+    case "achievement": return "from-accent-500 to-rose-500";
+    case "experience":  return "from-accent-400 to-accent-600";
+    case "education":   return "from-accent-300 to-accent-500";
+    default:            return "from-accent-400 to-accent-600";
   }
 };
 
@@ -139,34 +139,34 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
         transition={{ duration: 0.5 }}
         className="md:hidden mb-4"
       >
-        <div className="backdrop-blur-sm bg-white/60 dark:bg-neutral-950/50 border border-pink-200/60 dark:border-pink-800/60 rounded-2xl p-4 shadow-lg">
+        <div className="backdrop-blur-sm bg-white/60 dark:bg-gray-900/70 border border-accent-200/60 dark:border-accent-800/60 rounded-2xl p-4 shadow-lg">
           {/* Top row: icon + title + date badge */}
           <div className="flex items-start gap-3 mb-3">
             <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${getTypeColor(exp.type)} flex items-center justify-center flex-shrink-0 shadow-md`}>
               {getIcon(exp.iconType)}
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-base font-bold text-gray-900 dark:text-neutral-100 leading-tight">{exp.name}</h3>
-              <span className="inline-block mt-1 text-[10px] bg-pink-100 dark:bg-pink-900/40 border border-pink-300 dark:border-pink-800/60 text-pink-700 dark:text-pink-300 px-2 py-0.5 rounded-full">
+              <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 leading-tight">{exp.name}</h3>
+              <span className="inline-block mt-1 text-[10px] bg-accent-100 dark:bg-accent-900/40 border border-accent-300 dark:border-accent-800/60 text-accent-700 dark:text-accent-300 px-2 py-0.5 rounded-full">
                 {exp.duration}
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 text-pink-600 dark:text-pink-400 mb-1">
+          <div className="flex items-center gap-1.5 text-accent-600 dark:text-accent-400 mb-1">
             <LuUser className="w-3 h-3 flex-shrink-0" />
             <span className="text-xs font-medium">{exp.role}</span>
           </div>
           {exp.company && (
-            <div className="flex items-center gap-1.5 text-gray-600 dark:text-neutral-400 mb-2">
+            <div className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 mb-2">
               <LuBuilding className="w-3 h-3 flex-shrink-0" />
               <span className="text-xs">{exp.company}</span>
             </div>
           )}
-          <p className="text-xs text-gray-600 dark:text-neutral-400 leading-relaxed">{exp.description}</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{exp.description}</p>
           {exp.technologies && exp.technologies.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-3">
               {exp.technologies.map((tech: string) => (
-                <span key={tech} className="px-2 py-0.5 text-[10px] rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 border border-pink-300 dark:border-pink-800/40 font-medium">
+                <span key={tech} className="px-2 py-0.5 text-[10px] rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 border border-accent-300 dark:border-accent-800/40 font-medium">
                   {tech}
                 </span>
               ))}
@@ -176,11 +176,11 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
             <button
               type="button"
               onClick={() => setShowImagePopup(true)}
-              className="mt-3 inline-flex items-center gap-2 px-2.5 py-1.5 bg-pink-100 dark:bg-pink-900/20 hover:bg-pink-200 dark:hover:bg-pink-900/40 border border-pink-300 dark:border-pink-800/60 rounded-lg transition-colors duration-200 group"
+              className="mt-3 inline-flex items-center gap-2 px-2.5 py-1.5 bg-accent-100 dark:bg-accent-900/20 hover:bg-accent-200 dark:hover:bg-accent-900/40 border border-accent-300 dark:border-accent-800/60 rounded-lg transition-colors duration-200 group"
             >
-              <div className="relative w-9 h-12 bg-gradient-to-br from-pink-200 dark:from-pink-900/40 to-pink-100 dark:to-pink-800/40 rounded border border-pink-300 dark:border-pink-800/40 overflow-hidden flex items-center justify-center flex-shrink-0">
+              <div className="relative w-9 h-12 bg-gradient-to-br from-accent-200 dark:from-accent-900/40 to-accent-100 dark:to-accent-800/40 rounded border border-accent-300 dark:border-accent-800/40 overflow-hidden flex items-center justify-center flex-shrink-0">
                 {exp.certificate.endsWith('.pdf') ? (
-                  <span className="text-[8px] font-bold text-pink-700 dark:text-pink-400">PDF</span>
+                  <span className="text-[8px] font-bold text-accent-700 dark:text-accent-400">PDF</span>
                 ) : (
                   <Image
                     src={exp.certificate}
@@ -191,7 +191,7 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
                   />
                 )}
               </div>
-              <span className="text-[10px] font-medium text-pink-700 dark:text-pink-300 group-hover:text-pink-800 dark:group-hover:text-pink-200">Certificate</span>
+              <span className="text-[10px] font-medium text-accent-700 dark:text-accent-300 group-hover:text-accent-800 dark:group-hover:text-accent-200">Certificate</span>
             </button>
           )}
         </div>
@@ -208,7 +208,7 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
               whileHover={{ scale: 1.02 }}
-              className="backdrop-blur-sm bg-white/60 dark:bg-neutral-950/50 border border-pink-200/60 dark:border-pink-800/60 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="backdrop-blur-sm bg-white/60 dark:bg-gray-900/70 border border-accent-200/60 dark:border-accent-800/60 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
             >
               <CardContent exp={exp} onImageOpen={() => setShowImagePopup(true)} />
             </motion.div>
@@ -217,7 +217,7 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
 
         {/* CENTER spine */}
         <div className="flex flex-col items-center">
-          <div className="relative z-10 bg-pink-100 dark:bg-pink-900/30 backdrop-blur-sm border border-pink-300 dark:border-pink-800/60 text-pink-700 dark:text-pink-300 px-3 py-1.5 rounded-full text-xs font-medium shadow-lg whitespace-nowrap text-center">
+          <div className="relative z-10 bg-accent-100 dark:bg-accent-900/30 backdrop-blur-sm border border-accent-300 dark:border-accent-800/60 text-accent-700 dark:text-accent-300 px-3 py-1.5 rounded-full text-xs font-medium shadow-lg whitespace-nowrap text-center">
             {exp.duration}
           </div>
           <motion.div
@@ -225,7 +225,7 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className={`relative z-10 mt-3 w-9 h-9 rounded-full bg-gradient-to-br ${getTypeColor(exp.type)} shadow-lg shadow-pink-500/40 flex items-center justify-center flex-shrink-0`}
+            className={`relative z-10 mt-3 w-9 h-9 rounded-full bg-gradient-to-br ${getTypeColor(exp.type)} shadow-lg shadow-accent-500/40 flex items-center justify-center flex-shrink-0`}
           >
             {getIcon(exp.iconType)}
           </motion.div>
@@ -240,7 +240,7 @@ const ExperienceCard = memo(({ exp }: { exp: Experience }) => {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
               whileHover={{ scale: 1.02 }}
-              className="backdrop-blur-sm bg-white/60 dark:bg-neutral-950/50 border border-pink-200/60 dark:border-pink-800/60 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="backdrop-blur-sm bg-white/60 dark:bg-gray-900/70 border border-accent-200/60 dark:border-accent-800/60 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
             >
               <CardContent exp={exp} onImageOpen={() => setShowImagePopup(true)} />
             </motion.div>
@@ -264,22 +264,22 @@ ExperienceCard.displayName = "ExperienceCard";
 
 const CardContent = ({ exp, onImageOpen }: { exp: Experience; onImageOpen: () => void }) => (
   <div>
-    <h3 className="text-base md:text-xl font-bold text-gray-900 dark:text-neutral-100 mb-2">
+    <h3 className="text-base md:text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
       {exp.name}
     </h3>
     <div className="flex flex-col gap-1 mb-3">
-      <div className="flex items-center gap-2 text-pink-600 dark:text-pink-400">
+      <div className="flex items-center gap-2 text-accent-600 dark:text-accent-400">
         <LuUser className="w-3.5 h-3.5 flex-shrink-0" />
         <span className="text-sm font-medium">{exp.role}</span>
       </div>
       {exp.company && (
-        <div className="flex items-center gap-2 text-gray-600 dark:text-neutral-400">
+        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
           <LuBuilding className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="text-sm">{exp.company}</span>
         </div>
       )}
     </div>
-    <p className="text-sm text-gray-600 dark:text-neutral-400 leading-relaxed mb-3">
+    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
       {exp.description}
     </p>
     {exp.technologies && exp.technologies.length > 0 && (
@@ -287,7 +287,7 @@ const CardContent = ({ exp, onImageOpen }: { exp: Experience; onImageOpen: () =>
         {exp.technologies.map((tech: string) => (
           <span
             key={tech}
-            className="px-2.5 py-0.5 text-xs rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 border border-pink-300 dark:border-pink-800/40 font-medium"
+            className="px-2.5 py-0.5 text-xs rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 border border-accent-300 dark:border-accent-800/40 font-medium"
           >
             {tech}
           </span>
@@ -298,11 +298,11 @@ const CardContent = ({ exp, onImageOpen }: { exp: Experience; onImageOpen: () =>
       <button
         type="button"
         onClick={onImageOpen}
-        className="mt-4 inline-flex items-center gap-2 px-3 py-2 bg-pink-100 dark:bg-pink-900/20 hover:bg-pink-200 dark:hover:bg-pink-900/40 border border-pink-300 dark:border-pink-800/60 rounded-lg transition-colors duration-200 group"
+        className="mt-4 inline-flex items-center gap-2 px-3 py-2 bg-accent-100 dark:bg-accent-900/20 hover:bg-accent-200 dark:hover:bg-accent-900/40 border border-accent-300 dark:border-accent-800/60 rounded-lg transition-colors duration-200 group"
       >
-        <div className="relative w-12 h-16 bg-gradient-to-br from-pink-200 dark:from-pink-900/40 to-pink-100 dark:to-pink-800/40 rounded border border-pink-300 dark:border-pink-800/40 overflow-hidden flex items-center justify-center">
+        <div className="relative w-12 h-16 bg-gradient-to-br from-accent-200 dark:from-accent-900/40 to-accent-100 dark:to-accent-800/40 rounded border border-accent-300 dark:border-accent-800/40 overflow-hidden flex items-center justify-center">
           {exp.certificate.endsWith('.pdf') ? (
-            <span className="text-xs font-bold text-pink-700 dark:text-pink-400">PDF</span>
+            <span className="text-xs font-bold text-accent-700 dark:text-accent-400">PDF</span>
           ) : (
             <Image
               src={exp.certificate}
@@ -313,7 +313,7 @@ const CardContent = ({ exp, onImageOpen }: { exp: Experience; onImageOpen: () =>
             />
           )}
         </div>
-        <span className="text-xs font-medium text-pink-700 dark:text-pink-300 group-hover:text-pink-800 dark:group-hover:text-pink-200">View Certificate</span>
+        <span className="text-xs font-medium text-accent-700 dark:text-accent-300 group-hover:text-accent-800 dark:group-hover:text-accent-200">View Certificate</span>
       </button>
     )}
   </div>
@@ -325,19 +325,19 @@ export default function ExperienceTimeline() {
       <div className="max-w-5xl mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
           <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-            Experience <span className="text-[#ff4081]">&</span> Achievements
+            Experience <span className="text-accent-600 dark:text-accent-400">&</span> Achievements
             <span className="inline-block ml-3">
-              <FaAward className="text-[#ff4081]" />
+              <FaAward className="text-accent-600 dark:text-accent-400" />
             </span>
           </h2>
-          <p className="text-lg text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             My journey through various achievements, experiences, and milestones
           </p>
         </div>
 
         {/* Single continuous line behind all cards */}
         <div className="relative">
-          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-pink-300/40 via-pink-400/70 to-pink-300/40" />
+          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent-300/40 via-accent-400/70 to-accent-300/40" />
           <div className="relative z-10">
             {experienceData.map((exp, index) => (
               <ExperienceCard key={exp.id || index} exp={exp} />
@@ -346,8 +346,8 @@ export default function ExperienceTimeline() {
         </div>
 
         <div className="text-center mt-8 md:mt-12">
-          <div className="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-pink-100 to-pink-50 dark:from-pink-900/30 dark:to-pink-800/20 rounded-full text-pink-700 dark:text-pink-300 font-medium border border-pink-300 dark:border-pink-800/60 shadow-lg">
-            <HiStar className="text-pink-500" />
+          <div className="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-accent-100 to-accent-50 dark:from-accent-900/30 dark:to-accent-800/20 rounded-full text-accent-700 dark:text-accent-300 font-medium border border-accent-300 dark:border-accent-800/60 shadow-lg">
+            <HiStar className="text-accent-500" />
             <span>Always striving for excellence!</span>
           </div>
         </div>

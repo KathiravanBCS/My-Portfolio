@@ -133,7 +133,7 @@ export function TableOfContents({ headings, type = "blog" }: TableOfContentsProp
           className="w-full flex items-center justify-between p-4 border rounded-xl text-left transition-colors bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10"
         >
           <div className="flex items-center gap-2">
-            <svg aria-hidden="true" className="w-4 h-4 text-[#ff4081]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-4 h-4 text-accent-600 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h10" />
             </svg>
             <span className="font-medium font-mono text-sm">TABLE OF CONTENTS</span>
@@ -186,7 +186,7 @@ export function TableOfContents({ headings, type = "blog" }: TableOfContentsProp
         )}
       >
         <div className="mb-5 flex items-center gap-2">
-          <svg aria-hidden="true" className="w-4 h-4 text-[#ff4081]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-4 h-4 text-accent-600 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h10" />
           </svg>
           <h3 className="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-gray-400">
@@ -213,7 +213,7 @@ export function TableOfContents({ headings, type = "blog" }: TableOfContentsProp
                 >
                   <span className={cn(
                     "font-mono text-xs shrink-0 w-5 text-right transition-colors",
-                    isActive ? "text-[#ff4081] font-bold" : "text-gray-400 dark:text-gray-600",
+                    isActive ? "text-accent-600 dark:text-accent-400 font-bold" : "text-gray-400 dark:text-gray-600",
                     h.level === 3 && "italic"
                   )}>
                     {num}
@@ -221,7 +221,7 @@ export function TableOfContents({ headings, type = "blog" }: TableOfContentsProp
                   <span className={cn("leading-snug", isActive && "font-medium")}>{h.text}</span>
                 </a>
                 {isActive && (
-                  <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-0.5 h-4 bg-[#ff4081] rounded-full" />
+                  <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-0.5 h-4 bg-accent-600 rounded-full" />
                 )}
               </li>
             );

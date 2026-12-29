@@ -58,7 +58,7 @@ export async function sendThankYouEmail(
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
   <p>Hi ${visitorName},</p>
   <p>Thank you for reaching out! I've received your message:</p>
-  <blockquote style="border-left: 3px solid #ff4081; padding-left: 15px; margin: 20px 0; color: #555;">
+  <blockquote style="border-left: 3px solid #3B82F6; padding-left: 15px; margin: 20px 0; color: #555;">
     ${message}
   </blockquote>
   <p>I'll review your inquiry and respond from <strong>${process.env.RESEND_TO_EMAIL || 'kathiravanvittopa717@gmail.com'}</strong> soon.</p>

@@ -95,16 +95,16 @@ export default function Skills() {
           className="text-center mb-16"
         >
           <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
-            My <span className="text-[#ff4081]">Skills</span>{" "}
+            My <span className="text-accent-600 dark:text-accent-400">Skills</span>{" "}
             <motion.span
               animate={{ rotate: [0, 15, -15, 0] }}
               transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
               className="inline-block ml-3"
             >
-              <FaStar className="text-[#ff4081] h-6 w-6 md:h-10 md:w-10" />
+              <FaStar className="text-accent-600 dark:text-accent-400 h-6 w-6 md:h-10 md:w-10" />
             </motion.span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             A comprehensive overview of the technologies and tools I work with
             to bring ideas to life
           </p>
@@ -171,7 +171,7 @@ export default function Skills() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-12 md:mt-16"
         >
-          <p className="text-gray-700 dark:text-neutral-400 mb-6">
+          <p className="text-gray-700 dark:text-gray-400 mb-6">
             Always learning and expanding my skill set to stay current with the
             latest technologies
           </p>

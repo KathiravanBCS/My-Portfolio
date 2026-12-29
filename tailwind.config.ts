@@ -1,10 +1,37 @@
 import type { Config } from "tailwindcss";
 
+const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
+
+// Builds a Tailwind colour scale backed by CSS variables, so classes such as
+// `bg-accent-500/20` keep working with opacity modifiers.
+function scale(name: string) {
+  const out: Record<string, string> = {
+    DEFAULT: `rgb(var(--${name}) / <alpha-value>)`,
+  };
+  for (const shade of SHADES) {
+    out[shade] = `rgb(var(--${name}-${shade}) / <alpha-value>)`;
+  }
+  return out;
+}
+
 const config: Config = {
   content: ["./src/**/*.{ts,tsx,mdx}"],
   darkMode: "class",
   theme: {
     extend: {
+      colors: {
+        // Midnight Developer palette. Values live as RGB triplets in
+        // src/app/globals.css so one file controls the whole theme.
+        accent: scale("accent"),
+        accent2: scale("accent2"),
+        gray: scale("gray"),
+        midnight: {
+          bg: "rgb(var(--color-bg) / <alpha-value>)",
+          surface: "rgb(var(--color-surface) / <alpha-value>)",
+          text: "rgb(var(--color-text) / <alpha-value>)",
+          muted: "rgb(var(--color-text-muted) / <alpha-value>)",
+        },
+      },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],

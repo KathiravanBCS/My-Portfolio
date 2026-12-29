@@ -16,16 +16,16 @@ export default function GalleryView() {
         className="text-center mb-12"
       >
         <h1 className="text-2xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
-          Photo <span className="text-[#ff4081]">Gallery</span>{" "}
+          Photo <span className="text-accent-600 dark:text-accent-400">Gallery</span>{" "}
           <motion.span
             animate={{ rotate: [0, 15, -15, 0] }}
             transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
             className="inline-block ml-1"
           >
-            <FaStar className="text-[#ff4081] h-5 w-5 md:h-8 md:w-8 inline" />
+            <FaStar className="text-accent-600 dark:text-accent-400 h-5 w-5 md:h-8 md:w-8 inline" />
           </motion.span>
         </h1>
-        <p className="text-lg text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto">
+        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
           A visual journey through my work and experiences
         </p>
       </motion.div>
@@ -45,7 +45,7 @@ export default function GalleryView() {
               stiffness: 100,
             }}
             whileHover={{ scale: 1.02 }}
-            className="mb-4 break-inside-avoid overflow-hidden rounded-lg border border-pink-200/50 dark:border-pink-800/30 shadow-sm hover:shadow-lg transition-shadow duration-300"
+            className="mb-4 break-inside-avoid overflow-hidden rounded-lg border border-accent-200/50 dark:border-accent-800/30 shadow-sm hover:shadow-lg transition-shadow duration-300"
           >
             <Image
               src={image.src}

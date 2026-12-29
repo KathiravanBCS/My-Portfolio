@@ -11,11 +11,11 @@ interface ProfilePortraitProps {
 const portraitStyles = {
   outline: cn(
     "pointer-events-none absolute -inset-2 -rotate-3 rounded-[2rem]",
-    "border border-pink-300 dark:border-pink-800/70",
+    "border border-accent-300 dark:border-accent-800/70",
   ),
   card: cn(
     "group relative aspect-square overflow-hidden rounded-[1.75rem]",
-    "border border-gray-200 bg-gray-100 shadow-xl shadow-pink-950/10",
+    "border border-gray-200 bg-gray-100 shadow-xl shadow-accent-950/10",
     "dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/30",
   ),
   photo: cn(
@@ -51,7 +51,7 @@ export function ProfilePortrait({ compact = false, priority = false }: ProfilePo
               <span className={portraitStyles.label}>The person behind the code</span>
               <span className="mt-1 block text-lg font-semibold">{person.name}</span>
             </div>
-            <CodeIcon className="h-6 w-6 text-[#ff4081]" aria-hidden="true" />
+            <CodeIcon className="h-6 w-6 text-accent-600 dark:text-accent-400" aria-hidden="true" />
           </figcaption>
         )}
       </figure>

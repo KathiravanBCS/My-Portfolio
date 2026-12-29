@@ -43,9 +43,9 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 const categoryColors: Record<string, string> = {
-  "All": "text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/30 border-pink-200 dark:border-pink-800",
+  "All": "text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-950/30 border-accent-200 dark:border-accent-800",
   "Learning & Tutorials": "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800",
-  "Market Trends & Industry Insights": "text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800",
+  "Market Trends & Industry Insights": "text-accent2-600 dark:text-accent2-400 bg-accent2-50 dark:bg-accent2-950/30 border-accent2-200 dark:border-accent2-800",
   "Project Case Studies": "text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800",
   "Technical Deep Dives": "text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800",
   Uncategorized: "text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-950/30 border-gray-200 dark:border-gray-800",
@@ -184,7 +184,7 @@ export function PostsByCategory({
                   transition={{ duration: 0.3 }}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border font-medium transition-all whitespace-nowrap flex-shrink-0 ${
                     activeCategory === category
-                      ? "bg-gradient-to-r from-[#ff4081] to-[#ff1b6b] text-white border-transparent shadow-lg"
+                      ? "bg-gradient-to-r from-accent to-accent2 text-white border-transparent shadow-lg"
                       : `${categoryColors[category]} hover:shadow-md`
                   }`}
                 >

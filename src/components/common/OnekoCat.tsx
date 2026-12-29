@@ -432,7 +432,7 @@ export default function OnekoCat() {
           zIndex: 9999,
           backgroundImage: `url(${spriteImage})`,
           transition: 'transform 0.1s ease-out',
-          filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))',
+          filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3)) drop-shadow(0 0 6px rgb(var(--accent) / 0.35))',
           opacity: isDisabled ? 0.5 : 1,
           touchAction: 'none',
           userSelect: 'none',
@@ -462,8 +462,8 @@ export default function OnekoCat() {
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            border: '1px solid rgba(255,255,255,0.15)',
-            backgroundColor: 'rgba(0,0,0,0.6)',
+            border: '1px solid rgb(var(--accent) / 0.45)',
+            backgroundColor: 'rgba(21,31,50,0.85)',
             backdropFilter: 'blur(8px)',
             cursor: 'pointer',
             display: 'flex',
@@ -473,8 +473,8 @@ export default function OnekoCat() {
             padding: 0,
             transition: 'background 0.2s',
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.6)'; }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgb(var(--accent) / 0.25)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(21,31,50,0.85)'; }}
         >
           {spriteType === 'cat' ? '🐱' : '🐶'}
         </button>
@@ -482,12 +482,12 @@ export default function OnekoCat() {
         {showSwitcher && (
           <div
             style={{
-              backgroundColor: 'rgba(0,0,0,0.88)',
+              backgroundColor: 'rgba(11,17,32,0.94)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(255,255,255,0.12)',
+              border: '1px solid rgb(var(--accent) / 0.3)',
               borderRadius: '10px',
               padding: '4px',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.45), 0 0 0 1px rgb(var(--accent2) / 0.08)',
               minWidth: '130px',
             }}
           >
@@ -499,9 +499,9 @@ export default function OnekoCat() {
                 width: '100%',
                 padding: '8px 12px',
                 textAlign: 'left',
-                background: spriteType === 'cat' ? 'rgba(255,255,255,0.12)' : 'transparent',
+                background: spriteType === 'cat' ? 'rgb(var(--accent) / 0.22)' : 'transparent',
                 border: 'none',
-                color: '#fff',
+                color: '#F8FAFC',
                 cursor: 'pointer',
                 borderRadius: '6px',
                 fontSize: '13px',
@@ -523,9 +523,9 @@ export default function OnekoCat() {
                 width: '100%',
                 padding: '8px 12px',
                 textAlign: 'left',
-                background: spriteType === 'dog' ? 'rgba(255,255,255,0.12)' : 'transparent',
+                background: spriteType === 'dog' ? 'rgb(var(--accent) / 0.22)' : 'transparent',
                 border: 'none',
-                color: '#fff',
+                color: '#F8FAFC',
                 cursor: 'pointer',
                 borderRadius: '6px',
                 fontSize: '13px',
@@ -550,7 +550,7 @@ export default function OnekoCat() {
                 textAlign: 'left',
                 background: 'transparent',
                 border: 'none',
-                color: isDisabled ? '#a3e635' : '#f87171',
+                color: isDisabled ? '#22D3EE' : '#94A3B8',
                 cursor: 'pointer',
                 borderRadius: '6px',
                 fontSize: '13px',
