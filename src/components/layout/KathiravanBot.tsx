@@ -95,7 +95,7 @@ export default function KathiravanBot() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = input.trim();
-    if (trimmed && trimmed.length <= 2000) {
+    if (trimmed && trimmed.length <= 1000) {
       if (error) clearError();
       sendMessage({ text: trimmed });
       setInput('');
@@ -452,7 +452,7 @@ export default function KathiravanBot() {
                   onBlur={() => setIsKeyboardVisible(false)}
                   placeholder="Ask anything..."
                   disabled={isLoading}
-                  maxLength={2000}
+                  maxLength={1000}
                   className={[
                     'flex-1 bg-transparent px-3 outline-none min-w-0',
                     isMobileViewport ? 'text-base' : 'text-[13px]',

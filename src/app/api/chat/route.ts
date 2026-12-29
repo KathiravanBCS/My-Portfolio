@@ -1,14 +1,23 @@
 import { createGroq } from '@ai-sdk/groq';
-import { APICallError, RetryError, convertToModelMessages, stepCountIs, streamText } from 'ai';
+import {
+  APICallError,
+  RetryError,
+  convertToModelMessages,
+  createUIMessageStream,
+  createUIMessageStreamResponse,
+  stepCountIs,
+  streamText,
+} from 'ai';
 import type { UIMessage } from 'ai';
 import { CAPPYBOT_SYSTEM_PROMPT } from '@/lib/cappybot-context';
 import { cappybotTools } from '@/lib/cappybot-tools';
+import { MAX_HISTORY_MESSAGES, checkUserMessage, textOf } from '@/lib/chat-guard';
 import { getClientIdentifier, rateLimit } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   try {
     const clientId = getClientIdentifier(request);
-    const rateLimitResult = rateLimit(clientId, { maxRequests: 20, windowMs: 60000 });
+    const rateLimitResult = rateLimit(clientId, { maxRequests: 10, windowMs: 60000 });
 
     if (!rateLimitResult.success) {
       return Response.json(
@@ -35,7 +44,22 @@ export async function POST(request: Request) {
       );
     }
 
-    const { messages } = await request.json() as { messages: Omit<UIMessage, 'id'>[] };
+    const body = await request.json() as { messages?: Omit<UIMessage, 'id'>[] };
+    // Only visitor and assistant turns are accepted; a forged "system" message is dropped.
+    const messages = (Array.isArray(body.messages) ? body.messages : [])
+      .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && Array.isArray(m.parts))
+      .slice(-MAX_HISTORY_MESSAGES);
+
+    const lastUser = [...messages].reverse().find((m) => m.role === 'user');
+    if (!lastUser) {
+      return Response.json({ error: 'No message to answer.' }, { status: 400 });
+    }
+
+    // Off-topic requests and prompt-injection attempts get a fixed reply without a model call.
+    const guard = checkUserMessage(textOf(lastUser));
+    if (!guard.ok) {
+      return cannedReply(guard.reply);
+    }
 
     const groq = createGroq({ apiKey });
 
@@ -44,11 +68,12 @@ export async function POST(request: Request) {
       model: groq(process.env.GROQ_MODEL || 'openai/gpt-oss-120b'),
       system: CAPPYBOT_SYSTEM_PROMPT,
       // Only the recent turns are sent, which keeps each request small and cheap.
-      messages: convertToModelMessages(messages.slice(-20)),
+      messages: convertToModelMessages(messages),
       tools: cappybotTools,
       // Lets the model reply in words after the contact-email tool has run.
       stopWhen: stepCountIs(3),
-      maxOutputTokens: 2048,
+      // Reasoning tokens count toward this cap, so it is higher than the visible reply.
+      maxOutputTokens: 1200,
       temperature: 0.6,
       maxRetries: 1,
       // gpt-oss is a reasoning model; keep its thinking short so replies stay quick.
@@ -93,4 +118,17 @@ function describeChatError(error: unknown): string {
     return 'The chat assistant is misconfigured (model not found). Please try again later. [404]';
   }
   return `Sorry, I could not answer just now. Please try again in a moment.${status ? ` [${status}]` : ''}`;
+}
+
+// Streams a fixed assistant message in the same format the model would use.
+function cannedReply(text: string): Response {
+  const stream = createUIMessageStream({
+    execute: ({ writer }) => {
+      const id = 'guard';
+      writer.write({ type: 'text-start', id });
+      writer.write({ type: 'text-delta', id, delta: text });
+      writer.write({ type: 'text-end', id });
+    },
+  });
+  return createUIMessageStreamResponse({ stream });
 }
