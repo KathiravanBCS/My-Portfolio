@@ -81,6 +81,8 @@ export async function POST(request: Request) {
     });
 
     const response = result.toUIMessageStreamResponse({
+      // Keep the model's internal reasoning on the server; visitors only get the answer.
+      sendReasoning: false,
       onError: (error) => {
         // Always log the real cause, so it shows up in the Vercel runtime logs.
         console.error('Chat stream error:', error);
