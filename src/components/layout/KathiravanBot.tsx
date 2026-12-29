@@ -358,7 +358,9 @@ export default function KathiravanBot() {
                     isLight ? 'bg-red-50 border-red-200 text-red-700' : 'bg-red-500/10 border-red-500/30 text-red-300'
                   }`}
                 >
-                  Sorry, I couldn't reply just now. Please try again in a moment.
+                  {error.message && !error.message.trim().startsWith('{')
+                    ? error.message
+                    : "Sorry, I couldn't reply just now. Please try again in a moment."}
                 </div>
               )}
 
