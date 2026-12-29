@@ -32,7 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -5, transition: { duration: 0.3 } }}
-      className="overflow-hidden group relative backdrop-blur-sm bg-white dark:bg-neutral-950/50 border border-pink-200 dark:border-pink-800/60 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+      className="overflow-hidden group relative backdrop-blur-sm bg-white dark:bg-gray-900/70 border border-accent-200 dark:border-accent-800/60 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
     >
       {images.length > 0 && (
         <div className="relative aspect-video overflow-hidden">
@@ -74,7 +74,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {content?.trim() && (
               <Link
                 href={href}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ff4081] hover:text-[#e0356e] hover:underline transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300 hover:underline transition-colors"
               >
                 Read case study
                 <svg
@@ -98,7 +98,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#ff4081] hover:underline transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 hover:underline transition-colors"
               >
                 View project
                 <svg

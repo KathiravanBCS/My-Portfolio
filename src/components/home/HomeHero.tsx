@@ -33,21 +33,21 @@ const styles = {
   copy: cn("min-w-0 text-left", "motion-safe:animate-slide-up"),
   eyebrow: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),
   title: cn("font-mono text-4xl font-bold leading-tight tracking-tight lg:text-5xl", "text-gray-900 dark:text-white"),
-  role: cn("mb-5 mt-4 text-xl font-medium", "text-[#ff4081]"),
+  role: cn("mb-5 mt-4 text-xl font-medium", "text-accent-600 dark:text-accent-400"),
   description: cn("max-w-xl text-base leading-relaxed", "text-gray-600 dark:text-gray-400"),
   actions: cn("my-7 flex flex-wrap items-center gap-3"),
   button: cn(
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium",
     "motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4081]",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
   ),
-  primary: cn("bg-[#ff4081] text-white hover:bg-[#e0356e]"),
-  secondary: cn("border border-pink-200 text-gray-900 hover:bg-pink-50", "dark:border-pink-800/60 dark:text-white dark:hover:bg-pink-950/30"),
-  social: cn("text-gray-600 hover:text-[#ff4081]", "dark:text-gray-400 dark:hover:text-[#ff4081]"),
+  primary: cn("bg-accent-600 text-white hover:bg-accent-700"),
+  secondary: cn("border border-accent-200 text-gray-900 hover:bg-accent-50", "dark:border-accent-800/60 dark:text-white dark:hover:bg-accent-950/30"),
+  social: cn("text-gray-600 hover:text-accent-600 dark:hover:text-accent-400", "dark:text-gray-400 dark:hover:text-accent-400"),
   portrait: cn("order-first mx-auto w-[calc(100%-24px)] max-w-sm", "md:order-last md:w-full", "motion-safe:animate-fade-in"),
   marquee: cn("flex w-max gap-10 whitespace-nowrap", "motion-safe:animate-marquee motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"),
   tech: cn("flex items-center gap-2 font-mono text-sm", "text-gray-600 dark:text-gray-400"),
-  down: cn("text-[#ff4081] hover:text-[#e0356e]", "motion-safe:animate-[portrait-float_3s_ease-in-out_infinite]"),
+  down: cn("text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300", "motion-safe:animate-[portrait-float_3s_ease-in-out_infinite]"),
 };
 
 export function HomeHero() {
@@ -66,12 +66,12 @@ export function HomeHero() {
       <div className={styles.layout}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
-            <span className="h-px w-7 bg-[#ff4081]" aria-hidden="true" />
+            <span className="h-px w-7 bg-accent-600" aria-hidden="true" />
             A little about me
           </p>
           <h1 id="home-intro-title" className={styles.title}>
             Hi, I&apos;m<br />
-            <span className="text-[#ff4081]">{person.name}.</span>
+            <span className="text-accent-600 dark:text-accent-400">{person.name}.</span>
           </h1>
           <p className={styles.role}>{person.role}</p>
           <p className={styles.description}>{home.subline}</p>

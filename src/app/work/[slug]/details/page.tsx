@@ -128,7 +128,7 @@ export default async function ProjectDetails({
                   href={post.metadata.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-pink-600 dark:text-pink-400 hover:underline font-medium"
+                  className="text-accent-600 dark:text-accent-400 hover:underline font-medium"
                 >
                   View Live
                 </a>
@@ -141,7 +141,7 @@ export default async function ProjectDetails({
                   href={post.metadata.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-pink-600 dark:text-pink-400 hover:underline font-medium"
+                  className="text-accent-600 dark:text-accent-400 hover:underline font-medium"
                 >
                   GitHub
                 </a>
@@ -183,7 +183,7 @@ export default async function ProjectDetails({
                       href={member.linkedIn}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-gray-900 dark:text-white hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                      className="text-sm font-semibold text-gray-900 dark:text-white hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
                     >
                       {member.name}
                     </a>

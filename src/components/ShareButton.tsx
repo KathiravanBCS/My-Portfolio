@@ -41,7 +41,7 @@ export function ShareButton({ title, url }: ShareButtonProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-pink-300 dark:border-pink-800/60 bg-white dark:bg-transparent text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-accent-300 dark:border-accent-800/60 bg-white dark:bg-transparent text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors"
       >
         <svg
           className="w-4 h-4"
@@ -157,8 +157,8 @@ export function ShareButton({ title, url }: ShareButtonProps) {
 
                 {/* Copy Link Section */}
                 <div className="relative group/input">
-                  <div className="flex items-center gap-3 border rounded-md p-1.5 pl-4 transition-colors focus-within:border-pink-500/50 focus-within:ring-1 focus-within:ring-pink-500/20 bg-[#161B22] border-gray-700">
-                    <HiLink className="w-4 h-4 text-gray-500 group-focus-within/input:text-pink-500 transition-colors" />
+                  <div className="flex items-center gap-3 border rounded-md p-1.5 pl-4 transition-colors focus-within:border-accent-500/50 focus-within:ring-1 focus-within:ring-accent-500/20 bg-[#161B22] border-gray-700">
+                    <HiLink className="w-4 h-4 text-gray-500 group-focus-within/input:text-accent-500 transition-colors" />
                     <input
                       type="text"
                       value={shareUrl}

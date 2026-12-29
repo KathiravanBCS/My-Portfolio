@@ -97,7 +97,7 @@ export default function ProjectDetailClient({
   const technologies = useMemo(() => extractTechnologies(post.content), [post.content]);
   const challenges = useMemo(() => extractChallenges(post.metadata.challenges, post.content), [post.metadata.challenges, post.content]);
 
-  const accentColor = post.metadata.color || 'from-pink-600 to-pink-400';
+  const accentColor = post.metadata.color || 'from-accent-600 to-accent-400';
   const publishDate = new Date(post.metadata.publishedAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -227,8 +227,8 @@ export default function ProjectDetailClient({
                 href={`/work/${post.slug}/details`}
                 className={`group w-full sm:w-auto flex justify-center items-center gap-2 px-5 py-2.5 font-semibold border transition-all hover:scale-[1.02] text-sm ${
                   isLight
-                    ? 'bg-pink-600 text-white border-pink-700 hover:bg-pink-700 hover:border-pink-800'
-                    : 'bg-pink-600/80 text-white border-pink-600 hover:bg-pink-600 hover:border-pink-500'
+                    ? 'bg-accent-600 text-white border-accent-700 hover:bg-accent-700 hover:border-accent-800'
+                    : 'bg-accent-600/80 text-white border-accent-600 hover:bg-accent-600 hover:border-accent-500'
                 }`}
               >
                 📄 View Full Document
@@ -382,7 +382,7 @@ export default function ProjectDetailClient({
                             href={member.linkedIn}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`text-sm font-semibold block hover:text-pink-500 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}
+                            className={`text-sm font-semibold block hover:text-accent-600 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}
                           >
                             {member.name}
                           </a>
@@ -477,7 +477,7 @@ export default function ProjectDetailClient({
                     <span className={`font-mono text-sm mb-3 group-hover:underline ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>
                       View Details →
                     </span>
-                    <h3 className={`text-3xl md:text-4xl font-bold mb-4 group-hover:text-pink-600 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}>
+                    <h3 className={`text-3xl md:text-4xl font-bold mb-4 group-hover:text-accent-600 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}>
                       {nextPost.title}
                     </h3>
                   </div>

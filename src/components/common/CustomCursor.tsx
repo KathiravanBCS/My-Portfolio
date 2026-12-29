@@ -106,8 +106,8 @@ export function CustomCursor() {
 
   const size = isPointer ? 10 : 7;
   const glow = isPointer
-    ? '0 0 14px rgba(255,64,129,0.95), 0 0 28px rgba(255,64,129,0.55)'
-    : '0 0 8px rgba(255,64,129,0.85), 0 0 16px rgba(255,64,129,0.4)';
+    ? '0 0 14px rgb(var(--accent) / 0.95), 0 0 28px rgb(var(--accent) / 0.55)'
+    : '0 0 8px rgb(var(--accent) / 0.85), 0 0 16px rgb(var(--accent) / 0.4)';
 
   if (modalOpen || isMobile) return null;
 
@@ -128,8 +128,8 @@ export function CustomCursor() {
         zIndex: 99999,
         opacity: isVisible ? 1 : 0,
         background: isDark
-          ? 'radial-gradient(circle, #ffffff 0%, #ff4081 65%)'
-          : '#ff4081',
+          ? 'radial-gradient(circle, #ffffff 0%, rgb(var(--accent)) 65%)'
+          : 'rgb(var(--accent))',
         boxShadow: isDark ? glow : 'none',
         transition:
           'width 0.12s ease, height 0.12s ease, opacity 0.2s ease, box-shadow 0.15s ease, margin 0.12s ease',

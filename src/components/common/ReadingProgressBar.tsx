@@ -31,7 +31,7 @@ export function ReadingProgressBar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] h-[3px] bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-[#ff4081] via-[#ff6b9d] to-[#ff1b6b] transition-none shadow-[0_0_8px_rgba(255,64,129,0.6)]"
+        className="h-full bg-gradient-to-r from-accent via-accent-400 to-accent2 transition-none shadow-[0_0_8px_rgb(var(--accent)_/_0.6)]"
         style={{ width: `${progress}%` }}
       />
     </div>

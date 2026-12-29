@@ -251,11 +251,11 @@ export function TechSkills() {
           transition={{ duration: 0.6 }}
           className="flex flex-col items-center gap-3"
         >
-          <p className="font-mono text-[#ff4081] text-sm tracking-widest uppercase">
+          <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Tech Stack
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            <span className="text-[#ff4081]">Skills</span>
+            <span className="text-accent-600 dark:text-accent-400">Skills</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
             The technologies I build with.
@@ -284,8 +284,8 @@ export function TechSkills() {
           className="mt-8"
         >
           <Link href="/skills" className="focus:outline-none">
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-pink-300 dark:border-pink-800/60 bg-pink-50 dark:bg-pink-950/30 text-pink-700 dark:text-pink-400 font-mono text-sm hover:border-pink-400 dark:hover:border-pink-700 transition-colors cursor-pointer">
-              <CgCode className="w-4 h-4 text-[#ff4081]" />
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-accent-300 dark:border-accent-800/60 bg-accent-50 dark:bg-accent-950/30 text-accent-700 dark:text-accent-400 font-mono text-sm hover:border-accent-400 dark:hover:border-accent-700 transition-colors cursor-pointer">
+              <CgCode className="w-4 h-4 text-accent-600 dark:text-accent-400" />
               <span className="font-semibold text-gray-900 dark:text-gray-300">
                 {techStack.length}+ technologies
               </span>

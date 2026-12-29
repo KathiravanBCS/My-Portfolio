@@ -36,11 +36,11 @@ export function FeaturedBlogsClient({ posts }: FeaturedBlogsClientProps) {
           transition={{ duration: 0.6 }}
           className="text-center mb-7 md:mb-16 flex flex-col items-center gap-3"
         >
-          <p className="font-mono text-[#ff4081] text-sm tracking-widest uppercase">
+          <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Latest Articles
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            <span className="text-[#ff4081]">Blog Posts</span>
+            <span className="text-accent-600 dark:text-accent-400">Blog Posts</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
             Insights on development, technology, and web design.
@@ -96,7 +96,7 @@ export function FeaturedBlogsClient({ posts }: FeaturedBlogsClientProps) {
               href="/blog"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-3 p-4 md:px-8 py-2.5 md:py-4 bg-gradient-to-r from-[#fa0f69] to-[#ff1b6b] text-white font-semibold rounded-full hover:shadow-lg hover:shadow-[#fa0f69]/25 transition-all duration-300"
+              className="inline-flex items-center gap-3 p-4 md:px-8 py-2.5 md:py-4 bg-gradient-to-r from-accent to-accent2 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
             >
               <FaBlogger className="w-5 h-5" />
               View All Articles

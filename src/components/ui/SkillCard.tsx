@@ -110,7 +110,7 @@ export default function SkillCard({ name, icon: Icon }: SkillCardProps) {
       whileHover={{ y: -5 }}
       className="min-w-[140px] h-[120px]"
     >
-      <div className="relative h-full rounded-2xl border border-pink-200 dark:border-neutral-800/50 p-2">
+      <div className="relative h-full rounded-2xl border border-accent-200 dark:border-gray-800/50 p-2">
         <GlowingEffect
           spread={40}
           glow={true}
@@ -119,7 +119,7 @@ export default function SkillCard({ name, icon: Icon }: SkillCardProps) {
           inactiveZone={0.01}
           movementDuration={1.5}
         />
-        <div className="relative flex h-full flex-col justify-center items-center gap-3 overflow-hidden rounded-xl p-4 bg-gradient-to-br from-white to-pink-50 dark:from-[#18181a] dark:to-[#0a0a0a] shadow-lg">
+        <div className="relative flex h-full flex-col justify-center items-center gap-3 overflow-hidden rounded-xl p-4 bg-gradient-to-br from-white to-accent-50 dark:from-gray-900 dark:to-gray-950 shadow-lg">
           {/* Icon */}
           <motion.div
             whileHover={{ scale: 1.1, rotate: 5 }}

@@ -158,7 +158,7 @@ export default async function BlogPost({
                     </span>
                   ))}
                   {post.metadata.category && (
-                    <span className="px-3 py-1 text-xs font-medium border rounded-md bg-pink-50 dark:bg-pink-950/30 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-800">
+                    <span className="px-3 py-1 text-xs font-medium border rounded-md bg-accent-50 dark:bg-accent-950/30 text-accent-600 dark:text-accent-400 border-accent-200 dark:border-accent-800">
                       {post.metadata.category}
                     </span>
                   )}

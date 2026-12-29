@@ -77,11 +77,11 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
           transition={{ duration: 0.6 }}
           className="text-center mb-7 md:mb-16 flex flex-col items-center gap-3"
         >
-          <p className="font-mono text-[#ff4081] text-sm tracking-widest uppercase">
+          <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             GitHub Stats
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            <span className="text-[#ff4081]">Contributions</span>
+            <span className="text-accent-600 dark:text-accent-400">Contributions</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
             My coding activity and contributions.
@@ -101,7 +101,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             {/* Contribution Heatmap */}
             <motion.div
               whileHover={{ y: -2 }}
-              className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-8 group hover:border-[#fa0f69]/40 transition-all duration-300"
+              className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-8 group hover:border-accent/40 transition-all duration-300"
             >
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -113,13 +113,13 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                   <motion.div
                     animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-                    className="w-8 h-8 rounded-full bg-gradient-to-r from-[#fa0f69] to-[#ff1b6b] p-2"
+                    className="w-8 h-8 rounded-full bg-gradient-to-r from-accent to-accent2 p-2"
                   >
                     <FaCalendar className="w-4 h-4 text-white" />
                   </motion.div>
                   Contribution Activity
                 </h3>
-                <p className="text-center text-neutral-400">
+                <p className="text-center text-gray-400">
                   {contributionStats.totalContributions} contributions in the
                   last year
                 </p>
@@ -182,15 +182,15 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
-                className="flex items-center justify-between mt-4 text-sm text-neutral-400"
+                className="flex items-center justify-between mt-4 text-sm text-gray-400"
               >
                 <span>Less</span>
                 <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 rounded-sm bg-gray-200 dark:bg-[#1e2433] border border-gray-300 dark:border-[#2d3748]" />
-                  <div className="w-3 h-3 rounded-sm bg-[#fa0f69]/20" />
-                  <div className="w-3 h-3 rounded-sm bg-[#fa0f69]/45" />
-                  <div className="w-3 h-3 rounded-sm bg-[#fa0f69]/70" />
-                  <div className="w-3 h-3 rounded-sm bg-[#fa0f69]" />
+                  <div className="w-3 h-3 rounded-sm bg-gray-200 dark:bg-gray-900 border border-gray-300 dark:border-gray-800" />
+                  <div className="w-3 h-3 rounded-sm bg-accent/20" />
+                  <div className="w-3 h-3 rounded-sm bg-accent/45" />
+                  <div className="w-3 h-3 rounded-sm bg-accent/70" />
+                  <div className="w-3 h-3 rounded-sm bg-accent-600" />
                 </div>
                 <span>More</span>
               </motion.div>
@@ -210,14 +210,14 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                 }}
                 className="group h-full"
               >
-                <div className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-5 group-hover:border-[#fa0f69]/40 transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                  <motion.div className="absolute inset-0 bg-gradient-to-r from-[#fa0f69]/5 to-[#ff1b6b]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-5 group-hover:border-accent/40 transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
+                  <motion.div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-accent2/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
                     <div className="flex items-center justify-center gap-3 mb-3">
                       <motion.div
                         animate={{ rotate: [0, 10, -10, 0] }}
                         transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-                        className="w-8 h-8 rounded-full bg-gradient-to-r from-[#fa0f69] to-[#ff1b6b] p-2 flex-shrink-0"
+                        className="w-8 h-8 rounded-full bg-gradient-to-r from-accent to-accent2 p-2 flex-shrink-0"
                       >
                         <FaTrophy className="w-4 h-4 text-white" />
                       </motion.div>
@@ -241,15 +241,15 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                           }}
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col justify-center bg-white dark:bg-gradient-to-br dark:from-[#0f172a] dark:to-[#1a1f3a] rounded-2xl p-4 md:p-5 border border-gray-200 dark:border-gray-700/50">
-                          <h3 className="text-base md:text-lg font-bold text-[#fa0f69] dark:text-[#ff1b6b] mb-3">
+                        <div className="w-full h-full flex flex-col justify-center bg-white dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-950 rounded-2xl p-4 md:p-5 border border-gray-200 dark:border-gray-700/50">
+                          <h3 className="text-base md:text-lg font-bold text-accent-600 dark:text-accent-400 mb-3">
                             {githubData?.name}'s GitHub Stats
                           </h3>
                           <div className="flex flex-row items-center gap-4">
                             {/* Stats List */}
                           <div className="space-y-2 flex-1">
                               <div className="flex items-center gap-2">
-                                <FaTrophy className="text-[#fa0f69] dark:text-[#ff1b6b] text-base flex-shrink-0" />
+                                <FaTrophy className="text-accent-600 dark:text-accent-400 text-base flex-shrink-0" />
                                 <div className="flex justify-between items-center flex-1 gap-2">
                                   <span className="text-gray-700 dark:text-gray-400 text-xs md:text-sm font-medium">
                                     Total Stars Earned:
@@ -260,7 +260,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                                 </div>
                               </div>
                               <div className="flex items-center gap-2">
-                                <FaCalendar className="text-[#fa0f69] dark:text-[#ff1b6b] text-base flex-shrink-0" />
+                                <FaCalendar className="text-accent-600 dark:text-accent-400 text-base flex-shrink-0" />
                                 <div className="flex justify-between items-center flex-1 gap-2">
                                   <span className="text-gray-700 dark:text-gray-400 text-xs md:text-sm font-medium">
                                     Total Commits:
@@ -271,7 +271,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                                 </div>
                               </div>
                               <div className="flex items-center gap-2">
-                                <FaBolt className="text-[#fa0f69] dark:text-[#ff1b6b] text-base flex-shrink-0" />
+                                <FaBolt className="text-accent-600 dark:text-accent-400 text-base flex-shrink-0" />
                                 <div className="flex justify-between items-center flex-1 gap-2">
                                   <span className="text-gray-700 dark:text-gray-400 text-xs md:text-sm font-medium">
                                     Total PRs:
@@ -282,7 +282,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                                 </div>
                               </div>
                               <div className="flex items-center gap-2">
-                                <FaGithub className="text-[#fa0f69] dark:text-[#ff1b6b] text-base flex-shrink-0" />
+                                <FaGithub className="text-accent-600 dark:text-accent-400 text-base flex-shrink-0" />
                                 <div className="flex justify-between items-center flex-1 gap-2">
                                   <span className="text-gray-700 dark:text-gray-400 text-xs md:text-sm font-medium">
                                     Total Repos:
@@ -295,8 +295,8 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                             </div>
                             {/* Rating Circle — right side */}
                             <div className="flex-shrink-0 flex items-center justify-center">
-                              <div className="w-14 h-14 rounded-full border-4 border-[#fa0f69] dark:border-[#ff1b6b] flex items-center justify-center bg-gradient-to-br from-[#fa0f69]/10 dark:from-[#ff1b6b]/10 to-transparent">
-                                <div className="text-xl font-bold text-[#fa0f69] dark:text-[#ff1b6b]">A+</div>
+                              <div className="w-14 h-14 rounded-full border-4 border-accent dark:border-accent flex items-center justify-center bg-gradient-to-br from-accent/10 dark:from-accent2/10 to-transparent">
+                                <div className="text-xl font-bold text-accent-600 dark:text-accent-400">A+</div>
                               </div>
                             </div>
                           </div>
@@ -319,14 +319,14 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                 }}
                 className="group h-full"
               >
-                <div className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-5 group-hover:border-[#fa0f69]/40 transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                  <motion.div className="absolute inset-0 bg-gradient-to-r from-[#ff1b6b]/5 to-[#ff4081]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="glass-effect-with-border rounded-xl md:rounded-3xl p-4 md:p-5 group-hover:border-accent/40 transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
+                  <motion.div className="absolute inset-0 bg-gradient-to-r from-accent2/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
                     <div className="flex items-center justify-center gap-3 mb-3">
                       <motion.div
                         animate={{ rotate: [0, 10, -10, 0] }}
                         transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-                        className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ff1b6b] to-[#ff4081] p-2 flex-shrink-0"
+                        className="w-8 h-8 rounded-full bg-gradient-to-r from-accent2 to-accent p-2 flex-shrink-0"
                       >
                         <FaBolt className="w-4 h-4 text-white" />
                       </motion.div>
@@ -350,7 +350,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                           }}
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col justify-center bg-white dark:bg-gradient-to-br dark:from-[#0f172a] dark:to-[#1a1f3a] rounded-2xl p-4 md:p-5 border border-gray-200 dark:border-gray-700/50">
+                        <div className="w-full h-full flex flex-col justify-center bg-white dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-950 rounded-2xl p-4 md:p-5 border border-gray-200 dark:border-gray-700/50">
                           <div className="flex flex-row items-center justify-between gap-2 h-full py-2">
                             {/* Total Contributions */}
                             <div className="flex flex-col items-center flex-1">
@@ -366,11 +366,11 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                             </div>
 
                             {/* Divider */}
-                            <div className="w-px self-stretch bg-gradient-to-b from-transparent via-[#fa0f69]/30 to-transparent" />
+                            <div className="w-px self-stretch bg-gradient-to-b from-transparent via-accent/30 to-transparent" />
 
                             {/* Current Streak */}
                             <div className="flex flex-col items-center flex-1">
-                              <div className="w-14 h-14 rounded-full border-4 border-[#fa0f69] dark:border-[#ff1b6b] flex items-center justify-center mb-1 bg-gradient-to-br from-[#fa0f69]/10 to-transparent flex-shrink-0">
+                              <div className="w-14 h-14 rounded-full border-4 border-accent dark:border-accent flex items-center justify-center mb-1 bg-gradient-to-br from-accent/10 to-transparent flex-shrink-0">
                                 <span className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">
                                   {contributionStats.currentStreak}
                                 </span>
@@ -384,7 +384,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                             </div>
 
                             {/* Divider */}
-                            <div className="w-px self-stretch bg-gradient-to-b from-transparent via-[#fa0f69]/30 to-transparent" />
+                            <div className="w-px self-stretch bg-gradient-to-b from-transparent via-accent/30 to-transparent" />
 
                             {/* Longest Streak */}
                             <div className="flex flex-col items-center flex-1">
@@ -420,7 +420,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-3 p-4 md:px-8 py-2.5 md:py-4 bg-gradient-to-r from-[#fa0f69] to-[#ff1b6b] text-white font-semibold rounded-full hover:shadow-lg hover:shadow-[#fa0f69]/25 transition-all duration-300"
+                className="inline-flex items-center gap-3 p-4 md:px-8 py-2.5 md:py-4 bg-gradient-to-r from-accent to-accent2 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
               >
                 <FaGithub className="w-5 h-5" />
                 Visit GitHub Profile
@@ -434,11 +434,11 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center py-12 text-center"
           >
-            <PiSmileySad className="text-6xl text-[#fa0f69] mb-4" />
-            <p className="text-neutral-300 text-lg">
+            <PiSmileySad className="text-6xl text-accent-600 dark:text-accent-400 mb-4" />
+            <p className="text-gray-300 text-lg">
               Unable to load GitHub data at this time.
             </p>
-            <p className="text-neutral-400 text-sm mt-2">
+            <p className="text-gray-400 text-sm mt-2">
               Please check your connection and try again later.
             </p>
           </motion.div>

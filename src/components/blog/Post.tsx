@@ -37,7 +37,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
     >
       <Link
         href={`/blog/${post.slug}`}
-        className="overflow-hidden hover:shadow-xl transition-shadow group block relative backdrop-blur-sm bg-white dark:bg-neutral-950/50 border border-pink-200 dark:border-pink-800/60 rounded-xl shadow-lg"
+        className="overflow-hidden hover:shadow-xl transition-shadow group block relative backdrop-blur-sm bg-white dark:bg-gray-900/70 border border-accent-200 dark:border-accent-800/60 rounded-xl shadow-lg"
       >
         {post.metadata.image && thumbnail && (
           <div className="relative aspect-video overflow-hidden">
@@ -60,13 +60,13 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
               className="rounded-full"
             />
             <span className="text-sm text-gray-500">{person.name}</span>
-            <span className="text-xs text-[#ff4081]">
+            <span className="text-xs text-accent-600 dark:text-accent-400">
               {formatDate(post.metadata.publishedAt, false)}
             </span>
           </div>
           <h3 className="font-semibold text-lg text-gray-900 dark:text-white h-14 line-clamp-2 overflow-hidden text-ellipsis">{post.metadata.title}</h3>
           {post.metadata.tag && (
-            <span className="text-sm text-pink-600 dark:text-pink-400 font-medium">{post.metadata.tag}</span>
+            <span className="text-sm text-accent-600 dark:text-accent-400 font-medium">{post.metadata.tag}</span>
           )}
         </div>
       </Link>

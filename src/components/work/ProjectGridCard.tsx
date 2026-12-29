@@ -58,7 +58,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
       }}
       className="group h-full"
     >
-      <div className="relative h-full flex flex-col overflow-hidden rounded-2xl border border-pink-200 dark:border-pink-800/60 bg-white dark:bg-neutral-950/50 shadow-lg hover:shadow-2xl transition-all duration-300">
+      <div className="relative h-full flex flex-col overflow-hidden rounded-2xl border border-accent-200 dark:border-accent-800/60 bg-white dark:bg-gray-900/70 shadow-lg hover:shadow-2xl transition-all duration-300">
         {/* Featured Badge */}
         <div className="absolute top-4 right-4 z-10">
           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-400/40 to-blue-600/40 backdrop-blur-md border border-blue-400/50 dark:border-blue-500/40 rounded-full text-white text-xs font-semibold shadow-lg hover:shadow-xl hover:from-blue-400/50 hover:to-blue-600/50 transition-all duration-300">
@@ -137,7 +137,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
 
             <Link
               href={href}
-              className="inline-flex items-center gap-2 px-3 py-2 bg-[#ff4081] hover:bg-[#e0356e] text-white rounded-lg font-semibold text-sm transition-all duration-300 group/btn whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3 py-2 bg-accent-600 hover:bg-accent-700 text-white rounded-lg font-semibold text-sm transition-all duration-300 group/btn whitespace-nowrap"
             >
               <span>View Details</span>
               <FaArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />

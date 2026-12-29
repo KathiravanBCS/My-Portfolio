@@ -59,7 +59,7 @@ export function AboutContent() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-lg text-[#ff4081] mt-1 font-medium"
+              className="text-lg text-accent-600 dark:text-accent-400 mt-1 font-medium"
             >
               {person.role}
             </motion.p>
@@ -70,7 +70,7 @@ export function AboutContent() {
           >
             {/* biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
             <svg
-              className="w-4 h-4 text-[#ff4081]"
+              className="w-4 h-4 text-accent-600 dark:text-accent-400"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
@@ -94,7 +94,7 @@ export function AboutContent() {
               {person.languages.map((lang) => (
                 <span
                   key={lang}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-sm font-medium border border-pink-200 dark:border-pink-800/40"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium border border-accent-200 dark:border-accent-800/40"
                 >
                   {lang}
                 </span>
@@ -113,9 +113,9 @@ export function AboutContent() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05, y: -2 }}
                   transition={{ type: "spring", stiffness: 300 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-pink-200 dark:border-pink-800/60 hover:bg-pink-50 dark:hover:bg-pink-950/30 rounded-lg font-medium transition-colors text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-accent-200 dark:border-accent-800/60 hover:bg-accent-50 dark:hover:bg-accent-950/30 rounded-lg font-medium transition-colors text-sm"
                 >
-                  <IconComponent className="w-4 h-4 text-[#ff4081]" />
+                  <IconComponent className="w-4 h-4 text-accent-600 dark:text-accent-400" />
                   <span>{item.name}</span>
                 </motion.a>
               ) : null;
@@ -140,7 +140,7 @@ export function AboutContent() {
               transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
               className="inline-block ml-1"
             >
-              <FaStar className="text-[#ff4081] h-5 w-5 inline" />
+              <FaStar className="text-accent-600 dark:text-accent-400 h-5 w-5 inline" />
             </motion.span>
           </h2>
           <div className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
@@ -158,14 +158,14 @@ export function AboutContent() {
       >
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-pink-300 dark:border-pink-800/60 bg-white dark:bg-transparent text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-300 dark:border-accent-800/60 bg-white dark:bg-transparent text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors"
         >
-          <HiEnvelope className="w-4 h-4 text-[#ff4081]" />
+          <HiEnvelope className="w-4 h-4 text-accent-600 dark:text-accent-400" />
           Get in touch
         </Link>
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#ff4081] hover:bg-[#e0356e] text-white font-mono text-sm font-medium transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-mono text-sm font-medium transition-colors"
         >
           View Projects
         </Link>

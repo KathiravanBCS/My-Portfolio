@@ -86,13 +86,13 @@ export function GlobalFontSwitcher() {
                 className={cn(
                   "w-full flex items-center justify-between px-3 py-2 text-sm rounded-md transition-colors text-left",
                   fontType === font.type
-                    ? "bg-pink-100 dark:bg-pink-950/30 text-pink-900 dark:text-pink-300 font-medium"
+                    ? "bg-accent-100 dark:bg-accent-950/30 text-accent-900 dark:text-accent-300 font-medium"
                     : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 )}
               >
                 <span>{font.label}</span>
                 {fontType === font.type && (
-                  <Check size={14} className="text-pink-600 dark:text-pink-400" />
+                  <Check size={14} className="text-accent-600 dark:text-accent-400" />
                 )}
               </button>
             ))}

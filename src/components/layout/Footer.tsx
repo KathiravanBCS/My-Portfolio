@@ -19,7 +19,7 @@ export const Footer = () => {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#ff4081] dark:hover:text-[#ff4081] transition-colors"
+                className="hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
                 aria-label={item.name}
               >
                 <IconComponent className="w-5 h-5" />
