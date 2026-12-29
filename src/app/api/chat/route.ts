@@ -40,16 +40,19 @@ export async function POST(request: Request) {
     const groq = createGroq({ apiKey });
 
     const result = streamText({
-      model: groq(process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'),
+      // Groq shut down the Llama 3.x models in Aug 2026; gpt-oss-120b is their replacement.
+      model: groq(process.env.GROQ_MODEL || 'openai/gpt-oss-120b'),
       system: CAPPYBOT_SYSTEM_PROMPT,
       // Only the recent turns are sent, which keeps each request small and cheap.
       messages: convertToModelMessages(messages.slice(-20)),
       tools: cappybotTools,
       // Lets the model reply in words after the contact-email tool has run.
       stopWhen: stepCountIs(3),
-      maxOutputTokens: 1024,
+      maxOutputTokens: 2048,
       temperature: 0.6,
       maxRetries: 1,
+      // gpt-oss is a reasoning model; keep its thinking short so replies stay quick.
+      providerOptions: { groq: { reasoningEffort: 'low' } },
     });
 
     const response = result.toUIMessageStreamResponse({
