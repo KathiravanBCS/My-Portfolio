@@ -47,32 +47,57 @@ export function CustomCursor() {
   }, []);
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-      }
+    // Mouse events fire far more often than the screen refreshes. Batch them
+    // into one update per frame, and only inspect the element under the
+    // cursor when it changes (getComputedStyle forces a style recalculation).
+    let frame = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastTarget: Element | null = null;
+    let lastIsPointer = false;
 
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      if (el) {
-        const style = window.getComputedStyle(el);
-        const isClick =
-          style.cursor === 'pointer' ||
-          el.tagName === 'A' ||
-          el.tagName === 'BUTTON' ||
-          !!el.closest('a') ||
-          !!el.closest('button');
-        setIsPointer(isClick);
+    const update = () => {
+      frame = 0;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate(${lastX}px, ${lastY}px)`;
       }
     };
 
-    const onEnter = () => setIsVisible(true);
-    const onLeave = () => setIsVisible(false);
+    let visible = false;
+    const onMove = (e: MouseEvent) => {
+      // Show the dot on any movement. 'mouseenter' on the document is not
+      // reliable, so after leaving the window or switching browser tabs the
+      // dot could stay hidden.
+      if (!visible) {
+        visible = true;
+        setIsVisible(true);
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!frame) frame = requestAnimationFrame(update);
+
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && el !== lastTarget) {
+        lastTarget = el;
+        const isClick =
+          !!el.closest('a, button, [role="button"], label, select, summary') ||
+          window.getComputedStyle(el).cursor === 'pointer';
+        if (isClick !== lastIsPointer) {
+          lastIsPointer = isClick;
+          setIsPointer(isClick);
+        }
+      }
+    };
+
+    const onEnter = () => { visible = true; setIsVisible(true); };
+    const onLeave = () => { visible = false; setIsVisible(false); };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseenter', onEnter);
     document.addEventListener('mouseleave', onLeave);
 
     return () => {
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseenter', onEnter);
       document.removeEventListener('mouseleave', onLeave);

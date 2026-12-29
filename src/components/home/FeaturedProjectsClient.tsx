@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ProjectGridCard } from "@/components";
+import { ProjectGridCard } from "@/components/work/ProjectGridCard";
 
 type ProjectCategory = "all" | "ai" | "others";
 

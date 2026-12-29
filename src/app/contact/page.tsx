@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { baseURL } from "@/config";
-import { ContactForm as ContactPage } from "@/components";
+import ContactPage from "@/components/contact/ContactForm";
 import { FaStar } from "react-icons/fa6";
 
 export const metadata: Metadata = {
