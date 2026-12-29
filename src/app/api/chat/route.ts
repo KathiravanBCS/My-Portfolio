@@ -1,5 +1,5 @@
 import { createGroq } from '@ai-sdk/groq';
-import { convertToModelMessages, stepCountIs, streamText } from 'ai';
+import { APICallError, RetryError, convertToModelMessages, stepCountIs, streamText } from 'ai';
 import type { UIMessage } from 'ai';
 import { CAPPYBOT_SYSTEM_PROMPT } from '@/lib/cappybot-context';
 import { cappybotTools } from '@/lib/cappybot-tools';
@@ -54,8 +54,9 @@ export async function POST(request: Request) {
 
     const response = result.toUIMessageStreamResponse({
       onError: (error) => {
-        if (process.env.NODE_ENV === 'development') console.error('Chat stream error:', error);
-        return 'Sorry, I could not answer just now. Please try again in a moment.';
+        // Always log the real cause, so it shows up in the Vercel runtime logs.
+        console.error('Chat stream error:', error);
+        return describeChatError(error);
       },
     });
     response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -66,10 +67,27 @@ export async function POST(request: Request) {
     response.headers.set('X-RateLimit-Reset', new Date(rateLimitResult.reset).toISOString());
     return response;
   } catch (error) {
-    if (process.env.NODE_ENV === 'development') console.error('Chat API Error:', error);
+    console.error('Chat API Error:', error);
     return Response.json(
       { error: 'An error occurred while processing your request. Please try again.' },
       { status: 500 }
     );
   }
+}
+
+// Turns a provider error into a short message that is safe to show visitors,
+// with the status code so the owner can tell what went wrong.
+function describeChatError(error: unknown): string {
+  const cause = RetryError.isInstance(error) ? error.lastError : error;
+  const status = APICallError.isInstance(cause) ? cause.statusCode : undefined;
+  if (status === 401 || status === 403) {
+    return `The chat assistant is misconfigured (its API key was rejected). Please try again later. [${status}]`;
+  }
+  if (status === 429) {
+    return 'The chat assistant is busy right now. Please try again in a minute. [429]';
+  }
+  if (status === 404) {
+    return 'The chat assistant is misconfigured (model not found). Please try again later. [404]';
+  }
+  return `Sorry, I could not answer just now. Please try again in a moment.${status ? ` [${status}]` : ''}`;
 }
