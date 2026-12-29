@@ -1,5 +1,5 @@
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
-import { convertToModelMessages, streamText } from 'ai';
+import { createGroq } from '@ai-sdk/groq';
+import { convertToModelMessages, stepCountIs, streamText } from 'ai';
 import type { UIMessage } from 'ai';
 import { CAPPYBOT_SYSTEM_PROMPT } from '@/lib/cappybot-context';
 import { cappybotTools } from '@/lib/cappybot-tools';
@@ -25,22 +25,39 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!process.env.OPENROUTER_API_KEY) {
-      return new Response('Service temporarily unavailable', { status: 503 });
+    // The Groq key is read on the server only. Never give it a NEXT_PUBLIC_ prefix,
+    // or it would be copied into the JavaScript every visitor downloads.
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) {
+      return Response.json(
+        { error: 'The chat assistant is not configured yet. Please try again later.' },
+        { status: 503 }
+      );
     }
 
     const { messages } = await request.json() as { messages: Omit<UIMessage, 'id'>[] };
 
-    const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
+    const groq = createGroq({ apiKey });
 
     const result = streamText({
-      model: openrouter.chat('google/gemini-2.5-flash-lite'),
+      model: groq(process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'),
       system: CAPPYBOT_SYSTEM_PROMPT,
-      messages: convertToModelMessages(messages),
+      // Only the recent turns are sent, which keeps each request small and cheap.
+      messages: convertToModelMessages(messages.slice(-20)),
       tools: cappybotTools,
+      // Lets the model reply in words after the contact-email tool has run.
+      stopWhen: stepCountIs(3),
+      maxOutputTokens: 1024,
+      temperature: 0.6,
+      maxRetries: 1,
     });
 
-    const response = result.toUIMessageStreamResponse();
+    const response = result.toUIMessageStreamResponse({
+      onError: (error) => {
+        if (process.env.NODE_ENV === 'development') console.error('Chat stream error:', error);
+        return 'Sorry, I could not answer just now. Please try again in a moment.';
+      },
+    });
     response.headers.set('X-Content-Type-Options', 'nosniff');
     response.headers.set('X-Frame-Options', 'DENY');
     response.headers.set('X-XSS-Protection', '1; mode=block');
