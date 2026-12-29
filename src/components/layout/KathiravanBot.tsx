@@ -7,6 +7,7 @@ import { person } from "@/config";
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import { useTheme } from 'next-themes';
+import { useFloatingWindow, type ResizeDir } from './useFloatingWindow';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -105,15 +106,21 @@ export default function KathiravanBot() {
   const handleReset = () => window.location.reload();
 
   const isMobileViewport = isMobile === true;
+  // On desktop the window can be dragged by its header and resized from any edge.
+  const floating = useFloatingWindow(isMobile === false);
+  const rect = isMobile === false ? floating.rect : null;
 
   const chatWindowClass = [
-    'fixed z-[10001] flex flex-col border backdrop-blur-2xl transition-all duration-300',
+    'fixed z-[10001] flex flex-col border backdrop-blur-2xl transition-colors',
     isLight
       ? 'border-gray-200 bg-white/95 shadow-[0_35px_80px_rgba(0,0,0,0.15)] ring-1 ring-gray-200/50'
       : 'border-white/10 bg-gray-950/95 shadow-[0_35px_80px_rgba(0,0,0,0.75)] ring-1 ring-white/5',
     isMobileViewport
       ? `${isKeyboardVisible ? 'bottom-2' : 'bottom-36'} left-4 right-4`
-      : 'bottom-20 right-4 md:right-6 h-[480px] w-[340px]',
+      : rect
+        ? ''
+        : 'bottom-20 right-4 md:right-6 h-[480px] w-[340px]',
+    floating.active ? 'select-none' : '',
   ].join(' ');
 
   const chatWindowStyle = isMobileViewport
@@ -122,7 +129,20 @@ export default function KathiravanBot() {
         maxHeight: '520px',
         minHeight: isKeyboardVisible ? '360px' : '420px',
       }
-    : undefined;
+    : rect
+      ? { left: rect.x, top: rect.y, width: rect.w, height: rect.h }
+      : undefined;
+
+  const resizeHandles: { dir: ResizeDir; className: string }[] = [
+    { dir: 'n', className: 'top-0 left-3 right-3 h-1.5 -translate-y-1/2 cursor-ns-resize' },
+    { dir: 's', className: 'bottom-0 left-3 right-3 h-1.5 translate-y-1/2 cursor-ns-resize' },
+    { dir: 'w', className: 'left-0 top-3 bottom-3 w-1.5 -translate-x-1/2 cursor-ew-resize' },
+    { dir: 'e', className: 'right-0 top-3 bottom-3 w-1.5 translate-x-1/2 cursor-ew-resize' },
+    { dir: 'nw', className: 'top-0 left-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize' },
+    { dir: 'ne', className: 'top-0 right-0 h-3 w-3 translate-x-1/2 -translate-y-1/2 cursor-nesw-resize' },
+    { dir: 'sw', className: 'bottom-0 left-0 h-3 w-3 -translate-x-1/2 translate-y-1/2 cursor-nesw-resize' },
+    { dir: 'se', className: 'bottom-0 right-0 h-3 w-3 translate-x-1/2 translate-y-1/2 cursor-nwse-resize' },
+  ];
 
   if (!mounted) return null;
 
@@ -178,11 +198,35 @@ export default function KathiravanBot() {
             className={chatWindowClass}
             style={chatWindowStyle}
           >
-            {/* Header */}
-            <div className={[
-              'relative flex items-center gap-3 border-b px-4 py-2.5',
-              isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-gray-950',
-            ].join(' ')}>
+            {/* Resize handles (desktop only) */}
+            {rect && resizeHandles.map(({ dir, className }) => (
+              <div
+                key={dir}
+                aria-hidden="true"
+                onPointerDown={floating.startResize(dir)}
+                className={`absolute z-20 touch-none ${className}`}
+              />
+            ))}
+            {rect && (
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-1 right-1 z-10 h-2.5 w-2.5 border-b-2 border-r-2 ${
+                  isLight ? 'border-gray-300' : 'border-white/20'
+                }`}
+              />
+            )}
+
+            {/* Header: drag to move, double-click to reset size and position */}
+            <div
+              onPointerDown={rect ? floating.startMove : undefined}
+              onDoubleClick={rect ? floating.reset : undefined}
+              title={rect ? 'Drag to move · double-click to reset' : undefined}
+              className={[
+                'relative flex items-center gap-3 border-b px-4 py-2.5',
+                rect ? 'cursor-move touch-none select-none' : '',
+                isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-gray-950',
+              ].join(' ')}
+            >
               <div className="relative h-7 w-7 shrink-0">
                 <Image
                   src={AVATAR_SRC}
@@ -274,7 +318,7 @@ export default function KathiravanBot() {
                   className={`relative flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className={[
-                    'max-w-[85%] px-5 py-4 shadow-sm text-[14.5px] leading-relaxed',
+                    'max-w-[85%] min-w-0 px-5 py-4 shadow-sm text-[14.5px] leading-relaxed',
                     message.role === 'user'
                       ? isLight
                         ? 'bg-accent-600 text-white font-medium'
@@ -296,6 +340,18 @@ export default function KathiravanBot() {
                               key={`${part.type}-${i}`}
                               remarkPlugins={[remarkGfm]}
                               components={{
+                                // Wide tables scroll sideways inside the bubble instead of overflowing it.
+                                table: ({ node: _node, ...props }) => (
+                                  <div className="my-2 max-w-full overflow-x-auto">
+                                    <table {...props} className="my-0 w-max min-w-full border-collapse text-[12.5px]" />
+                                  </div>
+                                ),
+                                th: ({ node: _node, ...props }) => (
+                                  <th {...props} className={`whitespace-nowrap border-b px-2 py-1.5 text-left font-semibold ${isLight ? 'border-gray-300' : 'border-white/15'}`} />
+                                ),
+                                td: ({ node: _node, ...props }) => (
+                                  <td {...props} className={`max-w-[16rem] border-b px-2 py-1.5 align-top ${isLight ? 'border-gray-200' : 'border-white/10'}`} />
+                                ),
                                 a: ({ node: _node, ...props }) => (
                                   <a
                                     {...props}
