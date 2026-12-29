@@ -7,8 +7,14 @@ import { useEffect, useState } from "react";
 // their own chunks instead of the main bundle. The cursor and neko are small
 // and the visitor should see them right away, so they load straight after the
 // first paint. The chat bot is large, so it waits until the browser is idle.
-const CustomCursor = dynamic(
-  () => import("@/components/common/CustomCursor").then((m) => m.CustomCursor),
+// Previous single-dot cursor, kept for reference. Swap back by uncommenting
+// this and <CustomCursor /> below, and removing TrailCursor.
+// const CustomCursor = dynamic(
+//   () => import("@/components/common/CustomCursor").then((m) => m.CustomCursor),
+//   { ssr: false },
+// );
+const TrailCursor = dynamic(
+  () => import("@/components/common/TrailCursor").then((m) => m.TrailCursor),
   { ssr: false },
 );
 const OnekoCat = dynamic(() => import("@/components/common/OnekoCat"), { ssr: false });
@@ -37,7 +43,8 @@ export function DeferredWidgets() {
 
   return (
     <>
-      <CustomCursor />
+      {/* <CustomCursor /> */}
+      <TrailCursor />
       <OnekoCat />
       <BackToTop />
       {ready && <KathiravanBot />}

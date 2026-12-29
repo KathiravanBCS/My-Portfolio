@@ -11,8 +11,10 @@
     font-family: var(--global-font-family);
   }
 
-  body:not([data-modal-open]) *, body:not([data-modal-open]) *::before, body:not([data-modal-open]) *::after {
-    cursor: none !important;
+  @media (hover: hover) and (pointer: fine) {
+    body:not([data-modal-open]) *, body:not([data-modal-open]) *::before, body:not([data-modal-open]) *::after {
+      cursor: none !important;
+    }
   }
 
   body[data-modal-open], body[data-modal-open] * {
@@ -225,4 +227,59 @@
 @keyframes portrait-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
+}
+
+.trail-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transition: opacity 0.2s ease;
+}
+
+.trail-cursor__dot,
+.trail-cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.trail-cursor__dot > span,
+.trail-cursor__ring > span {
+  display: block;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.trail-cursor__dot > span {
+  background: rgba(255, 64, 129, 0.18);
+  backdrop-filter: blur(1px);
+}
+
+.dark .trail-cursor__dot > span {
+  background: rgba(255, 64, 129, 0.22);
+  box-shadow: 0 0 18px rgba(255, 64, 129, 0.25);
+}
+
+.trail-cursor__ring > span {
+  border: 1.5px solid #ff4081;
+}
+
+.trail-cursor[data-hover] .trail-cursor__dot > span {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: rgba(255, 64, 129, 0.14);
+}
+
+.trail-cursor[data-hover] .trail-cursor__ring > span {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.trail-cursor[data-down] .trail-cursor__ring > span {
+  transform: translate(-50%, -50%) scale(0.45);
+}
+
+.trail-cursor[data-down] .trail-cursor__dot > span {
+  transform: translate(-50%, -50%) scale(0.85);
 }
