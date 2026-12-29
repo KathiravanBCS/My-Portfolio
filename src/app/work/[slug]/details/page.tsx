@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { baseURL, work } from "@/config";
-import { CustomMDX } from "@/components";
+import { CustomMDX } from "@/components/common/mdx";
 import { TableOfContents } from "@/components/common/TableOfContents";
 import { extractHeadings } from "@/lib/headings";
 import { ReadingProgressBar } from "@/components/common/ReadingProgressBar";

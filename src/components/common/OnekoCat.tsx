@@ -43,7 +43,7 @@ export default function OnekoCat() {
   const pathname = usePathname();
   const nekoRef = useRef<HTMLDivElement>(null);
 
-  const [nekoPos, setNekoPos] = useState<Position>({ x: 32, y: 32 });
+  const [, setNekoPos] = useState<Position>({ x: 32, y: 32 });
   const [isVisible, setIsVisible] = useState(true);
   const [isDisabled, setIsDisabled] = useState(false);
   const [spriteType, setSpriteType] = useState<SpriteType>('cat');
@@ -187,7 +187,9 @@ export default function OnekoCat() {
     };
 
     nekoPosRef.current = nextPos;
-    setNekoPos(nextPos);
+    // Move the sprite directly instead of re-rendering React 10 times a second.
+    nekoRef.current.style.left = `${nextPos.x - 16}px`;
+    nekoRef.current.style.top = `${nextPos.y - 16}px`;
     idleTimeRef.current = 0;
   }, [setSprite, handleIdle]);
 
@@ -398,8 +400,8 @@ export default function OnekoCat() {
           pointerEvents: 'auto',
           cursor: 'pointer',
           imageRendering: 'pixelated',
-          left: `${nekoPos.x - 16}px`,
-          top: `${nekoPos.y - 16}px`,
+          left: `${nekoPosRef.current.x - 16}px`,
+          top: `${nekoPosRef.current.y - 16}px`,
           zIndex: 9999,
           backgroundImage: `url(${spriteImage})`,
           transition: 'transform 0.1s ease-out',

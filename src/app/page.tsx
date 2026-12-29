@@ -5,6 +5,10 @@ import { TechSkills } from "@/components/home/TechSkills";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { GitHubStats } from "@/components/home/GitHubStats";
 import { GetInTouch } from "@/components/home/GetInTouch";
+import { getGitHubPageData } from "@/lib/github";
+
+// Rebuild the page (and refresh GitHub data) at most once an hour.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: home.title,
@@ -22,7 +26,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const githubData = await getGitHubPageData();
+
   return (
     <div className="flex flex-col items-center gap-8">
       {/* Hero Section */}
@@ -32,7 +38,7 @@ export default function Home() {
       <TechSkills />
 
       {/* GitHub Stats Section */}
-      <GitHubStats />
+      <GitHubStats data={githubData} />
 
       {/* Featured Projects Section */}
       <FeaturedProjects />

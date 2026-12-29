@@ -1,11 +1,11 @@
 import "./globals.css";
 import localFont from "next/font/local";
 import type { Metadata } from "next";
-import { Header, Footer, RouteGuard, Providers } from "@/components";
-import OnekoCat from "@/components/common/OnekoCat";
-import { CustomCursor } from "@/components/common/CustomCursor";
-import KathiravanBot from "@/components/layout/KathiravanBot";
-import BackToTop from "@/components/BackToTop";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { RouteGuard } from "@/components/layout/RouteGuard";
+import { Providers } from "@/components/layout/Providers";
+import { DeferredWidgets } from "@/components/layout/DeferredWidgets";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { baseURL, home } from "@/config";
 
@@ -28,6 +28,8 @@ const inter = localFont({
   weight: "100 900",
   display: "swap",
   variable: "--font-inter",
+  // Only used when the visitor picks this font in the switcher.
+  preload: false,
 });
 
 const jetbrainsMono = localFont({
@@ -35,6 +37,8 @@ const jetbrainsMono = localFont({
   weight: "100 800",
   display: "swap",
   variable: "--font-jetbrains",
+  // Only used when the visitor picks this font in the switcher.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -109,15 +113,12 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col antialiased`}
       >
         <Providers>
-          <CustomCursor />
-          <OnekoCat />
           <Header />
           <main className="flex-1 w-full max-w-content mx-auto px-4 sm:px-6">
             <RouteGuard>{children}</RouteGuard>
           </main>
           <Footer />
-          <KathiravanBot />
-          <BackToTop />
+          <DeferredWidgets />
         </Providers>
       </body>
     </html>

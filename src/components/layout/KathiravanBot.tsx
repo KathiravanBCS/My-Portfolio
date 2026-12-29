@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import { person } from "@/config";
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
@@ -182,10 +183,11 @@ export default function KathiravanBot() {
               isLight ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-[#0d0d12]',
             ].join(' ')}>
               <div className="relative h-7 w-7 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={AVATAR_SRC}
                   alt="Kathiravan V"
+                  width={28}
+                  height={28}
                   className={[
                     'h-7 w-7 rounded-full border object-cover',
                     isLight ? 'border-gray-200' : 'border-white/10',

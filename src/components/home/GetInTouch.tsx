@@ -2,7 +2,7 @@
 
 
 import { motion } from "framer-motion";
-import { ContactForm as ContactPage } from "@/components";
+import ContactPage from "@/components/contact/ContactForm";
 
 
 export function GetInTouch() {

@@ -1,5 +1,5 @@
 import { getPosts } from "@/lib/mdx";
-import { ProjectGridCard } from "@/components";
+import { ProjectGridCard } from "@/components/work/ProjectGridCard";
 
 interface ProjectsProps {
   range?: [number, number?];
