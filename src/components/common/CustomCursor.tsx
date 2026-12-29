@@ -63,7 +63,15 @@ export function CustomCursor() {
       }
     };
 
+    let visible = false;
     const onMove = (e: MouseEvent) => {
+      // Show the dot on any movement. 'mouseenter' on the document is not
+      // reliable, so after leaving the window or switching browser tabs the
+      // dot could stay hidden.
+      if (!visible) {
+        visible = true;
+        setIsVisible(true);
+      }
       lastX = e.clientX;
       lastY = e.clientY;
       if (!frame) frame = requestAnimationFrame(update);
@@ -81,11 +89,8 @@ export function CustomCursor() {
       }
     };
 
-    const onEnter = () => setIsVisible(true);
-    // The widget mounts after the page is idle, so show it on the first move too.
-    const onFirstMove = () => setIsVisible(true);
-    window.addEventListener('mousemove', onFirstMove, { passive: true, once: true });
-    const onLeave = () => setIsVisible(false);
+    const onEnter = () => { visible = true; setIsVisible(true); };
+    const onLeave = () => { visible = false; setIsVisible(false); };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseenter', onEnter);
@@ -94,7 +99,6 @@ export function CustomCursor() {
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mousemove', onFirstMove);
       document.removeEventListener('mouseenter', onEnter);
       document.removeEventListener('mouseleave', onLeave);
     };

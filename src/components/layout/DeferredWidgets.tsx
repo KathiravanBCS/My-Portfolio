@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-// These widgets are decorative or opened on demand, so none of them should
-// compete with the page content for bandwidth or main-thread time. They are
-// split into their own chunks and loaded once the browser is idle.
+// These widgets are decorative or opened on demand, so they are split into
+// their own chunks instead of the main bundle. The cursor and neko are small
+// and the visitor should see them right away, so they load straight after the
+// first paint. The chat bot is large, so it waits until the browser is idle.
 const CustomCursor = dynamic(
   () => import("@/components/common/CustomCursor").then((m) => m.CustomCursor),
   { ssr: false },
@@ -34,14 +35,12 @@ export function DeferredWidgets() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (!ready) return null;
-
   return (
     <>
       <CustomCursor />
       <OnekoCat />
-      <KathiravanBot />
       <BackToTop />
+      {ready && <KathiravanBot />}
     </>
   );
 }

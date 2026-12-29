@@ -32,7 +32,9 @@ const SPRITE_SETS: SpriteSet = {
   NW: [[-1, 0], [-1, -1]],
 };
 
-const NEKO_SPEED = 12;
+const NEKO_SPEED = 24;
+// Milliseconds between animation steps (24px every 80ms is about 300px a second).
+const FRAME_INTERVAL = 80;
 const LONG_PRESS_DURATION = 500;
 const STORAGE_KEY_DISABLED = 'oneko-cat-disabled';
 const STORAGE_KEY_SPRITE = 'oneko-sprite-type';
@@ -212,6 +214,46 @@ export default function OnekoCat() {
     };
   }, []);
 
+  // Put the neko right next to the cursor. Used when the visitor comes back to
+  // the browser tab or opens another page, so it never has to walk across the
+  // whole screen to find the cursor again.
+  const snapToCursor = useCallback(() => {
+    if (!hasMouseMovedRef.current) return;
+    const { x, y } = mousePosRef.current;
+    const pos = {
+      x: Math.min(Math.max(16, x - 40), window.innerWidth - 16),
+      y: Math.min(Math.max(16, y - 40), window.innerHeight - 16),
+    };
+    nekoPosRef.current = pos;
+    idleTimeRef.current = 0;
+    if (nekoRef.current) {
+      nekoRef.current.style.left = `${pos.x - 16}px`;
+      nekoRef.current.style.top = `${pos.y - 16}px`;
+    }
+    setNekoPos(pos);
+  }, []);
+
+  // Pause while the browser tab is hidden and resume when it is shown again.
+  // This listener lives in its own effect: it used to be removed together with
+  // the animation loop, so after switching tabs the neko never came back.
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+        snapToCursor();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [snapToCursor]);
+
+  // Opening another page: bring the neko back next to the cursor straight away.
+  useEffect(() => {
+    snapToCursor();
+  }, [pathname, snapToCursor]);
+
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
       if (!hasMouseMovedRef.current) {
@@ -226,24 +268,11 @@ export default function OnekoCat() {
       idleTimeRef.current = 0;
     };
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setIsVisible(false);
-        if (animationFrameId.current) {
-          cancelAnimationFrame(animationFrameId.current);
-          animationFrameId.current = null;
-        }
-        lastFrameTimestamp.current = null;
-      } else {
-        setIsVisible(true);
-      }
-    };
-
     const animate = (timestamp: number) => {
       if (!lastFrameTimestamp.current) {
         lastFrameTimestamp.current = timestamp;
       }
-      if (timestamp - lastFrameTimestamp.current > 100) {
+      if (timestamp - lastFrameTimestamp.current > FRAME_INTERVAL) {
         lastFrameTimestamp.current = timestamp;
         handleFrame();
       }
@@ -254,13 +283,11 @@ export default function OnekoCat() {
     if (!isReducedMotion && isVisible) {
       lastFrameTimestamp.current = null;
       document.addEventListener('mousemove', handleMouseMove, { passive: true });
-      document.addEventListener('visibilitychange', handleVisibilityChange);
       animationFrameId.current = requestAnimationFrame(animate);
     }
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
         animationFrameId.current = null;
