@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { slugify as transliterate } from "transliteration";
 import Image from "next/image";
 import Link from "next/link";
+import { MdxVideo } from "@/components/common/MdxVideo";
 
 type ImageProps = {
   alt?: string;
@@ -182,6 +183,7 @@ const components = {
   SmartLink: ({ href, children: c }: StubComponentProps & { href?: string }) => <a href={href} className="text-blue-600 dark:text-blue-400 underline">{c}</a>,
   Table: ({ children }: StubComponentProps) => <div className="overflow-x-auto my-4"><table className="min-w-full text-sm">{children}</table></div>,
   Text: ({ children }: StubComponentProps) => <span>{children}</span>,
+  Video: MdxVideo,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

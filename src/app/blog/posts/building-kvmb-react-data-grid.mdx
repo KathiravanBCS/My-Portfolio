@@ -1,0 +1,193 @@
+---
+title: "Building KVMB Data Grid: An Enterprise React Data Grid for Mantine"
+publishedAt: "2026-12-29"
+summary: "Why I built my own React data grid for Mantine, the problems it solves, its main features, and how it handles 100,000 rows, nested AND/OR filters, inline editing and Excel export while staying accessible and small."
+image: "/media/kvmb-data-grid/poster.jpg"
+tag: "React"
+category: "Project Case Studies"
+---
+
+## Introduction
+
+Almost every business app I have worked on ends up being a set of tables. Orders, invoices, employees, stock, reports. The screens look different, but under the hood each one is a list of rows that people need to search, filter, edit and export.
+
+I kept rebuilding the same table for every screen, and every version was a little different and a little slower. So I built one properly and released it as an open-source library: **KVMB Data Grid** (`@kvmb/react-data-grid`), an enterprise React data grid for [Mantine](https://mantine.dev).
+
+Here is the 73-second tour:
+
+<Video
+  src="/media/kvmb-data-grid/promo.mp4"
+  poster="/media/kvmb-data-grid/poster.jpg"
+  captions="/media/kvmb-data-grid/captions.vtt"
+  title="KVMB Data Grid promo video"
+  caption="Every screen in the video is a live example from the documentation site."
+/>
+
+- **Live documentation and examples:** [kvmb-data-table.kathiravanvittobha.com](https://kvmb-data-table.kathiravanvittobha.com)
+- **Source code:** [github.com/KathiravanBCS/Kvmb-Date-Table](https://github.com/KathiravanBCS/Kvmb-Date-Table)
+- **npm:** [@kvmb/react-data-grid](https://www.npmjs.com/package/@kvmb/react-data-grid)
+
+## What It Is
+
+KVMB Data Grid is a React component for Mantine apps. You give it your data and your columns, and you turn features on with single properties: `enableSorting`, `enableFiltering`, `enableEditing`, `enableVirtualization`, `enableExport`, and so on.
+
+It is built on **TanStack Table v8** for the table logic, **TanStack Virtual** for scrolling large lists, and **dnd-kit** for drag and drop. It takes its whole look from your `MantineProvider` theme, so colours, fonts, radius, spacing and light or dark mode match the rest of your app without extra CSS.
+
+It works with Mantine 8 and 9 and React 19, ships ESM, CommonJS and strict TypeScript types, and is marked `'use client'` so it drops straight into a Next.js App Router page.
+
+## The Problems It Solves
+
+### Big lists freeze the page
+
+A table that renders every row is fine with 50 rows and painful with 5,000. Scrolling stutters, sorting freezes the tab, and users start asking for "fewer rows per page" as a workaround.
+
+### Filters cannot answer real questions
+
+A single search box cannot answer "pending invoices over 50,000 from Chennai or Coimbatore, raised this quarter". That question needs AND, OR and nested groups. And once the data lives on a server, the same question has to be sent there in a form the backend understands.
+
+### Editing and export happen somewhere else
+
+When a table cannot edit or export properly, people copy rows into a spreadsheet, fix them there, and paste them back. The table should do that work itself.
+
+### Every screen rebuilds the same table
+
+Without one shared grid, each new screen re-implements sorting, paging, selection and column settings. Keyboard support and screen reader support are usually the first things to be skipped.
+
+## Main Features
+
+### Filtering that answers real questions
+
+- **Global search** across every column at once, debounced so it does not run on every key press
+- **Quick filters** per column for text, numbers, dates, lists and percentages
+- **A visual filter builder** with AND/OR rules and nested groups, shown as removable filter chips
+- **Saved presets** so a user can come back to "My overdue invoices" in one click
+- **One JSON filter model** that you can send to your server unchanged
+
+### Editing right in the cell
+
+Cell or row editing with text, number, select, multi-select, checkbox, date and date-time editors. Validation can be synchronous or async. Saves are optimistic: the new value shows immediately, and if the server says no, it rolls back.
+
+```tsx
+<DataGrid<Employee>
+  data={employees}
+  columns={columns}
+  getRowId={(row) => row.id}
+  enableEditing
+  onRowUpdate={async (updated) => {
+    await api.update(updated); // throw here and the edit rolls back
+  }}
+/>
+```
+
+### Large data that still scrolls smoothly
+
+With virtualization on, only the rows on screen are drawn. With 100,000 rows loaded there are about 34 rows in the DOM, and switching the demo from 10,000 to 100,000 rows takes about one second in a real browser.
+
+For data sets well beyond that, server-side mode sends every change of page, sort, filter or search through a single `onQueryChange` callback.
+
+### Selection and spreadsheet-style copying
+
+Single or multiple row selection, Shift ranges, bulk actions, "select all filtered", and cell ranges you can copy like a spreadsheet.
+
+### Column management
+
+Pin columns left or right, resize them with the mouse or the keyboard, reorder them by dragging, hide or lock them, and save the layout so it is the same next time.
+
+### Tree data and detail panels
+
+Rows can have children with expanders, or open a detail panel underneath with anything you like inside, even another grid. Column headers can be grouped across several levels.
+
+### Export
+
+CSV and copy-to-clipboard are built in. A separate entry point exports a styled Excel file with a title, merged group headers, footer formulas and column formats.
+
+### Accessible by default
+
+The grid is a proper WAI-ARIA grid (and treegrid for tree data), with full keyboard navigation and screen reader announcements when sorting or filtering changes. End-to-end tests run axe accessibility checks in both light and dark mode.
+
+## How I Built It
+
+### Standing on TanStack Table
+
+I did not want to invent a new column format that people had to learn. Columns are ordinary TanStack `ColumnDef`s, and the grid's own options (alignment, filter type, editor, validation, formatting, Excel number format) go in a typed `meta` object. I added those types to TanStack's `ColumnMeta` through module augmentation, so `meta` is fully typed without any wrapper types.
+
+```tsx
+const columns: ColumnDef<Employee>[] = [
+  { accessorKey: "name", header: "Name" },
+  { accessorKey: "department", header: "Department", meta: { filterVariant: "select" } },
+  { accessorKey: "salary", header: "Salary", meta: { filterVariant: "number" } },
+];
+```
+
+### A clear layer structure
+
+```
+src/core        DataGrid component, useDataGrid, context, types, defaults
+src/features    headless logic: filtering, editing, selection, keyboard, pinning, drag & drop
+src/components  Mantine rendering: header, rows, cells, toolbar, filters, editors, menus
+src/export      CSV in the core, Excel as a separate lazy entry point
+src/adapters    helpers for server-side queries
+src/styles      one stylesheet built only from Mantine CSS variables
+```
+
+The data engine (filtering, export, server adapters and persistence) has no React or Mantine code at all, so I can unit-test it on its own and run the same filter logic in Node.js.
+
+### One filter model for everything
+
+The quick filters, the builder and the chips all edit the same plain JSON object. It plugs into TanStack's filtering step, so sorting, pagination and "select all filtered" always agree with what the user sees. Filter operators are plain functions in a registry, with no `eval`. On the server, `applyFilterModel` runs the same model: a nested AND/OR filter over 100,000 rows takes about 120 ms.
+
+### Rows that only re-render when they have to
+
+Each row gets everything that affects it as props, and a custom comparison skips rows whose inputs did not change. When you scroll 420 px, only the 10 newly visible rows render. Editing state is passed through a Proxy so rows read the latest value without re-rendering on unrelated edits.
+
+### A div grid instead of a `<table>`
+
+Virtualization, sticky pinned columns and resizing are much simpler with flex rows than with table layout. The trade-off is that a div has no table meaning, so I added the ARIA roles, a roving tabindex and keyboard handling myself. Grouped headers use CSS grid so a group spans exactly the columns under it.
+
+### Keeping the bundle small
+
+ExcelJS is much larger than the grid itself, so it is an optional dependency loaded with a dynamic `import()` the first time someone exports. The core is **37.2 kB** and the stylesheet **3.2 kB**, minified and gzipped.
+
+### Testing and tooling
+
+- **Vitest + Testing Library + axe-core** for unit and integration tests
+- **Playwright** for end-to-end tests in Chromium, in light and dark mode, with WCAG A/AA checks
+- **Type-level tests** for the public API
+- **publint** and **are-the-types-wrong** to check the package exports
+- **A packed-tarball test** that installs the built package into a fresh React app
+- **Rollup** builds ESM, CommonJS and type declarations
+- **GitHub Actions** runs these checks on pushes and pull requests
+
+### Documentation with live examples
+
+The documentation site is built with Vite and hosted on Vercel. Every page shows a live demo next to its source code: getting started, columns, sorting, advanced filtering, editing, recipes like master/detail and tree reports, virtualization, export, server-side data, theming, accessibility and the full API reference.
+
+![KVMB Data Grid documentation home page in dark mode](/media/kvmb-data-grid/docs-home-dark.png)
+
+## Measured, Not Estimated
+
+All performance numbers in the docs come from a real run, not a guess. In headless Chromium on a production build:
+
+| Scenario | Result |
+|---|---|
+| Switch from 10,000 to 100,000 rows | 0.9 to 1.3 s |
+| Rows in the DOM with 100,000 data rows | 34 |
+| Nested AND/OR filter, 100,000 rows (Node.js) | about 120 ms |
+| CSV export, 10,000 rows | about 226 ms |
+| Core bundle, minified and gzipped | 37.2 kB |
+
+## What I Learned
+
+- **Build on what people already know.** Using TanStack column definitions meant there was almost nothing new to learn.
+- **One model beats three.** A single filter model removed a whole class of bugs where the chips, the builder and the rows disagreed.
+- **Accessibility is design work, not a checklist.** Choosing a div layout meant owning the keyboard and screen reader behaviour from the start.
+- **Measure everything you claim.** Writing the benchmark first kept me honest about what "fast" means.
+- **Docs are part of the product.** A live example next to its source code is what makes someone trust a library enough to try it.
+
+## Try It
+
+```bash
+npm install @kvmb/react-data-grid @mantine/core @mantine/hooks @mantine/dates dayjs
+```
+
+Open the [live documentation](https://kvmb-data-table.kathiravanvittobha.com) to play with every feature, or read the [project case study](/work/kvmb-react-data-grid) on my Work page. If you build something with it, I would love to hear about it.
