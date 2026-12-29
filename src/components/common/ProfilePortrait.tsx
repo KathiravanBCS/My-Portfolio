@@ -28,16 +28,9 @@ const portraitStyles = {
     "dark:border-white/10 dark:bg-gray-950/90 dark:text-white",
   ),
   label: cn("block text-[9px] uppercase tracking-[0.14em]", "text-gray-600 dark:text-gray-400"),
-  badge: cn(
-    "absolute -right-2 top-6 flex items-center gap-2 rounded-xl px-3 py-2.5",
-    "border border-pink-200 bg-white/95 text-xs text-gray-700 shadow-lg shadow-black/5",
-    "dark:border-pink-800/50 dark:bg-gray-900/95 dark:text-gray-200",
-    "motion-safe:animate-[portrait-float_6s_ease-in-out_infinite]",
-  ),
 };
 
 export function ProfilePortrait({ compact = false, priority = false }: ProfilePortraitProps) {
-  const ReactIcon = iconLibrary.react;
   const CodeIcon = iconLibrary.code;
 
   return (
@@ -62,12 +55,6 @@ export function ProfilePortrait({ compact = false, priority = false }: ProfilePo
           </figcaption>
         )}
       </figure>
-      {!compact && (
-        <div className={portraitStyles.badge} aria-hidden="true">
-          <ReactIcon className="h-5 w-5 text-sky-600 dark:text-sky-400" />
-          <span>Built with React</span>
-        </div>
-      )}
     </div>
   );
 }
