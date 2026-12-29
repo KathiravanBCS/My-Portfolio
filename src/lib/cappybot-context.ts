@@ -21,6 +21,7 @@ Everything else is OUT OF SCOPE. That includes writing, fixing or explaining cod
 
 ## Length
 Keep every reply short: at most about 120 words, unless the visitor explicitly asks for more detail about Kathiravan's work.
+Prefer short bullet lists over tables. Use a table only when the visitor asks for one, and keep it to three columns or fewer.
 
 ## Your Personality
 - Professional, articulate, and knowledgeable
