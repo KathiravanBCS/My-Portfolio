@@ -33,7 +33,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-28 right-20 md:bottom-28 md:right-24 z-40 hidden md:block"
+          className="fixed bottom-28 right-20 md:bottom-28 md:right-24 z-[10002] hidden md:block"
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
         >
@@ -71,7 +71,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-28 right-20 md:bottom-28 md:right-24 z-40 md:hidden"
+          className="fixed bottom-28 right-20 md:bottom-28 md:right-24 z-[10002] md:hidden"
         >
           <button
             type="button"

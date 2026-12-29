@@ -49,11 +49,11 @@ export default function KathiravanBot() {
   const { resolvedTheme } = useTheme();
   const isLight = resolvedTheme === 'light';
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, error, clearError } = useChat({
     transport: new DefaultChatTransport({ api: '/api/chat' }),
   });
 
-  const isLoading = status === 'streaming';
+  const isLoading = status === 'submitted' || status === 'streaming';
   const displayMessages = messages.length === 0 ? [WELCOME_MESSAGE] : messages;
 
   useEffect(() => { setMounted(true); }, []);
@@ -96,6 +96,7 @@ export default function KathiravanBot() {
     e.preventDefault();
     const trimmed = input.trim();
     if (trimmed && trimmed.length <= 2000) {
+      if (error) clearError();
       sendMessage({ text: trimmed });
       setInput('');
     }
@@ -106,7 +107,7 @@ export default function KathiravanBot() {
   const isMobileViewport = isMobile === true;
 
   const chatWindowClass = [
-    'fixed z-[9998] flex flex-col border backdrop-blur-2xl transition-all duration-300',
+    'fixed z-[10001] flex flex-col border backdrop-blur-2xl transition-all duration-300',
     isLight
       ? 'border-gray-200 bg-white/95 shadow-[0_35px_80px_rgba(0,0,0,0.15)] ring-1 ring-gray-200/50'
       : 'border-white/10 bg-[#0d0d12]/95 shadow-[0_35px_80px_rgba(0,0,0,0.75)] ring-1 ring-white/5',
@@ -140,7 +141,7 @@ export default function KathiravanBot() {
         .bot-button-glow { animation: glow 2s ease-in-out infinite; }
         .bot-button-float { animation: float-pulse 3s ease-in-out infinite; }
       `}</style>
-      <div className="pointer-events-none fixed inset-x-0 bottom-28 md:bottom-28 z-[9999] px-4 md:px-6">
+      <div className="pointer-events-none fixed inset-x-0 bottom-28 md:bottom-28 z-[10002] px-4 md:px-6">
         <div className="flex justify-end gap-3">
           <button
             type="button"
@@ -350,6 +351,17 @@ export default function KathiravanBot() {
                 </motion.div>
               )}
 
+              {error && !isLoading && (
+                <div
+                  role="alert"
+                  className={`border px-4 py-3 text-xs ${
+                    isLight ? 'bg-red-50 border-red-200 text-red-700' : 'bg-red-500/10 border-red-500/30 text-red-300'
+                  }`}
+                >
+                  Sorry, I couldn't reply just now. Please try again in a moment.
+                </div>
+              )}
+
               {displayMessages.length === 1 && (
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -462,7 +474,7 @@ export default function KathiravanBot() {
                 <span className={`text-[9px] font-medium tracking-wide ${
                   isLight ? 'text-gray-400' : 'text-slate-600'
                 }`}>
-                  POWERED BY AI · GEMINI 2.5 FLASH
+                  POWERED BY AI · GROQ
                 </span>
               </div>
             </div>
