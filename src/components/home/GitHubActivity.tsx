@@ -38,7 +38,7 @@ const LANGUAGE_SHORT: Record<string, string> = {
 
 // Each language's own brand colour (GitHub linguist where there is no official one).
 const LANGUAGE_COLORS: Record<string, string> = {
-  JavaScript: "#F7DF1E",
+  JavaScript: "#B8860B",
   TypeScript: "#3178C6",
   HTML: "#E34F26",
   CSS: "#264DE4",
