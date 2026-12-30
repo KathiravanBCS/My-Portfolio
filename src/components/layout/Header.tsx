@@ -105,10 +105,13 @@ export const Header = () => {
               </span>
             )}
             {display.themeSwitcher && (
-              <div className="flex items-center gap-1 px-1.5 py-1 rounded-lg bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-sm">
-                <GlobalFontSwitcher />
-                <div className="w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1" />
-                <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-sm [&>div>button]:border-0">
+                  <GlobalFontSwitcher />
+                </div>
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-sm">
+                  <ThemeToggle />
+                </div>
               </div>
             )}
           </div>
