@@ -390,7 +390,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-          <div className={cn(CARD, "px-4 py-4 md:px-5")}>
+          <div className={cn(CARD, "hidden md:block px-4 py-4 md:px-5")}>
             <h3 className={cn(CARD_TITLE, "mb-3")}>Top languages</h3>
             {languages.length ? (
               <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-3 md:gap-4">
@@ -429,7 +429,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
             )}
           </div>
 
-          <div className={cn(CARD, "px-4 py-4 md:px-5")}>
+          <div className={cn(CARD, "hidden md:block px-4 py-4 md:px-5")}>
             <h3 className={cn(CARD_TITLE, "mb-3")}>Recent activity</h3>
             {recentActivity.length ? (
               <ul className="space-y-2.5 font-mono text-sm">
