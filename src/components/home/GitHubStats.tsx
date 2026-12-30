@@ -435,10 +435,10 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             className="flex flex-col items-center justify-center py-12 text-center"
           >
             <PiSmileySad className="text-6xl text-accent-600 dark:text-accent-400 mb-4" />
-            <p className="text-gray-300 text-lg">
+            <p className="text-gray-700 dark:text-gray-300 text-lg">
               Unable to load GitHub data at this time.
             </p>
-            <p className="text-gray-400 text-sm mt-2">
+            <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
               Please check your connection and try again later.
             </p>
           </motion.div>

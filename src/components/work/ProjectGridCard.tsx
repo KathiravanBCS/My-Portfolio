@@ -105,7 +105,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-2 text-xs text-green-600 dark:text-green-400 font-medium mb-5 mt-auto">
+          <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mb-5 mt-auto">
             <span className="w-2 h-2 bg-green-600 dark:bg-green-400 rounded-full" />
             All Systems Operational
           </div>

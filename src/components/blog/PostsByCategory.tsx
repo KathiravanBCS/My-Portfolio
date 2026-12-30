@@ -46,7 +46,7 @@ const categoryColors: Record<string, string> = {
   "All": "text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-950/30 border-accent-200 dark:border-accent-800",
   "Learning & Tutorials": "text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-950/30 border-accent-200 dark:border-accent-800",
   "Market Trends & Industry Insights": "text-accent2-600 dark:text-accent2-400 bg-accent2-50 dark:bg-accent2-950/30 border-accent2-200 dark:border-accent2-800",
-  "Project Case Studies": "text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800",
+  "Project Case Studies": "text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800",
   "Technical Deep Dives": "text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800",
   Uncategorized: "text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-950/30 border-gray-200 dark:border-gray-800",
 };
@@ -190,7 +190,7 @@ export function PostsByCategory({
                 >
                   {categoryIcons[category]}
                   <span className="text-sm sm:text-base">{category}</span>
-                  <span className="text-xs opacity-75 ml-1">
+                  <span className="text-xs ml-1">
                     ({category === "All" ? sortedBlogs.length : (groupedByCategory[category]?.length || 0)})
                   </span>
                 </motion.button>

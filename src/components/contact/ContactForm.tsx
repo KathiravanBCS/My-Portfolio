@@ -540,7 +540,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-accent-500 transition font-medium">
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -556,8 +556,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
-                  <p className="text-gray-300 group-hover:text-accent-500 transition font-medium">Schedule 1:1</p>
-                  <p className="text-xs text-gray-600 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
+                  <p className="text-gray-700 dark:text-gray-300 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition font-medium">Schedule 1:1</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>
               </button>
 
@@ -726,7 +726,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-300 hover:text-accent-500 transition font-medium">
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium">
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -742,8 +742,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
-                  <p className="text-gray-300 group-hover:text-accent-500 transition font-medium">Schedule 1:1</p>
-                  <p className="text-xs text-gray-600 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
+                  <p className="text-gray-700 dark:text-gray-300 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition font-medium">Schedule 1:1</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>
               </button>
 

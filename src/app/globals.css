@@ -4,84 +4,93 @@
 
 @layer base {
   /*
-   * Palette theme tokens (Dec 2026):
-   *   #264653 charcoal · #2a9d8f teal · #e9c46a sand · #f4a261 orange · #e76f51 coral
+   * "Indigo Sky" palette (Dec 2026), taken from the reference design:
+   *   #D6E0FF mist · #BFD4FA sky · #A3BEFA periwinkle · #B4A7F5 lavender
+   *   #2A1FE0 indigo · #6A3FD0 violet · #6B3FA0 purple · #111118 ink · #3F4358 slate
    * Every colour is an "R G B" triplet so Tailwind opacity modifiers work
    * (see tailwind.config.ts). Change the palette here and the whole site follows.
-   *   Dark:  bg #1B323C (deeper charcoal) · surface #264653 · accent #52C2B3 · accent-2 #F4A261
-   *          text #F8FAFC (12.8:1 on bg) · muted #8FADB8 (5.6:1 on bg)
-   *   Light: bg white · text #264653 (10:1) · accent #217F74 (4.8:1) · accent-2 #C2552F (4.5:1)
+   *   Light: page mist -> lavender · text #1B1C38 · muted #3F4358 · accent #2A1FE0 · accent-2 #5832B4
+   *   Dark:  bg #0F1024 · surface #1B1C38 · accent #8B87F8 · accent-2 #B4A7F5
    *
-   * The previous "Midnight Developer" values are kept, commented out, next to
-   * each new value. To switch back, swap the commented and live lines.
+   * Previous palettes are kept, commented out, next to each value:
+   *   "teal:" = PR 18 palette (#264653 #2a9d8f #e9c46a #f4a261 #e76f51)
+   * To switch back, swap the commented and live values (and the gradient
+   * helpers further down, which keep their teal versions in comments too).
    */
   :root {
     --global-font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 
     /* Raw palette, used by the gradient helpers below */
-    --p-charcoal: 38 70 83;   /* #264653 */
-    --p-teal: 42 157 143;     /* #2a9d8f */
-    --p-sand: 233 196 106;    /* #e9c46a */
-    --p-orange: 244 162 97;   /* #f4a261 */
-    --p-coral: 231 111 81;    /* #e76f51 */
+    --p-ink: 17 17 24;          /* #111118 */
+    --p-slate: 63 67 88;        /* #3F4358 */
+    --p-indigo: 42 31 224;      /* #2A1FE0 */
+    --p-violet: 106 63 208;     /* #6A3FD0 */
+    --p-purple: 107 63 160;     /* #6B3FA0 */
+    --p-mist: 214 224 255;      /* #D6E0FF */
+    --p-sky: 191 212 250;       /* #BFD4FA */
+    --p-periwinkle: 163 190 250;/* #A3BEFA */
+    --p-lavender: 180 167 245;  /* #B4A7F5 */
+    /* teal palette raw values:
+    --p-charcoal: 38 70 83;  --p-teal: 42 157 143;  --p-sand: 233 196 106;
+    --p-orange: 244 162 97;  --p-coral: 231 111 81; */
 
-    /* Neutral scale, tinted toward charcoal #264653 */
-    --gray-50: 246 250 251;   /* old: 248 250 252 */
-    --gray-100: 234 242 244;  /* old: 241 245 249 */
-    --gray-200: 213 227 232;  /* old: 226 232 240 */
-    --gray-300: 181 203 211;  /* old: 203 213 225 */
-    --gray-400: 143 173 184;  /* #8FADB8 secondary text in dark   old: 148 163 184 */
-    --gray-500: 85 120 133;   /* #557885 4.8:1 on white           old: 100 116 139 */
-    --gray-600: 63 95 107;    /* old: 71 85 105 */
-    --gray-700: 59 98 113;    /* old: 44 58 84 */
-    --gray-800: 47 85 99;     /* old: 30 42 64 */
-    --gray-900: 38 70 83;     /* #264653 cards / surfaces         old: 21 31 50 */
-    --gray-950: 27 50 60;     /* #1B323C main background          old: 11 17 32 */
+    /* Neutral scale, tinted toward slate #3F4358 */
+    --gray-50: 247 248 253;   /* teal: 246 250 251 */
+    --gray-100: 238 240 250;  /* teal: 234 242 244 */
+    --gray-200: 222 225 240;  /* teal: 213 227 232 */
+    --gray-300: 196 200 222;  /* teal: 181 203 211 */
+    --gray-400: 152 157 186;  /* #989DBA secondary text in dark   teal: 143 173 184 */
+    --gray-500: 80 84 111;    /* #50546F 4.7:1+ on the light page  teal: 85 120 133 */
+    --gray-600: 63 67 88;     /* #3F4358 body text                 teal: 63 95 107 */
+    --gray-700: 52 55 78;     /* teal: 59 98 113 */
+    --gray-800: 38 40 66;     /* teal: 47 85 99 */
+    --gray-900: 27 28 56;     /* #1B1C38 cards / surfaces         teal: 38 70 83 */
+    --gray-950: 15 16 36;     /* #0F1024 main background          teal: 27 50 60 */
 
-    /* Primary accent: teal (#2a9d8f = 500) */
-    --accent-50: 238 250 248;   /* old blue: 239 246 255 */
-    --accent-100: 211 241 236;  /* old: 219 234 254 */
-    --accent-200: 168 227 218;  /* old: 191 219 254 */
-    --accent-300: 116 207 194;  /* old: 147 197 253 */
-    --accent-400: 82 194 179;   /* old: 96 165 250 */
-    --accent-500: 42 157 143;   /* old: 59 130 246 */
-    --accent-600: 33 127 116;   /* old: 37 99 235 */
-    --accent-700: 29 102 94;    /* old: 29 78 216 */
-    --accent-800: 27 82 76;     /* old: 30 64 175 */
-    --accent-900: 25 68 63;     /* old: 30 58 138 */
-    --accent-950: 11 41 38;     /* old: 23 37 84 */
+    /* Primary accent: indigo (#2A1FE0 = 600, used for solid buttons) */
+    --accent-50: 238 240 255;   /* teal: 238 250 248 */
+    --accent-100: 224 228 255;  /* teal: 211 241 236 */
+    --accent-200: 199 205 254;  /* teal: 168 227 218 */
+    --accent-300: 168 170 252;  /* teal: 116 207 194 */
+    --accent-400: 139 135 248;  /* #8B87F8   teal: 82 194 179 */
+    --accent-500: 74 63 240;    /* #4A3FF0   teal: 42 157 143 */
+    --accent-600: 42 31 224;    /* #2A1FE0   teal: 33 127 116 */
+    --accent-700: 33 24 180;    /* teal: 29 102 94 */
+    --accent-800: 29 22 140;    /* teal: 27 82 76 */
+    --accent-900: 26 22 110;    /* teal: 25 68 63 */
+    --accent-950: 16 13 66;     /* teal: 11 41 38 */
 
-    /* Secondary accent: warm sand -> orange -> coral (300 / 400 / 500) */
-    --accent2-50: 254 248 236;  /* old cyan: 236 254 255 */
-    --accent2-100: 251 239 208; /* old: 207 250 254 */
-    --accent2-200: 245 222 160; /* old: 165 243 252 */
-    --accent2-300: 233 196 106; /* #e9c46a   old: 103 232 249 */
-    --accent2-400: 244 162 97;  /* #f4a261   old: 34 211 238 */
-    --accent2-500: 231 111 81;  /* #e76f51   old: 6 182 212 */
-    --accent2-600: 194 85 47;   /* old: 8 145 178 */
-    --accent2-700: 154 74 30;   /* old: 14 116 144 */
-    --accent2-800: 122 59 28;   /* old: 21 94 117 */
-    --accent2-900: 95 47 24;    /* old: 22 78 99 */
-    --accent2-950: 51 23 10;    /* old: 8 51 68 */
+    /* Secondary accent: lavender -> violet -> purple (300 / 500 / 600) */
+    --accent2-50: 245 242 255;  /* teal: 254 248 236 */
+    --accent2-100: 236 231 254; /* teal: 251 239 208 */
+    --accent2-200: 216 207 251; /* teal: 245 222 160 */
+    --accent2-300: 180 167 245; /* #B4A7F5   teal: 233 196 106 */
+    --accent2-400: 145 115 232; /* #9173E8   teal: 244 162 97 */
+    --accent2-500: 106 63 208;  /* #6A3FD0   teal: 231 111 81 */
+    --accent2-600: 88 50 180;   /* #5832B4   teal: 194 85 47 */
+    --accent2-700: 72 40 148;   /* teal: 154 74 30 */
+    --accent2-800: 58 33 118;   /* teal: 122 59 28 */
+    --accent2-900: 45 27 90;    /* teal: 95 47 24 */
+    --accent2-950: 28 16 58;    /* teal: 51 23 10 */
 
     /* Semantic tokens: light mode */
     --color-bg: 255 255 255;
-    --color-surface: 246 250 251;  /* old: 248 250 252 */
-    --color-text: 38 70 83;        /* old: 15 23 42 */
-    --color-text-muted: 63 95 107; /* old: 71 85 105 */
-    --accent: 33 127 116;          /* #217F74, 4.8:1 on white   old: 37 99 235 */
-    --accent2: 194 85 47;          /* #C2552F, 4.5:1 on white   old: 14 116 144 */
+    --color-surface: 247 248 253;  /* teal: 246 250 251 */
+    --color-text: 27 28 56;        /* teal: 38 70 83 */
+    --color-text-muted: 63 67 88;  /* teal: 63 95 107 */
+    --accent: 42 31 224;           /* #2A1FE0, 8:1 on white   teal: 33 127 116 */
+    --accent2: 88 50 180;          /* #5832B4, 8:1 on white   teal: 194 85 47 */
   }
 
   .dark {
-    --color-bg: 27 50 60;          /* old: 11 17 32 */
-    --color-surface: 38 70 83;     /* old: 21 31 50 */
-    --color-text: 248 250 252;
-    --color-text-muted: 143 173 184; /* old: 148 163 184 */
-    --accent: 82 194 179;          /* #52C2B3, 6.2:1 on bg      old: 59 130 246 */
-    --accent2: 244 162 97;         /* #F4A261, 6.5:1 on bg      old: 34 211 238 */
-    /* Lift gray-500 so small muted text stays above 4.5:1 on the dark bg */
-    --gray-500: 134 165 177;       /* old: 124 139 161 */
+    --color-bg: 15 16 36;          /* teal: 27 50 60 */
+    --color-surface: 27 28 56;     /* teal: 38 70 83 */
+    --color-text: 245 246 255;     /* teal: 248 250 252 */
+    --color-text-muted: 152 157 186; /* teal: 143 173 184 */
+    --accent: 139 135 248;         /* #8B87F8, 5.8:1 on bg    teal: 82 194 179 */
+    --accent2: 180 167 245;        /* #B4A7F5, 8.6:1 on bg    teal: 244 162 97 */
+    /* Lift gray-500 so small muted text stays above 4.5:1 on the dark bg and cards */
+    --gray-500: 136 141 172;       /* teal: 134 165 177 */
   }
 
   html {
@@ -285,70 +294,80 @@
   /* ── end blog prose ── */
 
   /* ── Palette gradients ──
-   * Combinations of #264653 · #2a9d8f · #e9c46a · #f4a261 · #e76f51.
-   * Text on each gradient is checked for at least 4.5:1 contrast. */
+   * Indigo Sky: #2A1FE0 indigo · #6A3FD0 violet · #B4A7F5 lavender · #A3BEFA periwinkle · #BFD4FA sky.
+   * Text on each gradient is checked for at least 4.5:1 contrast.
+   * The teal (PR 18) version of each gradient is kept in a comment. */
 
-  /* Full five-colour band, for thin decorative strips and progress bars */
+  /* Indigo -> violet -> lavender -> periwinkle band, for thin strips and progress bars
+   * teal: linear-gradient(90deg, charcoal, teal, sand, orange, coral) */
   .bg-palette-gradient {
-    background-image: linear-gradient(90deg, rgb(var(--p-charcoal)), rgb(var(--p-teal)), rgb(var(--p-sand)), rgb(var(--p-orange)), rgb(var(--p-coral)));
+    background-image: linear-gradient(90deg, rgb(var(--p-indigo)), rgb(var(--p-violet)), rgb(var(--p-lavender)), rgb(var(--p-periwinkle)));
   }
 
-  /* Teal -> charcoal fill. White text is 4.8:1 or better across it */
+  /* Indigo -> violet fill (name kept from the teal theme). White text is 6.6:1 or better
+   * teal: linear-gradient(135deg, rgb(var(--accent-600)), rgb(var(--p-charcoal))) */
   .bg-teal-gradient {
-    background-image: linear-gradient(135deg, rgb(var(--accent-600)), rgb(var(--p-charcoal)));
+    background-image: linear-gradient(135deg, rgb(var(--p-indigo)), rgb(var(--p-violet)));
     color: #fff;
   }
 
-  /* Warm sand -> orange button. Dark charcoal text is 4.9:1 or better */
+  /* Indigo -> violet button, like the reference "Schedule a meeting" CTA. White text 6.6:1+
+   * teal: sand -> orange -> sand with color rgb(27 50 60) and a coral shadow */
   .btn-gradient {
-    background-image: linear-gradient(135deg, rgb(var(--p-sand)) 0%, rgb(var(--p-orange)) 50%, rgb(var(--p-sand)) 100%);
+    background-image: linear-gradient(135deg, rgb(var(--p-indigo)) 0%, rgb(var(--p-violet)) 50%, rgb(var(--p-indigo)) 100%);
     background-size: 200% 100%;
     background-position: 0% 0%;
-    color: rgb(27 50 60);
-    box-shadow: 0 6px 20px -8px rgb(var(--p-coral) / 0.55);
+    color: #fff;
+    box-shadow: 0 6px 20px -8px rgb(var(--p-indigo) / 0.6);
     transition: background-position 0.4s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
   .btn-gradient:hover {
     background-position: 100% 0%;
-    box-shadow: 0 8px 24px -8px rgb(var(--p-coral) / 0.75);
+    box-shadow: 0 8px 24px -8px rgb(var(--p-violet) / 0.8);
   }
 
-  /* Gradient headline text. Large text only (3:1 rule) */
+  /* Gradient headline text (indigo -> violet, like "experiences." in the reference). Large text only
+   * teal light: charcoal -> accent-600 -> accent2-600; teal dark: accent-400 -> sand -> orange */
   .text-gradient {
-    background-image: linear-gradient(90deg, rgb(var(--p-charcoal)), rgb(var(--accent-600)) 50%, rgb(var(--accent2-600)));
+    background-image: linear-gradient(90deg, rgb(var(--p-indigo)), rgb(var(--accent-500)) 45%, rgb(var(--p-violet)));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .dark .text-gradient {
-    background-image: linear-gradient(90deg, rgb(var(--accent-400)), rgb(var(--p-sand)) 55%, rgb(var(--p-orange)));
+    background-image: linear-gradient(90deg, rgb(var(--p-periwinkle)), rgb(var(--accent-400)) 50%, rgb(var(--p-lavender)));
   }
 
-  /* 1px gradient border that keeps the element's own background */
+  /* 1px gradient border. In light mode the card is frosted white fading to sky,
+   * so the blue -> lavender page shows through like the reference cards.
+   * teal light inner: solid --color-bg; border teal/0.45, sand/0.35, coral/0.45 */
   .gradient-border {
     border: 1px solid transparent;
     background-clip: padding-box, border-box;
     background-origin: border-box;
     background-image:
-      linear-gradient(rgb(var(--color-bg)), rgb(var(--color-bg))),
-      linear-gradient(135deg, rgb(var(--p-teal) / 0.45), rgb(var(--p-sand) / 0.35), rgb(var(--p-coral) / 0.45));
+      linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.72) 60%, rgb(var(--p-sky) / 0.6)),
+      linear-gradient(135deg, rgb(var(--p-indigo) / 0.35), rgb(var(--p-lavender) / 0.55), rgb(var(--p-periwinkle) / 0.6));
   }
 
+  /* teal dark border: teal/0.6, sand/0.4, coral/0.6 */
   .dark .gradient-border {
     background-image:
       linear-gradient(rgb(var(--color-surface)), rgb(var(--color-surface))),
-      linear-gradient(135deg, rgb(var(--p-teal) / 0.6), rgb(var(--p-sand) / 0.4), rgb(var(--p-coral) / 0.6));
+      linear-gradient(135deg, rgb(var(--p-indigo) / 0.7), rgb(var(--p-violet) / 0.5), rgb(var(--p-periwinkle) / 0.45));
   }
 
-  /* Page backdrop, painted by AnimatedBackground */
+  /* Page backdrop, painted by AnimatedBackground: mist blue -> sky -> soft lavender
+   * teal light: #ffffff -> accent2-50 -> accent-50 */
   .bg-page-gradient {
-    background-image: linear-gradient(180deg, #ffffff 0%, rgb(var(--accent2-50)) 55%, rgb(var(--accent-50)) 100%);
+    background-image: linear-gradient(180deg, rgb(var(--p-mist)) 0%, #DCE5FD 45%, #D3CDF8 100%);
   }
 
+  /* Deep indigo night -> dark violet. teal dark: gray-950 -> #1f3a46 -> charcoal */
   .dark .bg-page-gradient {
-    background-image: linear-gradient(180deg, rgb(var(--gray-950)) 0%, #1f3a46 50%, rgb(var(--p-charcoal)) 100%);
+    background-image: linear-gradient(180deg, rgb(var(--gray-950)) 0%, #15153A 50%, #201848 100%);
   }
 
   /* old: bg-accent-600 hover:bg-accent-700 text-white */
@@ -399,20 +418,22 @@
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* old: background: rgb(var(--accent2) / 0.16) (light) and / 0.22 (dark) */
+/* old: background: rgb(var(--accent2) / 0.16) (light) and / 0.22 (dark)
+   teal: linear-gradient(135deg, sand / 0.35, coral / 0.35), dark 0.4 */
 .trail-cursor__dot > span {
-  background: linear-gradient(135deg, rgb(var(--p-sand) / 0.35), rgb(var(--p-coral) / 0.35));
+  background: linear-gradient(135deg, rgb(var(--p-lavender) / 0.45), rgb(var(--p-periwinkle) / 0.45));
   filter: blur(0.5px);
 }
 
 .dark .trail-cursor__dot > span {
-  background: linear-gradient(135deg, rgb(var(--p-sand) / 0.4), rgb(var(--p-coral) / 0.4));
+  background: linear-gradient(135deg, rgb(var(--p-lavender) / 0.4), rgb(var(--p-periwinkle) / 0.4));
 }
 
-/* old: border: 1.5px solid rgb(var(--accent)); */
+/* old: border: 1.5px solid rgb(var(--accent));
+   teal: linear-gradient(135deg, teal, sand, coral) */
 .trail-cursor__ring > span {
   border: 1.5px solid transparent;
-  background: linear-gradient(135deg, rgb(var(--p-teal)), rgb(var(--p-sand)), rgb(var(--p-coral))) border-box;
+  background: linear-gradient(135deg, rgb(var(--p-indigo)), rgb(var(--p-violet)), rgb(var(--p-periwinkle))) border-box;
   -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
