@@ -4,7 +4,6 @@ import {
   GoCode,
   GoCodeReview,
   GoFlame,
-  GoGitBranch,
   GoGitCommit,
   GoGitMerge,
   GoGitPullRequest,
@@ -117,21 +116,6 @@ function monthLabel(week: Cell[], index: number): string | null {
   return d.getUTCDate() <= limit ? MONTHS[d.getUTCMonth()] : null;
 }
 
-function monthlyTotals(days: ContributionDay[]): number[] {
-  const totals = new Map<string, number>();
-  for (const day of days) {
-    const key = day.date.slice(0, 7);
-    totals.set(key, (totals.get(key) || 0) + day.contributionCount);
-  }
-  return [...totals.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-12).map(([, v]) => v);
-}
-
-function sparklinePoints(values: number[], width: number, height: number) {
-  const max = Math.max(1, ...values);
-  const step = values.length > 1 ? width / (values.length - 1) : width;
-  return values.map((v, i) => [i * step, height - 2 - (v / max) * (height - 4)] as const);
-}
-
 function timeAgo(iso: string, now: Date): string {
   const minutes = Math.max(0, Math.round((now.getTime() - new Date(iso).getTime()) / 60000));
   if (minutes < 60) return `${Math.max(1, minutes)}m ago`;
@@ -147,46 +131,6 @@ function timeAgo(iso: string, now: Date): string {
 function formatDay(date: string) {
   const d = new Date(`${date}T00:00:00Z`);
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-}
-
-function Sparkline({ values }: { values: number[] }) {
-  const points = sparklinePoints(values, 72, 28);
-  if (points.length < 2) return null;
-  const last = points[points.length - 1];
-  return (
-    <svg viewBox="-4 -4 80 36" className="w-16 h-7 overflow-visible" aria-hidden>
-      <defs>
-        <linearGradient id="gh-spark" x1="0" x2="1">
-          <stop offset="0" stopColor="rgb(var(--p-indigo))" />
-          <stop offset="1" stopColor="rgb(var(--p-lavender))" />
-        </linearGradient>
-      </defs>
-      <polyline
-        points={points.map(([x, y]) => `${x},${y}`).join(" ")}
-        fill="none"
-        stroke="url(#gh-spark)"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx={last[0]} cy={last[1]} r="3.5" className="fill-accent2-300" />
-    </svg>
-  );
-}
-
-function MiniBars({ languages }: { languages: LanguageShare[] }) {
-  const max = Math.max(1, ...languages.map((l) => l.percent));
-  return (
-    <div className="flex items-end gap-1 h-7" aria-hidden>
-      {languages.map((lang, i) => (
-        <span
-          key={lang.name}
-          className={cn("w-1.5 rounded-sm", LANGUAGE_PALETTE[i % LANGUAGE_PALETTE.length].dot)}
-          style={{ height: `${Math.max(18, (lang.percent / max) * 100)}%` }}
-        />
-      ))}
-    </div>
-  );
 }
 
 function Donut({ languages }: { languages: LanguageShare[] }) {
@@ -245,14 +189,12 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
       label: "Contributions",
       sub: "Last 12 months",
       icon: GoGitCommit,
-      art: contributionsAreLive ? <Sparkline values={monthlyTotals(contributions)} /> : null,
     },
     {
       value: repoCount ? String(repoCount) : "—",
       label: "Public repos",
       sub: "Open source",
       icon: GoRepo,
-      art: <GoGitBranch className="w-7 h-7 text-accent2-300" aria-hidden />,
     },
     {
       value: contributionsAreLive ? `${contributionStats.longestStreak} d` : "—",
@@ -261,14 +203,12 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
         ? `Current streak: ${contributionStats.currentStreak} day${contributionStats.currentStreak === 1 ? "" : "s"}`
         : "Streak unavailable",
       icon: GoFlame,
-      art: <GoFlame className="w-7 h-7 text-accent2-500 drop-shadow-[0_0_6px_rgb(var(--p-violet)/0.6)]" aria-hidden />,
     },
     {
       value: topLanguage ? LANGUAGE_SHORT[topLanguage.name] || topLanguage.name : "—",
       label: "Top language",
       sub: topLanguage?.name || "Unavailable",
       icon: GoCode,
-      art: languages.length ? <MiniBars languages={languages} /> : null,
     },
   ];
 
@@ -315,7 +255,6 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
                 <dd className="flex-1 font-mono font-bold text-2xl md:text-3xl leading-tight">
                   <span className="text-gradient">{kpi.value}</span>
                 </dd>
-                {kpi.art && <span className="hidden sm:flex items-end self-end h-8">{kpi.art}</span>}
                 <span className={ICON_TILE} aria-hidden>
                   <kpi.icon className="w-4 h-4" />
                 </span>
