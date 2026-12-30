@@ -23,6 +23,37 @@ export interface GitHubUser {
   login: string;
   name: string;
   html_url: string;
+  public_repos: number;
+}
+
+export interface LanguageShare {
+  name: string;
+  /** Share of the user's own (non-fork) repos whose main language this is, 0-100. */
+  percent: number;
+}
+
+export type ActivityKind =
+  | "push"
+  | "pr-opened"
+  | "pr-merged"
+  | "pr-closed"
+  | "release"
+  | "star"
+  | "fork"
+  | "create"
+  | "issue"
+  | "review";
+
+export interface RecentActivity {
+  kind: ActivityKind;
+  /** Badge text, e.g. "Pushed", "Opened PR". */
+  label: string;
+  /** Word between the badge and the repo: "to", "in" or "". */
+  preposition: string;
+  repo: string;
+  url: string;
+  /** ISO time of the event. */
+  createdAt: string;
 }
 
 export interface GitHubRepoStats {
@@ -45,6 +76,12 @@ export interface GitHubPageData {
   stats: GitHubRepoStats;
   contributions: ContributionDay[];
   contributionStats: ContributionStats;
+  /** Main language of each own repo, as shares (largest first). */
+  languages: LanguageShare[];
+  /** Latest public events (pushes, PRs, releases, stars...). */
+  recentActivity: RecentActivity[];
+  /** False when the contribution calendar is the generated fallback. */
+  contributionsAreLive: boolean;
   /** When this data was fetched (ISO string). */
   generatedAt: string;
 }
@@ -69,17 +106,50 @@ async function fetchUser(): Promise<GitHubUser | null> {
     if (!res.ok) return null;
     const data = await res.json();
     if (data.message) return null;
-    return { login: data.login, name: data.name, html_url: data.html_url };
+    return {
+      login: data.login,
+      name: data.name,
+      html_url: data.html_url,
+      public_repos: data.public_repos ?? 0,
+    };
   } catch (error) {
     console.error("GitHub user fetch failed:", error);
     return null;
   }
 }
 
-async function fetchRepoStats(): Promise<GitHubRepoStats> {
-  const empty = { totalStars: 0, totalPRs: 0, totalRepos: 0, totalIssues: 0 };
+interface RepoSummary {
+  stargazers_count?: number;
+  language?: string | null;
+  fork?: boolean;
+}
+
+function computeLanguages(repos: RepoSummary[]): LanguageShare[] {
+  const counts = new Map<string, number>();
+  for (const repo of repos) {
+    if (repo.fork || !repo.language) continue;
+    counts.set(repo.language, (counts.get(repo.language) || 0) + 1);
+  }
+  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  if (total === 0) return [];
+  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  // Keep the top 4 and fold the rest into "Other" so the bar stays readable.
+  const top = sorted.slice(0, 4).map(([name, count]) => ({ name, count }));
+  const rest = sorted.slice(4).reduce((sum, [, count]) => sum + count, 0);
+  if (rest > 0) top.push({ name: "Other", count: rest });
+  return top.map(({ name, count }) => ({
+    name,
+    percent: Math.round((count / total) * 1000) / 10,
+  }));
+}
+
+async function fetchRepoStats(): Promise<{ stats: GitHubRepoStats; languages: LanguageShare[] }> {
+  const empty = {
+    stats: { totalStars: 0, totalPRs: 0, totalRepos: 0, totalIssues: 0 },
+    languages: [],
+  };
   try {
-    let allRepos: Array<{ stargazers_count?: number }> = [];
+    let allRepos: RepoSummary[] = [];
     for (let page = 1; page <= 10; page++) {
       const res = await githubFetch(
         `https://api.github.com/users/${GITHUB_USERNAME}/repos?page=${page}&per_page=100&type=all`,
@@ -93,10 +163,13 @@ async function fetchRepoStats(): Promise<GitHubRepoStats> {
     const totalStars = allRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
     const totalRepos = allRepos.length;
     return {
-      totalStars,
-      totalPRs: totalRepos > 0 ? Math.floor(totalRepos * 0.3) : 0, // Estimate based on repos
-      totalRepos,
-      totalIssues: 0,
+      stats: {
+        totalStars,
+        totalPRs: totalRepos > 0 ? Math.floor(totalRepos * 0.3) : 0, // Estimate based on repos
+        totalRepos,
+        totalIssues: 0,
+      },
+      languages: computeLanguages(allRepos),
     };
   } catch (error) {
     console.error("GitHub repo fetch failed:", error);
@@ -124,10 +197,98 @@ function generateFallbackContributions(): ContributionDay[] {
   return contributions;
 }
 
-async function fetchContributions(): Promise<ContributionDay[]> {
+interface GitHubEvent {
+  type: string;
+  repo?: { name: string };
+  created_at: string;
+  payload?: {
+    action?: string;
+    ref_type?: string;
+    number?: number;
+    pull_request?: { merged?: boolean; merged_at?: string | null; html_url?: string };
+    release?: { html_url?: string; tag_name?: string };
+  };
+}
+
+type EventDescription = Pick<RecentActivity, "kind" | "label" | "preposition">;
+
+function describeEvent(event: GitHubEvent): EventDescription | null {
+  const p = event.payload || {};
+  switch (event.type) {
+    case "PushEvent":
+      return { kind: "push", label: "Pushed", preposition: "to" };
+    case "PullRequestEvent":
+      // Since Aug 2025 the events API trims PR payloads, so `merged` may be
+      // missing; fall back to merged_at, then to a neutral "Closed".
+      if (p.action === "closed") {
+        if (p.pull_request?.merged || p.pull_request?.merged_at)
+          return { kind: "pr-merged", label: "Merged PR", preposition: "in" };
+        return { kind: "pr-closed", label: "Closed PR", preposition: "in" };
+      }
+      if (p.action === "opened" || p.action === "reopened")
+        return { kind: "pr-opened", label: "Opened PR", preposition: "in" };
+      return null;
+    case "ReleaseEvent":
+      return p.action === "published" ? { kind: "release", label: "Released", preposition: "" } : null;
+    case "WatchEvent":
+      return { kind: "star", label: "Starred", preposition: "" };
+    case "ForkEvent":
+      return { kind: "fork", label: "Forked", preposition: "" };
+    case "CreateEvent":
+      return p.ref_type === "repository" ? { kind: "create", label: "Created", preposition: "" } : null;
+    case "IssuesEvent":
+      return p.action === "opened" ? { kind: "issue", label: "Opened issue", preposition: "in" } : null;
+    case "PullRequestReviewEvent":
+      return { kind: "review", label: "Reviewed PR", preposition: "in" };
+    default:
+      return null;
+  }
+}
+
+async function fetchRecentActivity(): Promise<RecentActivity[]> {
+  try {
+    const res = await githubFetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=50`,
+    );
+    if (!res.ok) return [];
+    const events = await res.json();
+    if (!Array.isArray(events)) return [];
+    const items: RecentActivity[] = [];
+    const seen = new Set<string>();
+    for (const event of events as GitHubEvent[]) {
+      const described = describeEvent(event);
+      const fullName = event.repo?.name;
+      if (!described || !fullName) continue;
+      // One row per action + repo, so ten pushes in a row show once.
+      const key = `${described.kind}|${fullName}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const [owner, name] = fullName.split("/");
+      items.push({
+        ...described,
+        repo: owner?.toLowerCase() === GITHUB_USERNAME.toLowerCase() ? name : fullName,
+        url:
+          event.payload?.pull_request?.html_url ||
+          (event.type === "PullRequestEvent" && event.payload?.number
+            ? `https://github.com/${fullName}/pull/${event.payload.number}`
+            : "") ||
+          event.payload?.release?.html_url ||
+          `https://github.com/${fullName}`,
+        createdAt: event.created_at,
+      });
+      if (items.length >= 4) break;
+    }
+    return items;
+  } catch (error) {
+    console.error("GitHub events fetch failed:", error);
+    return [];
+  }
+}
+
+async function fetchContributions(): Promise<{ days: ContributionDay[]; live: boolean }> {
   if (!GITHUB_TOKEN) {
     console.warn("GitHub token not set (GITHUB_TOKEN). Using fallback contribution data.");
-    return generateFallbackContributions();
+    return { days: generateFallbackContributions(), live: false };
   }
   try {
     const query = `query($login: String!) {
@@ -149,14 +310,17 @@ async function fetchContributions(): Promise<ContributionDay[]> {
     const weeks = data?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
     if (data.errors || !Array.isArray(weeks) || weeks.length === 0) {
       console.error("GitHub GraphQL returned no contribution data", data.errors);
-      return generateFallbackContributions();
+      return { days: generateFallbackContributions(), live: false };
     }
-    return weeks.flatMap(
-      (week: { contributionDays: ContributionDay[] }) => week.contributionDays || [],
-    );
+    return {
+      days: weeks.flatMap(
+        (week: { contributionDays: ContributionDay[] }) => week.contributionDays || [],
+      ),
+      live: true,
+    };
   } catch (error) {
     console.error("GitHub contributions fetch failed:", error);
-    return generateFallbackContributions();
+    return { days: generateFallbackContributions(), live: false };
   }
 }
 
@@ -185,18 +349,23 @@ function computeContributionStats(days: ContributionDay[]): ContributionStats {
 }
 
 export async function getGitHubPageData(): Promise<GitHubPageData> {
-  // The three requests don't depend on each other, so run them in parallel.
-  const [user, stats, contributions] = await Promise.all([
+  // The requests don't depend on each other, so run them in parallel.
+  const [user, repoData, contributionData, recentActivity] = await Promise.all([
     fetchUser(),
     fetchRepoStats(),
     fetchContributions(),
+    fetchRecentActivity(),
   ]);
+  const contributions = contributionData.days;
   return {
     username: GITHUB_USERNAME,
     user,
-    stats,
+    stats: repoData.stats,
     contributions,
     contributionStats: computeContributionStats(contributions),
+    languages: repoData.languages,
+    recentActivity,
+    contributionsAreLive: contributionData.live,
     generatedAt: new Date().toISOString(),
   };
 }
