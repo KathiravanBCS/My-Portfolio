@@ -28,11 +28,19 @@ const techStack = [
 ];
 
 const styles = {
-  section: cn("flex w-full flex-col items-center gap-12", "pb-8 pt-12 sm:pt-20"),
+  // old: cn("flex w-full flex-col items-center gap-12", "pb-8 pt-12 sm:pt-20")
+  // Now fills one screen on laptops (like the other home sections) and centres its content.
+  section: cn(
+    "flex w-full flex-col items-center justify-center gap-10 lg:gap-8",
+    "pb-8 pt-12 sm:pt-16 lg:py-6 lg:min-h-[calc(100svh-4.5rem)]",
+  ),
   layout: cn("grid w-full min-w-0 items-center gap-12", "md:grid-cols-[1.15fr_1fr] md:gap-10"),
   copy: cn("min-w-0 text-left", "motion-safe:animate-slide-up"),
-  eyebrow: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),
-  title: cn("font-mono text-4xl font-bold leading-tight tracking-tight lg:text-5xl", "text-gray-900 dark:text-white"),
+  // old: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400")
+  // Same eyebrow as the other home sections (accent colour, widest tracking).
+  eyebrow: cn("mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-widest", "text-accent-600 dark:text-accent-400"),
+  // old: cn("font-mono text-4xl font-bold leading-tight tracking-tight lg:text-5xl", ...)
+  title: cn("font-mono text-3xl sm:text-4xl font-bold leading-tight tracking-tight lg:text-5xl", "text-gray-900 dark:text-white"),
   role: cn("mb-5 mt-4 text-xl font-medium", "text-accent-600 dark:text-accent-400"),
   description: cn("max-w-xl text-base leading-relaxed", "text-gray-600 dark:text-gray-400"),
   actions: cn("my-7 flex flex-wrap items-center gap-3"),

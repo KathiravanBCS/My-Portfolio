@@ -86,7 +86,19 @@ const IconArrowRight = ({ className }: { className?: string }) => (
 );
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
-export default function ContactPage() {
+// Glass card + inputs used by the compact (home page) variant, matching the home section cards.
+const COMPACT_CARD = "gradient-border rounded-2xl shadow-sm dark:shadow-[0_8px_30px_-12px_rgb(var(--p-indigo)/0.45)]";
+
+/**
+ * Contact form. `compact` is the shorter home page variant: no page background or big padding,
+ * form and contact details side by side in glass cards so the section fits one laptop screen.
+ */
+export default function ContactPage({ compact = false }: { compact?: boolean } = {}) {
+  const cx = (compactClass: string, pageClass: string) => (compact ? compactClass : pageClass);
+  const inputClass = cx(
+    "w-full px-3.5 py-2.5 bg-white/70 dark:bg-white/5 border border-accent-500/20 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded-xl",
+    "w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded",
+  );
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -382,16 +394,16 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="relative py-12 md:py-20 px-3 md:px-4 bg-white dark:bg-gray-950">
-      {!isTerminalMode && (
+    <section className={cx("relative", "relative py-12 md:py-20 px-3 md:px-4 bg-white dark:bg-gray-950")}>
+      {!isTerminalMode && !compact && (
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-1/4 right-1/4 w-1/2 h-1/2 bg-gradient-to-br from-accent-500/10 to-transparent blur-3xl" />
         </div>
       )}
 
-      <div className="container mx-auto max-w-6xl">
+      <div className={cx("w-full", "container mx-auto max-w-6xl")}>
         {/* Mode Toggle Button */}
-        <div className="flex justify-center mb-8">
+        <div className={cx("flex justify-start mb-3", "flex justify-center mb-8")}>
           <motion.button
             type="button"
             onClick={() => {
@@ -400,7 +412,7 @@ export default function ContactPage() {
             }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`flex items-center gap-2 px-4 py-2 rounded transition-all duration-300 font-medium ${
+            className={`flex items-center gap-2 transition-all duration-300 font-medium ${cx("px-3.5 py-1.5 rounded-full text-xs sm:text-sm", "px-4 py-2 rounded")} ${
               isTerminalMode
                 ? "bg-gray-900 border border-gray-700 text-gray-300 hover:text-white dark:bg-gray-800"
                 : "bg-accent-500 text-white hover:bg-accent-600"
@@ -427,7 +439,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="max-w-4xl mx-auto"
+            className={cx("w-full", "max-w-4xl mx-auto")}
           >
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Terminal */}
@@ -532,15 +544,20 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12"
+              className={cx(
+                isTerminalMode
+                  ? "grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mt-3 md:mt-4"
+                  : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:auto-rows-fr gap-3 md:gap-4",
+                "grid grid-cols-1 md:grid-cols-2 gap-8 mt-12",
+              )}
             >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <IconMail className="w-6 h-6 text-accent-500" />
+              <div className={cx(`${COMPACT_CARD} flex items-center gap-4 px-5 py-4 min-w-0`, "flex items-start gap-4")}>
+                <div className={cx("grid shrink-0 place-items-center w-10 h-10 rounded-xl border border-accent-500/25 bg-accent-500/10", "flex-shrink-0")}>
+                  <IconMail className={cx("w-5 h-5 text-accent-600 dark:text-accent-300", "w-6 h-6 text-accent-500")} />
                 </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium">
+                <div className="min-w-0">
+                  <p className={cx("text-xs text-gray-600 dark:text-gray-400 mb-1 font-mono font-semibold uppercase tracking-widest", "text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide")}>Email</p>
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className={cx("block break-all text-sm ", "")+"text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium"}>
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -549,13 +566,13 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={() => setShowCalendar(!showCalendar)}
-                className="flex items-start gap-4 group w-full hover:opacity-80 transition text-left"
+                className={cx(`${COMPACT_CARD} flex items-center gap-4 px-5 py-4 group w-full text-left hover:-translate-y-0.5 transition-transform`, "flex items-start gap-4 group w-full hover:opacity-80 transition text-left")}
               >
-                <div className="flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition">
-                  <IconCalendar className="w-5 h-5 text-accent-500" />
+                <div className={cx("grid shrink-0 place-items-center w-10 h-10 rounded-xl border border-accent-500/25 bg-accent-500/10", "flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition")}>
+                  <IconCalendar className={cx("w-5 h-5 text-accent-600 dark:text-accent-300", "w-5 h-5 text-accent-500")} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
+                  <p className={cx("text-xs text-gray-600 dark:text-gray-400 mb-1 font-mono font-semibold uppercase tracking-widest", "text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide")}>Schedule</p>
                   <p className="text-gray-700 dark:text-gray-300 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition font-medium">Schedule 1:1</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>
@@ -621,21 +638,22 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
+            className={cx("grid gap-3 md:gap-4 lg:grid-cols-[1.7fr_1fr] items-stretch", "")}
           >
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="max-w-2xl mx-auto mb-16"
+              className={cx("w-full", "max-w-2xl mx-auto mb-16")}
             >
-              <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 overflow-hidden rounded-lg shadow-lg dark:shadow-none">
-                <div className="p-6 md:p-8 border-b border-gray-200 dark:border-gray-800 bg-gray-100/50 dark:bg-gray-800/50">
-                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">Send me a message</h2>
+              <div className={cx(`${COMPACT_CARD} overflow-hidden`, "bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 overflow-hidden rounded-lg shadow-lg dark:shadow-none")}>
+                <div className={cx("px-5 py-3 border-b border-accent-500/15", "p-6 md:p-8 border-b border-gray-200 dark:border-gray-800 bg-gray-100/50 dark:bg-gray-800/50")}>
+                  <h2 className={cx("font-mono text-xs tracking-widest uppercase font-semibold text-gray-600 dark:text-gray-300", "text-lg md:text-xl font-semibold text-gray-900 dark:text-white")}>Send me a message</h2>
                 </div>
 
-                <form onSubmit={handleStandardSubmit} className="p-6 md:p-8 space-y-5">
-                  <div className="space-y-2">
+                <form onSubmit={handleStandardSubmit} className={cx("p-4 md:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3", "p-6 md:p-8 space-y-5")}>
+                  <div className={cx("space-y-1.5", "space-y-2")}>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                       Name <span className="text-accent-500">*</span>
                     </label>
@@ -645,12 +663,12 @@ export default function ContactPage() {
                       value={form.name}
                       onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
                       placeholder="Your name"
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded"
+                      className={inputClass}
                       required
                     />
                   </div>
 
-                  <div className="space-y-2">
+                  <div className={cx("space-y-1.5", "space-y-2")}>
                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                       Email <span className="text-accent-500">*</span>
                     </label>
@@ -660,12 +678,12 @@ export default function ContactPage() {
                       value={form.email}
                       onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))}
                       placeholder="your.email@example.com"
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded"
+                      className={inputClass}
                       required
                     />
                   </div>
 
-                  <div className="space-y-2">
+                  <div className={cx("space-y-1.5 sm:col-span-2", "space-y-2")}>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                       Message <span className="text-accent-500">*</span>
                     </label>
@@ -674,8 +692,8 @@ export default function ContactPage() {
                       value={form.message}
                       onChange={(e) => setForm(prev => ({ ...prev, message: e.target.value }))}
                       placeholder="Tell me what's on your mind..."
-                      rows={6}
-                      className="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-accent-500 dark:focus:border-accent-500 transition rounded resize-none"
+                      rows={compact ? 4 : 6}
+                      className={`${inputClass} resize-none`}
                       required
                     />
                   </div>
@@ -685,7 +703,7 @@ export default function ContactPage() {
                     disabled={formStatus === "submitting"}
                     whileHover={{ scale: formStatus === "submitting" ? 1 : 1.02 }}
                     whileTap={{ scale: formStatus === "submitting" ? 1 : 0.98 }}
-                    className="w-full py-3 px-6 font-semibold bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className={cx("sm:col-span-2 w-full py-2.5 px-6 font-semibold bg-teal-gradient text-white rounded-xl transition hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed", "w-full py-3 px-6 font-semibold bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white rounded transition disabled:opacity-50 disabled:cursor-not-allowed")}
                   >
                     {formStatus === "submitting" ? "Sending..." : "Send Message"}
                   </motion.button>
@@ -694,7 +712,7 @@ export default function ContactPage() {
                     <motion.div
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/50 text-green-700 dark:text-green-400 rounded text-center font-medium"
+                      className="sm:col-span-2 p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/50 text-green-700 dark:text-green-400 rounded text-center font-medium"
                     >
                       ✓ Message sent successfully! I'll get back to you soon.
                     </motion.div>
@@ -703,7 +721,7 @@ export default function ContactPage() {
                     <motion.div
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/50 text-red-700 dark:text-red-400 rounded text-center font-medium"
+                      className="sm:col-span-2 p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/50 text-red-700 dark:text-red-400 rounded text-center font-medium"
                     >
                       ✗ {errorMsg}
                     </motion.div>
@@ -718,15 +736,20 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12"
+              className={cx(
+                isTerminalMode
+                  ? "grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mt-3 md:mt-4"
+                  : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:auto-rows-fr gap-3 md:gap-4",
+                "grid grid-cols-1 md:grid-cols-2 gap-8 mt-12",
+              )}
             >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <IconMail className="w-6 h-6 text-accent-500" />
+              <div className={cx(`${COMPACT_CARD} flex items-center gap-4 px-5 py-4 min-w-0`, "flex items-start gap-4")}>
+                <div className={cx("grid shrink-0 place-items-center w-10 h-10 rounded-xl border border-accent-500/25 bg-accent-500/10", "flex-shrink-0")}>
+                  <IconMail className={cx("w-5 h-5 text-accent-600 dark:text-accent-300", "w-6 h-6 text-accent-500")} />
                 </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">Email</p>
-                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className="text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium">
+                <div className="min-w-0">
+                  <p className={cx("text-xs text-gray-600 dark:text-gray-400 mb-1 font-mono font-semibold uppercase tracking-widest", "text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide")}>Email</p>
+                  <a href={`mailto:${CONFIG.SOCIAL_LINKS.email}`} className={cx("block break-all text-sm ", "")+"text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition font-medium"}>
                     {CONFIG.SOCIAL_LINKS.email}
                   </a>
                 </div>
@@ -735,13 +758,13 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={() => setShowCalendar(!showCalendar)}
-                className="flex items-start gap-4 group w-full hover:opacity-80 transition text-left"
+                className={cx(`${COMPACT_CARD} flex items-center gap-4 px-5 py-4 group w-full text-left hover:-translate-y-0.5 transition-transform`, "flex items-start gap-4 group w-full hover:opacity-80 transition text-left")}
               >
-                <div className="flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition">
-                  <IconCalendar className="w-5 h-5 text-accent-500" />
+                <div className={cx("grid shrink-0 place-items-center w-10 h-10 rounded-xl border border-accent-500/25 bg-accent-500/10", "flex-shrink-0 p-2 rounded bg-gray-800 group-hover:bg-gray-700 transition")}>
+                  <IconCalendar className={cx("w-5 h-5 text-accent-600 dark:text-accent-300", "w-5 h-5 text-accent-500")} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide">Schedule</p>
+                  <p className={cx("text-xs text-gray-600 dark:text-gray-400 mb-1 font-mono font-semibold uppercase tracking-widest", "text-xs text-gray-500 mb-1 font-medium uppercase tracking-wide")}>Schedule</p>
                   <p className="text-gray-700 dark:text-gray-300 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition font-medium">Schedule 1:1</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{showCalendar ? 'Hide calendar' : 'Show calendar'}</p>
                 </div>

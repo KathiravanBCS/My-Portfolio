@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaGithub } from "react-icons/fa6";
 import { FiStar, FiExternalLink } from "react-icons/fi";
+import { cn } from "@/lib/utils";
 
 interface ProjectGridCardProps {
   href: string;
@@ -15,6 +16,8 @@ interface ProjectGridCardProps {
   liveUrl?: string;
   githubUrl?: string;
   index?: number;
+  /** Shorter card in the glass style of the home page sections (used on the home page only). */
+  compact?: boolean;
 }
 
 function extractTechnologies(content: string): string[] {
@@ -44,6 +47,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
   liveUrl,
   githubUrl,
   index = 0,
+  compact = false,
 }) => {
   const technologies = extractTechnologies(content);
 
@@ -58,7 +62,14 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
       }}
       className="group h-full"
     >
-      <div className="relative h-full flex flex-col overflow-hidden rounded-2xl border border-accent-200 dark:border-accent-800/60 bg-white dark:bg-gray-900/70 shadow-lg hover:shadow-2xl transition-all duration-300">
+      <div
+        className={cn(
+          "relative h-full flex flex-col overflow-hidden rounded-2xl transition-all duration-300",
+          compact
+            ? "gradient-border shadow-sm dark:shadow-[0_8px_30px_-12px_rgb(var(--p-indigo)/0.45)] hover:-translate-y-0.5"
+            : "border border-accent-200 dark:border-accent-800/60 bg-white dark:bg-gray-900/70 shadow-lg hover:shadow-2xl",
+        )}
+      >
         {/* Featured Badge */}
         <div className="absolute top-4 right-4 z-10">
           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-accent-400/40 to-accent-600/40 backdrop-blur-md border border-accent-400/50 dark:border-accent-500/40 rounded-full text-white text-xs font-semibold shadow-lg hover:shadow-xl hover:from-accent-400/50 hover:to-accent-600/50 transition-all duration-300">
@@ -69,7 +80,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
 
         {/* Image Container */}
         {images.length > 0 && (
-          <div className="relative w-full aspect-video overflow-hidden group/image">
+          <div className={cn("relative w-full overflow-hidden group/image", compact ? "aspect-[16/7]" : "aspect-video")}>
             <Image
               src={images[0]}
               alt={title}
@@ -83,17 +94,17 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
         )}
 
         {/* Content Container */}
-        <div className="flex flex-col flex-1 p-6 md:p-8">
-          <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
+        <div className={cn("flex flex-col flex-1", compact ? "p-4 md:p-5" : "p-6 md:p-8")}>
+          <h3 className={cn("font-bold text-gray-900 dark:text-white", compact ? "text-lg md:text-xl mb-1.5" : "text-xl md:text-2xl mb-3")}>
             {title}
           </h3>
 
-          <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-5 line-clamp-3">
+          <p className={cn("text-gray-600 dark:text-gray-400", compact ? "text-sm mb-3 line-clamp-2" : "text-sm md:text-base mb-5 line-clamp-3")}>
             {description}
           </p>
 
           {technologies.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className={cn("flex flex-wrap gap-2", compact ? "mb-3" : "mb-5")}>
               {technologies.map((tech) => (
                 <span
                   key={tech}
@@ -105,7 +116,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mb-5 mt-auto">
+          <div className={`flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mt-auto ${compact ? "mb-3" : "mb-5"}`}>
             <span className="w-2 h-2 bg-green-600 dark:bg-green-400 rounded-full" />
             All Systems Operational
           </div>

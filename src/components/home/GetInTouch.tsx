@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import ContactPage from "@/components/contact/ContactForm";
+import { CONTAINER, EYEBROW, HEADER_ROW, SECTION, SUBTITLE, TITLE } from "@/components/home/sectionStyles";
 
 
 export function GetInTouch() {
@@ -29,6 +30,36 @@ export function GetInTouch() {
   };
 
   return (
+    <section id="get-in-touch-section" aria-labelledby="get-in-touch-title" className={SECTION}>
+      <motion.div
+        className={CONTAINER}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={containerVariants}
+      >
+        <motion.div className={HEADER_ROW} variants={itemVariants}>
+          <div>
+            <p className={EYEBROW}>Get In Touch</p>
+            <h2 id="get-in-touch-title" className={TITLE}>
+              Let&apos;s Build <span className="text-gradient">Something</span>
+            </h2>
+            <p className={SUBTITLE}>
+              Got a project, opportunity, or just want to say hello? I&apos;m always up for a conversation.
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="w-full">
+          <ContactPage compact />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* Old, taller layout (centred header, full contact page form), kept for reference:
+  return (
     <section  id="get-in-touch-section" className="w-full py-8 md:py-12 px-4 md:px-6">
       <motion.div
         className="flex flex-col items-center gap-6 max-w-6xl mx-auto"
@@ -37,7 +68,7 @@ export function GetInTouch() {
         viewport={{ once: true }}
         variants={containerVariants}
       >
-        {/* Header */}
+        {/* Header * /}
         <motion.div className="flex flex-col items-center gap-3 w-full" variants={itemVariants}>
           <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Get In Touch
@@ -50,7 +81,7 @@ export function GetInTouch() {
           </p>
         </motion.div>
 
-        {/* Contact Form Component */}
+        {/* Contact Form Component * /}
         <motion.div variants={itemVariants} className="w-full">
           <ContactPage />
         </motion.div>
@@ -58,4 +89,4 @@ export function GetInTouch() {
       </motion.div>
     </section>
   );
-}
+*/

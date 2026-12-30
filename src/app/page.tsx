@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { home, about, person, baseURL } from "@/config";
 import { HomeHero } from "@/components/home/HomeHero";
-import { TechSkills } from "@/components/home/TechSkills";
+// Old, spread-out Skills grid; replaced by SkillsSection.
+// import { TechSkills } from "@/components/home/TechSkills";
+import { SkillsSection } from "@/components/home/SkillsSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 // Old, taller GitHub section; replaced by GitHubActivity.
 // import { GitHubStats } from "@/components/home/GitHubStats";
@@ -37,7 +39,8 @@ export default async function Home() {
       <HomeHero />
 
       {/* Tech Skills Section */}
-      <TechSkills />
+      {/* <TechSkills /> */}
+      <SkillsSection />
 
       {/* GitHub Stats Section (old) */}
       {/* <GitHubStats data={githubData} /> */}

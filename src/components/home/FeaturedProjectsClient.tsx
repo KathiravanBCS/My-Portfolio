@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ProjectGridCard } from "@/components/work/ProjectGridCard";
+import { cn } from "@/lib/utils";
+import { CARD, HEADER_ROW } from "@/components/home/sectionStyles";
 
 type ProjectCategory = "all" | "ai" | "others";
 
@@ -24,9 +26,17 @@ interface Project {
 
 interface FeaturedProjectsClientProps {
   projects: Project[];
+  /** Eyebrow + heading, shown left of the filter tabs. */
+  header?: ReactNode;
 }
 
-export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps) {
+const FILTERS: { id: ProjectCategory; label: string; mark: string }[] = [
+  { id: "all", label: "All", mark: "✦" },
+  { id: "ai", label: "AI", mark: "◉" },
+  { id: "others", label: "Others", mark: "⊗" },
+];
+
+export function FeaturedProjectsClient({ projects, header }: FeaturedProjectsClientProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
 
   const projectCategories: Record<string, ProjectCategory[]> = {
@@ -48,7 +58,76 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
 
   return (
     <>
-      {/* Filter Buttons */}
+      <div className={HEADER_ROW}>
+        {header}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Filter tabs: one glass pill, like the GitHub profile pill */}
+          <div role="group" aria-label="Filter projects" className={cn(CARD, "inline-flex items-center gap-1 rounded-full p-1")}>
+            {FILTERS.map((filter) => {
+              const active = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs sm:text-sm font-medium transition-colors",
+                    active
+                      ? "bg-teal-gradient text-white shadow-sm"
+                      : "text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-300",
+                  )}
+                >
+                  <span aria-hidden>{filter.mark}</span>
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+          <Link
+            href="/work"
+            className={cn(CARD, "inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs sm:text-sm font-medium text-gray-900 dark:text-white hover:-translate-y-0.5 transition-transform")}
+          >
+            View All Projects
+            <span className="text-accent-600 dark:text-accent-400" aria-hidden>→</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Projects Grid */}
+      <motion.div
+        key={activeFilter}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className={cn(
+          "grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4",
+          filteredProjects.length > 2 && "lg:grid-cols-3",
+        )}
+      >
+        {filteredProjects.map((post, index) => (
+          <ProjectGridCard
+            key={post.slug}
+            href={`/work/${post.slug}`}
+            images={post.metadata.images}
+            title={post.metadata.title}
+            description={post.metadata.summary}
+            content={post.content}
+            liveUrl={post.metadata.liveUrl}
+            githubUrl={post.metadata.githubUrl}
+            index={index}
+            compact
+          />
+        ))}
+      </motion.div>
+    </>
+  );
+}
+
+/* Old layout (centred filter buttons, big cards, separate "View All" button), kept for reference:
+  return (
+    <>
+      {/* Filter Buttons * /}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +173,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
         </button>
       </motion.div>
 
-      {/* Projects Grid */}
+      {/* Projects Grid * /}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -119,7 +198,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
         </div>
       </motion.div>
 
-      {/* View All Button */}
+      {/* View All Button * /}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -136,4 +215,4 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
       </motion.div>
     </>
   );
-}
+*/
