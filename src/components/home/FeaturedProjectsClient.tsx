@@ -7,7 +7,7 @@ import { ProjectGridCard } from "@/components/work/ProjectGridCard";
 import { cn } from "@/lib/utils";
 
 const viewAllClass =
-  "inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-accent-300 dark:border-accent-800/60 text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors";
+  "inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-accent-600/40 bg-white/80 text-accent-700 shadow-sm shadow-accent-600/10 hover:border-accent-600/70 hover:bg-white dark:bg-transparent dark:shadow-none dark:border-accent-800/60 dark:text-white font-mono text-sm font-medium dark:hover:bg-accent-950/30 transition-colors";
 
 type ProjectCategory = "all" | "ai" | "others";
 
@@ -67,7 +67,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "all"
               ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
+              : "border-accent-600/40 bg-white/80 text-gray-800 shadow-sm shadow-accent-600/10 hover:border-accent-600/70 hover:bg-white dark:bg-transparent dark:shadow-none dark:border-gray-600 dark:text-gray-400 dark:hover:bg-transparent dark:hover:border-accent-800/60"
           }`}
         >
           <span>✦</span>
@@ -79,7 +79,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "ai"
               ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
+              : "border-accent-600/40 bg-white/80 text-gray-800 shadow-sm shadow-accent-600/10 hover:border-accent-600/70 hover:bg-white dark:bg-transparent dark:shadow-none dark:border-gray-600 dark:text-gray-400 dark:hover:bg-transparent dark:hover:border-accent-800/60"
           }`}
         >
           <span>◉</span>
@@ -91,7 +91,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-sm font-medium transition-all ${
             activeFilter === "others"
               ? "border-accent dark:border-accent bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400"
-              : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-400 hover:border-accent-300 dark:hover:border-accent-800/60"
+              : "border-accent-600/40 bg-white/80 text-gray-800 shadow-sm shadow-accent-600/10 hover:border-accent-600/70 hover:bg-white dark:bg-transparent dark:shadow-none dark:border-gray-600 dark:text-gray-400 dark:hover:bg-transparent dark:hover:border-accent-800/60"
           }`}
         >
           <span className="text-accent-600 dark:text-accent-400">⊗</span>
