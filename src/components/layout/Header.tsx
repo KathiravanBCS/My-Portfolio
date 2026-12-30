@@ -64,6 +64,8 @@ export const Header = () => {
       <header className="sticky top-0 z-50 w-full hidden md:flex">
         <div className="w-full flex items-center justify-between gap-4 px-6 py-3">
           {/* Old layout: location on the left, centered pill with icons, clock on the right */}
+          {/* Empty left column keeps the pill centered */}
+          <div className="flex-1" />
           <nav className="flex items-center gap-1 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-800 rounded-full p-1.5 shadow-lg">
             {navItems.map((item) => {
               if (!routes[item.route]) return null;
@@ -86,7 +88,7 @@ export const Header = () => {
               );
             })}
           </nav>
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex-1 flex items-center justify-end gap-2 text-sm">
             {(display.location || display.time) && (
               <span className="mr-2 text-gray-500 dark:text-gray-400 tabular-nums whitespace-nowrap">
                 {display.location && cityName(person.location)}
