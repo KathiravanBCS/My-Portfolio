@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 import {
   SiJavascript,
   SiTypescript,
@@ -294,6 +295,7 @@ export function TechSkills() {
           </Link>
         </motion.div>
       </div>
+      <NextSectionArrow className="mt-10" />
     </section>
   );
 }

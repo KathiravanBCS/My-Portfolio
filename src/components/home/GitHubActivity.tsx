@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
 import { FaGithub } from "react-icons/fa";
+import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 import {
   GoCode,
   GoCodeReview,
@@ -274,7 +275,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
     <section
       id="github-activity"
       aria-labelledby="github-activity-title"
-      className="w-full px-4 py-10 md:py-12 lg:py-5 lg:min-h-[calc(100svh-4.5rem)] lg:flex lg:items-center"
+      className="w-full px-4 py-10 md:py-12 lg:py-5 lg:min-h-[calc(100svh-4.5rem)] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="container mx-auto max-w-6xl md:px-10 w-full">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
@@ -476,6 +477,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
           </div>
         </div>
       </div>
+      <NextSectionArrow className="mt-6" />
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { getPosts } from "@/lib/mdx";
 import { FeaturedProjectsClient } from "@/components/home/FeaturedProjectsClient";
+import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 
 export function FeaturedProjects() {
   const allProjects = getPosts(["src", "app", "work", "projects"]);
@@ -23,6 +24,7 @@ export function FeaturedProjects() {
 
         <FeaturedProjectsClient projects={sortedProjects} />
       </div>
+      <NextSectionArrow className="mt-10" />
     </section>
   );
 }
