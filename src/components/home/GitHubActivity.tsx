@@ -76,23 +76,57 @@ const LEVEL_CLASSES = [
   "bg-accent-600 dark:bg-accent-500 dark:shadow-[0_0_8px_rgb(var(--p-violet)/0.7)]",
 ];
 
-const BADGE_PERIWINKLE =
-  "bg-[rgb(var(--p-periwinkle)/0.22)] text-accent-700 dark:text-[rgb(var(--p-periwinkle))] border-[rgb(var(--p-periwinkle)/0.5)]";
-const BADGE_LAVENDER = "bg-accent2-300/25 text-accent2-600 dark:text-accent2-300 border-accent2-300/60";
-const BADGE_INDIGO = "bg-accent-500/15 text-accent-700 dark:text-accent-300 border-accent-500/40";
-const BADGE_VIOLET = "bg-accent2-500/15 text-accent2-600 dark:text-accent2-300 border-accent2-500/40";
+// Every event type gets its own colour (badge + icon), readable in light and dark mode.
+const TONES = {
+  blue: {
+    badge: "bg-blue-500/15 text-blue-700 border-blue-500/40 dark:bg-blue-400/15 dark:text-blue-300 dark:border-blue-400/40",
+    icon: "text-blue-600 dark:text-blue-400",
+  },
+  amber: {
+    badge: "bg-amber-500/20 text-amber-800 border-amber-600/40 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40",
+    icon: "text-amber-600 dark:text-amber-400",
+  },
+  red: {
+    badge: "bg-red-500/15 text-red-700 border-red-500/40 dark:bg-red-400/15 dark:text-red-300 dark:border-red-400/40",
+    icon: "text-red-600 dark:text-red-400",
+  },
+  purple: {
+    badge: "bg-purple-500/15 text-purple-700 border-purple-500/40 dark:bg-purple-400/15 dark:text-purple-300 dark:border-purple-400/40",
+    icon: "text-purple-600 dark:text-purple-400",
+  },
+  green: {
+    badge: "bg-emerald-500/15 text-emerald-800 border-emerald-600/40 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/40",
+    icon: "text-emerald-600 dark:text-emerald-400",
+  },
+  pink: {
+    badge: "bg-pink-500/15 text-pink-700 border-pink-500/40 dark:bg-pink-400/15 dark:text-pink-300 dark:border-pink-400/40",
+    icon: "text-pink-600 dark:text-pink-400",
+  },
+  cyan: {
+    badge: "bg-cyan-500/15 text-cyan-800 border-cyan-600/40 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/40",
+    icon: "text-cyan-600 dark:text-cyan-400",
+  },
+  orange: {
+    badge: "bg-orange-500/15 text-orange-800 border-orange-600/40 dark:bg-orange-400/15 dark:text-orange-300 dark:border-orange-400/40",
+    icon: "text-orange-600 dark:text-orange-400",
+  },
+  indigo: {
+    badge: "bg-indigo-500/15 text-indigo-700 border-indigo-500/40 dark:bg-indigo-400/15 dark:text-indigo-300 dark:border-indigo-400/40",
+    icon: "text-indigo-600 dark:text-indigo-400",
+  },
+};
 
-const ACTIVITY_STYLE: Record<ActivityKind, { icon: IconType; badge: string }> = {
-  push: { icon: GoGitCommit, badge: BADGE_PERIWINKLE },
-  "pr-opened": { icon: GoGitPullRequest, badge: BADGE_LAVENDER },
-  "pr-merged": { icon: GoGitMerge, badge: BADGE_INDIGO },
-  "pr-closed": { icon: GoGitPullRequestClosed, badge: BADGE_VIOLET },
-  release: { icon: GoTag, badge: BADGE_INDIGO },
-  star: { icon: GoStar, badge: BADGE_LAVENDER },
-  fork: { icon: GoRepoForked, badge: BADGE_PERIWINKLE },
-  create: { icon: GoRepo, badge: BADGE_INDIGO },
-  issue: { icon: GoIssueOpened, badge: BADGE_VIOLET },
-  review: { icon: GoCodeReview, badge: BADGE_LAVENDER },
+const ACTIVITY_STYLE: Record<ActivityKind, { icon: IconType; tone: (typeof TONES)[keyof typeof TONES] }> = {
+  push: { icon: GoGitCommit, tone: TONES.blue },
+  "pr-opened": { icon: GoGitPullRequest, tone: TONES.amber },
+  "pr-merged": { icon: GoGitMerge, tone: TONES.purple },
+  "pr-closed": { icon: GoGitPullRequestClosed, tone: TONES.red },
+  release: { icon: GoTag, tone: TONES.green },
+  star: { icon: GoStar, tone: TONES.pink },
+  fork: { icon: GoRepoForked, tone: TONES.cyan },
+  create: { icon: GoRepo, tone: TONES.indigo },
+  issue: { icon: GoIssueOpened, tone: TONES.orange },
+  review: { icon: GoCodeReview, tone: TONES.indigo },
 };
 
 const CARD = "gradient-border rounded-2xl shadow-sm dark:shadow-[0_8px_30px_-12px_rgb(var(--p-indigo)/0.45)]";
@@ -399,18 +433,24 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
             <h3 className={cn(CARD_TITLE, "mb-3")}>Recent activity</h3>
             {recentActivity.length ? (
               <ul className="space-y-2.5 font-mono text-sm">
-                {recentActivity.map((item) => {
+                {recentActivity.map((item, index) => {
                   const style = ACTIVITY_STYLE[item.kind];
                   return (
-                    <li key={`${item.kind}-${item.repo}`} className="flex items-center gap-2.5">
-                      <style.icon className="w-4 h-4 shrink-0 text-accent2-500 dark:text-accent2-300" aria-hidden />
+                    <li key={`${item.kind}-${item.repo}`} className="relative flex items-center gap-2.5">
+                      {index < recentActivity.length - 1 && (
+                        <span
+                          className="absolute left-2 top-[calc(50%+10px)] h-[calc(100%-10px)] w-px -translate-x-1/2 bg-accent-500/30 dark:bg-white/20"
+                          aria-hidden
+                        />
+                      )}
+                      <style.icon className={cn("relative w-4 h-4 shrink-0", style.tone.icon)} aria-hidden />
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex-1 min-w-0 flex items-center gap-1.5 text-gray-700 dark:text-gray-300 group"
                       >
-                        <span className={cn("shrink-0 rounded-md border px-1.5 py-0.5 text-xs font-medium", style.badge)}>
+                        <span className={cn("shrink-0 rounded-md border px-1.5 py-0.5 text-xs font-medium", style.tone.badge)}>
                           {item.label}
                         </span>
                         {item.preposition && <span className="shrink-0">{item.preposition}</span>}
