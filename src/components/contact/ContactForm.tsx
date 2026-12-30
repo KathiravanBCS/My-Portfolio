@@ -110,30 +110,30 @@ const QUICK_COMMANDS = ["name", "email", "message", "send", "status", "help", "c
 
 const styles = {
   card: cn(
-    "gradient-border mx-auto w-full max-w-2xl rounded-3xl p-5 sm:p-7 lg:max-w-5xl lg:px-9 lg:py-7",
+    "gradient-border mx-auto w-full max-w-2xl rounded-3xl p-5 sm:p-7 lg:max-w-5xl lg:px-9 tall:py-7",
     "shadow-sm dark:shadow-[0_8px_30px_-12px_rgb(var(--p-indigo)/0.45)]",
   ),
   eyebrow: cn("font-mono text-xs font-semibold uppercase tracking-[0.2em]", "text-accent-600 dark:text-accent-400"),
-  title: cn("mt-2 font-mono text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl", "text-gray-900 dark:text-white"),
-  lead: cn("mt-2 font-mono text-sm leading-relaxed lg:text-base", "text-gray-700 dark:text-gray-400"),
-  label: cn("mb-1 block font-mono text-xs font-semibold lg:mb-1.5 lg:text-sm", "text-gray-800 dark:text-gray-200"),
+  title: cn("mt-2 font-mono text-3xl font-bold leading-tight tracking-tight sm:text-4xl tall:text-5xl", "text-gray-900 dark:text-white"),
+  lead: cn("mt-2 font-mono text-sm leading-relaxed tall:text-base", "text-gray-700 dark:text-gray-400"),
+  label: cn("mb-1 block font-mono text-xs font-semibold tall:mb-1.5 tall:text-sm", "text-gray-800 dark:text-gray-200"),
   input: cn(
-    "w-full rounded-xl border px-3.5 py-2.5 font-mono text-sm transition focus:outline-none lg:px-4 lg:py-3 lg:text-base",
+    "w-full rounded-xl border px-3.5 py-2.5 font-mono text-sm transition focus:outline-none tall:px-4 tall:py-3 tall:text-base",
     "border-accent-200 bg-white/80 text-gray-900 placeholder-gray-500 focus:border-accent-500",
     "dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-400",
   ),
   submit: cn(
-    "inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-sm font-semibold lg:min-h-12 lg:px-6 lg:text-base",
+    "inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-sm font-semibold tall:min-h-12 tall:px-6 tall:text-base",
     "bg-teal-gradient shadow-lg shadow-accent-600/30 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   ),
-  terminalLink: cn("inline-flex items-center gap-1.5 font-mono text-sm font-semibold lg:text-base", "text-accent-600 hover:underline dark:text-accent-400"),
+  terminalLink: cn("inline-flex items-center gap-1.5 font-mono text-sm font-semibold tall:text-base", "text-accent-600 hover:underline dark:text-accent-400"),
   promptTile: cn(
-    "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border lg:h-14 lg:w-14",
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border tall:h-14 tall:w-14",
     "border-accent-200 bg-accent-50 text-accent-600 dark:border-white/10 dark:bg-white/5 dark:text-accent-300",
   ),
   switchButton: cn(
-    "inline-flex min-h-9 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition lg:min-h-11 lg:px-4 lg:text-sm",
+    "inline-flex min-h-9 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition tall:min-h-11 tall:px-4 tall:text-sm",
     "border-accent-300 bg-white/70 text-gray-900 hover:border-accent-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-accent-400",
   ),
   terminalWindow: cn(
@@ -141,31 +141,31 @@ const styles = {
     "border-accent-200 bg-white/80 dark:border-white/10 dark:bg-[#0B0C1D]/80",
   ),
   terminalBar: cn(
-    "flex items-center justify-between gap-3 border-b px-3 py-2 font-mono text-[11px] lg:px-4 lg:py-2.5 lg:text-xs",
+    "flex items-center justify-between gap-3 border-b px-3 py-2 font-mono text-[11px] tall:px-4 tall:py-2.5 tall:text-xs",
     "border-accent-200/80 bg-accent-50/70 text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-400",
   ),
   terminalOutput: cn(
-    "h-56 cursor-text overflow-y-auto px-3 py-2.5 font-mono text-xs leading-relaxed md:h-auto md:min-h-0 md:flex-1 lg:px-4 lg:py-3 lg:text-sm",
+    "h-56 cursor-text overflow-y-auto px-3 py-2.5 font-mono text-xs leading-relaxed md:h-auto md:min-h-0 md:flex-1 tall:px-4 tall:py-3 tall:text-sm",
     "text-gray-700 dark:text-gray-300",
   ),
   terminalHints: cn(
-    "border-t px-3 py-1.5 font-mono text-[10px] leading-snug lg:px-4 lg:py-2 lg:text-xs",
+    "border-t px-3 py-1.5 font-mono text-[10px] leading-snug tall:px-4 tall:py-2 tall:text-xs",
     "border-accent-200/80 text-gray-500 dark:border-white/10 dark:text-gray-400",
   ),
   prompt: cn("mr-2 shrink-0 font-semibold text-green-700 dark:text-green-400"),
   assistant: cn(
-    "flex min-h-0 flex-col gap-2.5 overflow-hidden rounded-xl border p-3 lg:gap-4 lg:p-4",
+    "flex min-h-0 flex-col gap-2.5 overflow-y-auto rounded-xl border p-3 tall:gap-3 tall:p-4",
     "border-accent-200 bg-accent-50/50 dark:border-white/10 dark:bg-white/[0.03]",
   ),
-  assistantLabel: cn("font-mono text-[10px] font-semibold uppercase tracking-widest lg:text-xs", "text-gray-600 dark:text-gray-400"),
+  assistantLabel: cn("font-mono text-[10px] font-semibold uppercase tracking-widest tall:text-xs", "text-gray-600 dark:text-gray-400"),
   commandChip: cn(
-    "rounded-md border px-1.5 py-0.5 font-mono text-[11px] transition disabled:cursor-not-allowed disabled:opacity-50 lg:px-2.5 lg:py-1 lg:text-sm",
+    "rounded-md border px-1.5 py-0.5 font-mono text-[11px] transition disabled:cursor-not-allowed disabled:opacity-50 tall:px-2.5 tall:py-1 tall:text-sm",
     "border-accent-200 bg-white/70 text-gray-800 hover:border-accent-400 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-accent-400",
   ),
   commandChipNext: cn("border-accent-500 text-accent-700 dark:border-accent-400 dark:text-accent-300"),
   notice: cn("rounded-xl border p-3 text-center font-mono text-sm font-medium"),
   quick: cn(
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl font-mono text-sm font-semibold transition lg:min-h-12 lg:text-base",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl font-mono text-sm font-semibold transition tall:min-h-12 tall:text-base",
     "bg-accent-100/70 text-gray-900 hover:bg-accent-200/70 dark:bg-white/5 dark:text-white dark:hover:bg-white/10",
   ),
 };
@@ -185,8 +185,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
     command: "",
     output: (
       <p>
-        Start with <span className="text-green-700 dark:text-green-400">name</span>, or type{" "}
-        <span className="text-green-700 dark:text-green-400">help</span> to see every command.
+        Type <span className="text-green-700 dark:text-green-400">help</span> to see commands.
       </p>
     ),
   }], []);
@@ -499,7 +498,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
                 </span>
                 <div>
                   <p className={styles.eyebrow}>Get in touch</p>
-                  <TitleTag className={cn(styles.title, "mt-0.5 text-xl sm:text-2xl lg:text-4xl")}>Interactive terminal</TitleTag>
+                  <TitleTag className={cn(styles.title, "mt-0.5 text-xl sm:text-2xl tall:text-4xl")}>Interactive terminal</TitleTag>
                 </div>
               </div>
               <button type="button" onClick={() => switchMode(false)} className={styles.switchButton}>
@@ -509,7 +508,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
               </button>
             </div>
 
-            <div className="mt-4 grid gap-3 md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_12.5rem] lg:mt-6 lg:gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
+            <div className="mt-4 grid gap-3 md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_12.5rem] tall:mt-6 tall:gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
               <div className={styles.terminalWindow}>
                 <div className={styles.terminalBar}>
                   <div className="flex gap-1.5" aria-hidden="true">
@@ -540,30 +539,6 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
                     if (e.key === "Enter" || e.key === " ") focusInput();
                   }}
                 >
-                  <div className="mb-2 rounded border border-dashed border-accent-300 px-2.5 py-1.5 dark:border-white/20">
-                    <p className="font-semibold text-gray-900 dark:text-white">{CONFIG.RECIPIENT_NAME.toUpperCase()}. {"//"} INTERACTIVE TERMINAL CONTACT v1.0.0</p>
-                    <p>Type commands directly or use the buttons.</p>
-                  </div>
-
-                  <ul className="mb-2 space-y-0.5" aria-label="Message steps">
-                    {WIZARD_STEPS.map((step, index) => {
-                      const value = terminalFormState[step.key];
-                      const isCurrent = !value && (inputMode ? inputMode === step.key : nextStep?.key === step.key);
-                      return (
-                        <li key={step.key} className={cn("flex gap-2", value ? "text-green-700 dark:text-green-400" : isCurrent ? "text-accent-600 dark:text-accent-300" : "text-gray-500")}>
-                          <span className="w-3 shrink-0" aria-hidden="true">{value ? "✓" : isCurrent ? "→" : ""}</span>
-                          <span className="w-36 shrink-0">[Step {index + 1}/{WIZARD_STEPS.length}] {step.label.toUpperCase()}</span>
-                          <span className="min-w-0 truncate">: {value ? (step.key === "message" ? "written" : value) : isCurrent ? "waiting…" : "[pending]"}</span>
-                        </li>
-                      );
-                    })}
-                    <li className={cn("flex gap-2", nextStep ? "text-gray-500" : "text-accent-600 dark:text-accent-300")}>
-                      <span className="w-3 shrink-0" aria-hidden="true">{nextStep ? "" : "→"}</span>
-                      <span className="w-36 shrink-0">[Action] SEND</span>
-                      <span>: dispatch message</span>
-                    </li>
-                  </ul>
-
                   {commandHistory.map((entry, i) => (
                     <div key={entry.id || `cmd-${i}`} className="mb-2">
                       {entry.command && (
@@ -606,14 +581,14 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
               </div>
 
               <aside className={styles.assistant} aria-label="CLI assistant">
-                <p className="flex items-center gap-2 font-mono text-xs lg:text-sm font-bold uppercase tracking-widest text-gray-900 dark:text-white">
+                <p className="flex items-center gap-2 font-mono text-xs tall:text-sm font-bold uppercase tracking-widest text-gray-900 dark:text-white">
                   <IconTerminal className="h-4 w-4 text-accent-600 dark:text-accent-400" />
                   CLI assistant
                 </p>
 
                 <div className="rounded-xl border border-accent-200/80 bg-white/60 p-2.5 dark:border-white/10 dark:bg-white/5">
                   <p className={styles.assistantLabel}>Form progress</p>
-                  <p className="mt-1 font-mono text-xs lg:text-sm text-gray-700 dark:text-gray-300">{progressLabel}</p>
+                  <p className="mt-1 font-mono text-xs tall:text-sm text-gray-700 dark:text-gray-300">{progressLabel}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <div
                       className="h-1.5 flex-1 overflow-hidden rounded-full bg-accent-100 dark:bg-white/10"
@@ -657,7 +632,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
                     }
                   }}
                   disabled={isTyping || terminalStatus === "submitting" || (!!inputMode && !command.trim())}
-                  className={cn(styles.submit, "mt-auto min-h-10 w-full shrink-0 justify-center px-3 py-2 text-xs lg:min-h-12 lg:text-sm")}
+                  className={cn(styles.submit, "sticky bottom-0 mt-auto min-h-10 w-full shrink-0 justify-center px-3 py-2 text-xs tall:min-h-11 tall:text-sm")}
                 >
                   {nextActionLabel}
                   <span aria-hidden="true">↵</span>
@@ -673,8 +648,8 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
             </TitleTag>
             <p className={styles.lead}>Project, opportunity or just hello. I usually reply within a day.</p>
 
-            <form onSubmit={handleStandardSubmit} className="mt-4 flex flex-1 flex-col gap-3 lg:mt-5">
-              <div className="grid grid-cols-2 gap-3 lg:gap-4">
+            <form onSubmit={handleStandardSubmit} className="mt-4 flex flex-1 flex-col gap-3 tall:mt-5">
+              <div className="grid grid-cols-2 gap-3 tall:gap-4">
                 <div>
                   <label htmlFor="name" className={styles.label}>Name</label>
                   <input
@@ -764,7 +739,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
           </a>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs lg:text-sm text-gray-600 dark:text-gray-400">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs tall:text-sm text-gray-600 dark:text-gray-400">
           <span className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_0_3px_rgb(34_197_94/0.2)]" aria-hidden="true" />
             Based in Chennai · IST (UTC+5:30) · Open to remote

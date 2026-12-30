@@ -19,6 +19,9 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      screens: {
+        tall: { raw: "(min-width: 1024px) and (min-height: 740px)" },
+      },
       colors: {
         // "Indigo Sky" palette (#2A1FE0 #6A3FD0 #B4A7F5 #A3BEFA #BFD4FA; was teal #264653 #2a9d8f #e9c46a #f4a261 #e76f51, before that Midnight Developer). Values live as RGB triplets in
         // src/app/globals.css so one file controls the whole theme.
