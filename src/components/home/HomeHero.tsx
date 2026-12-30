@@ -10,7 +10,7 @@ import {
   SiReact, SiTypescript, SiNextdotjs, SiNodedotjs, SiNestjs, SiPostgresql,
   SiMysql, SiFirebase, SiAmazon, SiVercel, SiJavascript, SiPrisma,
 } from "react-icons/si";
-import { HiChevronDown } from "react-icons/hi2";
+import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 
 const techStack = [
   { name: "React.js", Icon: SiReact, color: "#61DAFB" },
@@ -28,7 +28,7 @@ const techStack = [
 ];
 
 const styles = {
-  section: cn("flex w-full flex-col items-center gap-12", "pb-8 pt-12 sm:pt-20"),
+  section: cn("home-screen items-center gap-12 md:gap-8", "pb-4 pt-12 md:pt-6"),
   layout: cn("grid w-full min-w-0 items-center gap-12", "md:grid-cols-[1.15fr_1fr] md:gap-10"),
   copy: cn("min-w-0 text-left", "motion-safe:animate-slide-up"),
   eyebrow: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),
@@ -48,7 +48,6 @@ const styles = {
   portrait: cn("order-first mx-auto w-[calc(100%-24px)] max-w-sm", "md:order-last md:w-full", "motion-safe:animate-fade-in"),
   marquee: cn("flex w-max gap-10 whitespace-nowrap", "motion-safe:animate-marquee motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"),
   tech: cn("flex items-center gap-2 font-mono text-sm", "text-gray-600 dark:text-gray-400"),
-  down: cn("text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300", "motion-safe:animate-[portrait-float_3s_ease-in-out_infinite]"),
 };
 
 export function HomeHero() {
@@ -128,14 +127,7 @@ export function HomeHero() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => scrollToSection("skills-section")}
-        className={styles.down}
-        aria-label="Scroll to skills section"
-      >
-        <HiChevronDown className="h-6 w-6" aria-hidden="true" />
-      </button>
+      <NextSectionArrow />
     </section>
   );
 }

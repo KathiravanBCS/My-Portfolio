@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import ContactPage from "@/components/contact/ContactForm";
+import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 
 
 export function GetInTouch() {
@@ -29,15 +30,17 @@ export function GetInTouch() {
   };
 
   return (
-    <section  id="get-in-touch-section" className="w-full py-8 md:py-12 px-4 md:px-6">
+    <section id="get-in-touch-section" className="home-screen px-0 py-8 md:px-6 md:py-4">
       <motion.div
-        className="flex flex-col items-center gap-6 max-w-6xl mx-auto"
+        className="flex flex-col items-center gap-6 w-full max-w-6xl mx-auto"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
         variants={containerVariants}
       >
-        {/* Header */}
+        {/* Old header; the contact card now carries the heading. */}
+        {/*
+
         <motion.div className="flex flex-col items-center gap-3 w-full" variants={itemVariants}>
           <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Get In Touch
@@ -50,12 +53,14 @@ export function GetInTouch() {
           </p>
         </motion.div>
 
+        */}
         {/* Contact Form Component */}
         <motion.div variants={itemVariants} className="w-full">
           <ContactPage />
         </motion.div>
 
       </motion.div>
+      <NextSectionArrow className="mt-3" />
     </section>
   );
 }

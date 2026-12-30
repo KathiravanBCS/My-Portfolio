@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="flex flex-col items-center gap-8">
-      {/* Header */}
+    <div className="flex min-h-[calc(100svh-4.375rem)] flex-col items-center justify-center gap-8 py-6">
+      {/* Old page header; the contact card now carries the h1.
+      
       <div className="w-full text-center py-8 md:py-12 px-4">
         <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase mb-3">
           Get In Touch
@@ -29,8 +30,9 @@ export default function Contact() {
         </p>
       </div>
 
+      */}
       {/* Contact Form */}
-      <ContactPage />
+      <ContactPage titleAs="h1" />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaGithub } from "react-icons/fa6";
 import { FiStar, FiExternalLink } from "react-icons/fi";
+import { cn } from "@/lib/utils";
 
 interface ProjectGridCardProps {
   href: string;
@@ -15,6 +16,7 @@ interface ProjectGridCardProps {
   liveUrl?: string;
   githubUrl?: string;
   index?: number;
+  compact?: boolean;
 }
 
 function extractTechnologies(content: string): string[] {
@@ -44,6 +46,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
   liveUrl,
   githubUrl,
   index = 0,
+  compact = false,
 }) => {
   const technologies = extractTechnologies(content);
 
@@ -69,7 +72,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
 
         {/* Image Container */}
         {images.length > 0 && (
-          <div className="relative w-full aspect-video overflow-hidden group/image">
+          <div className={cn("relative w-full aspect-video overflow-hidden group/image", compact && "md:aspect-[5/2]")}>
             <Image
               src={images[0]}
               alt={title}
@@ -83,17 +86,17 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
         )}
 
         {/* Content Container */}
-        <div className="flex flex-col flex-1 p-6 md:p-8">
-          <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
+        <div className={cn("flex flex-col flex-1 p-6 md:p-8", compact && "md:p-5")}>
+          <h3 className={cn("text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3", compact && "md:text-xl md:mb-2 line-clamp-2")}>
             {title}
           </h3>
 
-          <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-5 line-clamp-3">
+          <p className={cn("text-sm md:text-base text-gray-600 dark:text-gray-400 mb-5 line-clamp-3", compact && "md:text-sm md:mb-3 md:line-clamp-2")}>
             {description}
           </p>
 
           {technologies.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className={cn("flex flex-wrap gap-2 mb-5", compact && "md:mb-3")}>
               {technologies.map((tech) => (
                 <span
                   key={tech}
@@ -105,7 +108,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mb-5 mt-auto">
+          <div className={cn("flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mb-5 mt-auto", compact && "md:mb-3")}>
             <span className="w-2 h-2 bg-green-600 dark:bg-green-400 rounded-full" />
             All Systems Operational
           </div>
