@@ -44,7 +44,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
 
 const categoryColors: Record<string, string> = {
   "All": "text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-950/30 border-accent-200 dark:border-accent-800",
-  "Learning & Tutorials": "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800",
+  "Learning & Tutorials": "text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-950/30 border-accent-200 dark:border-accent-800",
   "Market Trends & Industry Insights": "text-accent2-600 dark:text-accent2-400 bg-accent2-50 dark:bg-accent2-950/30 border-accent2-200 dark:border-accent2-800",
   "Project Case Studies": "text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800",
   "Technical Deep Dives": "text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800",

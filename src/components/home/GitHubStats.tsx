@@ -81,7 +81,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             GitHub Stats
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            <span className="text-accent-600 dark:text-accent-400">Contributions</span>
+            <span className="text-gradient">Contributions</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
             My coding activity and contributions.

@@ -43,7 +43,7 @@ export function GetInTouch() {
             Get In Touch
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white text-center">
-            Let&apos;s Build <span className="text-accent-600 dark:text-accent-400">Something</span>
+            Let&apos;s Build <span className="text-gradient">Something</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl text-center">
             Got a project, opportunity, or just want to say hello? I'm always up for a conversation.

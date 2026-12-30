@@ -56,7 +56,7 @@ export default function BackToTop() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="flex h-12 w-12 items-center justify-center bg-gradient-to-br from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer"
+              className="flex h-12 w-12 items-center justify-center bg-teal-gradient hover:brightness-110 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer"
               aria-label="Back to top"
             >
               <LuArrowUp className="w-5 h-5" />
@@ -76,7 +76,7 @@ export default function BackToTop() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex h-12 w-12 items-center justify-center bg-gradient-to-br from-accent-500 to-accent-600 active:from-accent-600 active:to-accent-700 text-white rounded-full shadow-lg active:shadow-xl transition-all duration-200 cursor-pointer"
+            className="flex h-12 w-12 items-center justify-center bg-teal-gradient active:brightness-110 text-white rounded-full shadow-lg active:shadow-xl transition-all duration-200 cursor-pointer"
             aria-label="Back to top"
           >
             <LuArrowUp className="w-5 h-5" />

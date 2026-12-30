@@ -74,7 +74,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   if (isPasswordRequired && loading) {
     return (
       <div className="flex justify-center py-32">
-        <div className="w-8 h-8 border-2 border-gray-300 border-t-blue-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-gray-300 border-t-accent-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -96,7 +96,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handlePasswordSubmit()}
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-500"
           />
           {error && <p className="text-sm text-red-500">{error}</p>}
           <button type="button" onClick={handlePasswordSubmit} className="btn-primary justify-center">

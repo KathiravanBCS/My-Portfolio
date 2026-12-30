@@ -169,7 +169,7 @@ export default function ProjectDetailClient({
             {/* Metadata badges */}
             <div className="flex flex-wrap gap-3 mb-4">
               <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium border ${
-                isLight ? 'bg-blue-100 text-blue-600 border-blue-200' : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                isLight ? 'bg-accent-100 text-accent-600 border-accent-200' : 'bg-accent-500/10 text-accent-400 border-accent-500/20'
               }`}>
                 <HiOutlineCalendarDays className="w-3 h-3" />
                 {post.metadata.publishedAt.split('-')[0]}
@@ -411,7 +411,7 @@ export default function ProjectDetailClient({
                 isLight ? 'bg-white/80 border-gray-200' : 'bg-black/40 border-white/10'
               }`}>
                 <h3 className={`text-base font-semibold mb-6 flex items-center gap-2 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  <LuLayers className={`w-5 h-5 ${isLight ? 'text-blue-600' : 'text-blue-400'}`} />
+                  <LuLayers className={`w-5 h-5 ${isLight ? 'text-accent-600' : 'text-accent-400'}`} />
                   Tech Stack
                 </h3>
                 <div className="flex flex-wrap gap-2">

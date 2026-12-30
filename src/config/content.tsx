@@ -64,8 +64,8 @@ const home: Home = {
     title: (
       <span className="flex items-center gap-3">
         <strong>VazhiIQ</strong>
-        <span className="w-px h-5 bg-blue-400" />
-        <span className="text-blue-600 dark:text-blue-400">Featured project</span>
+        <span className="w-px h-5 bg-accent-400" />
+        <span className="text-accent-600 dark:text-accent-400">Featured project</span>
       </span>
     ),
     href: "/work/vazhiiq-ai-career-guidance-platform",

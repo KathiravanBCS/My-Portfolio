@@ -4,72 +4,84 @@
 
 @layer base {
   /*
-   * Midnight Developer theme tokens.
+   * Palette theme tokens (Dec 2026):
+   *   #264653 charcoal · #2a9d8f teal · #e9c46a sand · #f4a261 orange · #e76f51 coral
    * Every colour is an "R G B" triplet so Tailwind opacity modifiers work
    * (see tailwind.config.ts). Change the palette here and the whole site follows.
-   *   Dark:  bg #0B1120 · surface #151F32 · accent #3B82F6 · accent-2 #22D3EE
-   *          text #F8FAFC · muted #94A3B8
+   *   Dark:  bg #1B323C (deeper charcoal) · surface #264653 · accent #52C2B3 · accent-2 #F4A261
+   *          text #F8FAFC (12.8:1 on bg) · muted #8FADB8 (5.6:1 on bg)
+   *   Light: bg white · text #264653 (10:1) · accent #217F74 (4.8:1) · accent-2 #C2552F (4.5:1)
+   *
+   * The previous "Midnight Developer" values are kept, commented out, next to
+   * each new value. To switch back, swap the commented and live lines.
    */
   :root {
     --global-font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 
-    /* Neutral scale (slate tuned to the midnight palette) */
-    --gray-50: 248 250 252;   /* #F8FAFC  main text in dark */
-    --gray-100: 241 245 249;
-    --gray-200: 226 232 240;
-    --gray-300: 203 213 225;
-    --gray-400: 148 163 184;  /* #94A3B8  secondary text in dark */
-    --gray-500: 100 116 139;
-    --gray-600: 71 85 105;
-    --gray-700: 44 58 84;
-    --gray-800: 30 42 64;
-    --gray-900: 21 31 50;     /* #151F32  cards / surfaces */
-    --gray-950: 11 17 32;     /* #0B1120  main background */
+    /* Raw palette, used by the gradient helpers below */
+    --p-charcoal: 38 70 83;   /* #264653 */
+    --p-teal: 42 157 143;     /* #2a9d8f */
+    --p-sand: 233 196 106;    /* #e9c46a */
+    --p-orange: 244 162 97;   /* #f4a261 */
+    --p-coral: 231 111 81;    /* #e76f51 */
 
-    /* Primary accent: blue (#3B82F6 = 500) */
-    --accent-50: 239 246 255;
-    --accent-100: 219 234 254;
-    --accent-200: 191 219 254;
-    --accent-300: 147 197 253;
-    --accent-400: 96 165 250;
-    --accent-500: 59 130 246;
-    --accent-600: 37 99 235;
-    --accent-700: 29 78 216;
-    --accent-800: 30 64 175;
-    --accent-900: 30 58 138;
-    --accent-950: 23 37 84;
+    /* Neutral scale, tinted toward charcoal #264653 */
+    --gray-50: 246 250 251;   /* old: 248 250 252 */
+    --gray-100: 234 242 244;  /* old: 241 245 249 */
+    --gray-200: 213 227 232;  /* old: 226 232 240 */
+    --gray-300: 181 203 211;  /* old: 203 213 225 */
+    --gray-400: 143 173 184;  /* #8FADB8 secondary text in dark   old: 148 163 184 */
+    --gray-500: 85 120 133;   /* #557885 4.8:1 on white           old: 100 116 139 */
+    --gray-600: 63 95 107;    /* old: 71 85 105 */
+    --gray-700: 59 98 113;    /* old: 44 58 84 */
+    --gray-800: 47 85 99;     /* old: 30 42 64 */
+    --gray-900: 38 70 83;     /* #264653 cards / surfaces         old: 21 31 50 */
+    --gray-950: 27 50 60;     /* #1B323C main background          old: 11 17 32 */
 
-    /* Secondary accent: cyan (#22D3EE = 400) */
-    --accent2-50: 236 254 255;
-    --accent2-100: 207 250 254;
-    --accent2-200: 165 243 252;
-    --accent2-300: 103 232 249;
-    --accent2-400: 34 211 238;
-    --accent2-500: 6 182 212;
-    --accent2-600: 8 145 178;
-    --accent2-700: 14 116 144;
-    --accent2-800: 21 94 117;
-    --accent2-900: 22 78 99;
-    --accent2-950: 8 51 68;
+    /* Primary accent: teal (#2a9d8f = 500) */
+    --accent-50: 238 250 248;   /* old blue: 239 246 255 */
+    --accent-100: 211 241 236;  /* old: 219 234 254 */
+    --accent-200: 168 227 218;  /* old: 191 219 254 */
+    --accent-300: 116 207 194;  /* old: 147 197 253 */
+    --accent-400: 82 194 179;   /* old: 96 165 250 */
+    --accent-500: 42 157 143;   /* old: 59 130 246 */
+    --accent-600: 33 127 116;   /* old: 37 99 235 */
+    --accent-700: 29 102 94;    /* old: 29 78 216 */
+    --accent-800: 27 82 76;     /* old: 30 64 175 */
+    --accent-900: 25 68 63;     /* old: 30 58 138 */
+    --accent-950: 11 41 38;     /* old: 23 37 84 */
+
+    /* Secondary accent: warm sand -> orange -> coral (300 / 400 / 500) */
+    --accent2-50: 254 248 236;  /* old cyan: 236 254 255 */
+    --accent2-100: 251 239 208; /* old: 207 250 254 */
+    --accent2-200: 245 222 160; /* old: 165 243 252 */
+    --accent2-300: 233 196 106; /* #e9c46a   old: 103 232 249 */
+    --accent2-400: 244 162 97;  /* #f4a261   old: 34 211 238 */
+    --accent2-500: 231 111 81;  /* #e76f51   old: 6 182 212 */
+    --accent2-600: 194 85 47;   /* old: 8 145 178 */
+    --accent2-700: 154 74 30;   /* old: 14 116 144 */
+    --accent2-800: 122 59 28;   /* old: 21 94 117 */
+    --accent2-900: 95 47 24;    /* old: 22 78 99 */
+    --accent2-950: 51 23 10;    /* old: 8 51 68 */
 
     /* Semantic tokens: light mode */
-    --color-bg: 255 255;
-    --color-surface: 248 250 252;
-    --color-text: 15 23 42;
-    --color-text-muted: 71 85 105;
-    --accent: 37 99 235;      /* #2563EB, 5.2:1 on white */
-    --accent2: 14 116 144;    /* #0E7490, 5.4:1 on white */
+    --color-bg: 255 255 255;
+    --color-surface: 246 250 251;  /* old: 248 250 252 */
+    --color-text: 38 70 83;        /* old: 15 23 42 */
+    --color-text-muted: 63 95 107; /* old: 71 85 105 */
+    --accent: 33 127 116;          /* #217F74, 4.8:1 on white   old: 37 99 235 */
+    --accent2: 194 85 47;          /* #C2552F, 4.5:1 on white   old: 14 116 144 */
   }
 
   .dark {
-    --color-bg: 11 17 32;
-    --color-surface: 21 31 50;
+    --color-bg: 27 50 60;          /* old: 11 17 32 */
+    --color-surface: 38 70 83;     /* old: 21 31 50 */
     --color-text: 248 250 252;
-    --color-text-muted: 148 163 184;
-    --accent: 59 130 246;     /* #3B82F6 */
-    --accent2: 34 211 238;    /* #22D3EE */
-    /* Lift gray-500 so small muted text stays above 4.5:1 on the midnight bg */
-    --gray-500: 124 139 161;
+    --color-text-muted: 143 173 184; /* old: 148 163 184 */
+    --accent: 82 194 179;          /* #52C2B3, 6.2:1 on bg      old: 59 130 246 */
+    --accent2: 244 162 97;         /* #F4A261, 6.5:1 on bg      old: 34 211 238 */
+    /* Lift gray-500 so small muted text stays above 4.5:1 on the dark bg */
+    --gray-500: 134 165 177;       /* old: 124 139 161 */
   }
 
   html {
@@ -272,16 +284,85 @@
 
   /* ── end blog prose ── */
 
+  /* ── Palette gradients ──
+   * Combinations of #264653 · #2a9d8f · #e9c46a · #f4a261 · #e76f51.
+   * Text on each gradient is checked for at least 4.5:1 contrast. */
+
+  /* Full five-colour band, for thin decorative strips and progress bars */
+  .bg-palette-gradient {
+    background-image: linear-gradient(90deg, rgb(var(--p-charcoal)), rgb(var(--p-teal)), rgb(var(--p-sand)), rgb(var(--p-orange)), rgb(var(--p-coral)));
+  }
+
+  /* Teal -> charcoal fill. White text is 4.8:1 or better across it */
+  .bg-teal-gradient {
+    background-image: linear-gradient(135deg, rgb(var(--accent-600)), rgb(var(--p-charcoal)));
+    color: #fff;
+  }
+
+  /* Warm sand -> orange button. Dark charcoal text is 4.9:1 or better */
+  .btn-gradient {
+    background-image: linear-gradient(135deg, rgb(var(--p-sand)) 0%, rgb(var(--p-orange)) 50%, rgb(var(--p-sand)) 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    color: rgb(27 50 60);
+    box-shadow: 0 6px 20px -8px rgb(var(--p-coral) / 0.55);
+    transition: background-position 0.4s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-gradient:hover {
+    background-position: 100% 0%;
+    box-shadow: 0 8px 24px -8px rgb(var(--p-coral) / 0.75);
+  }
+
+  /* Gradient headline text. Large text only (3:1 rule) */
+  .text-gradient {
+    background-image: linear-gradient(90deg, rgb(var(--p-charcoal)), rgb(var(--accent-600)) 50%, rgb(var(--accent2-600)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .text-gradient {
+    background-image: linear-gradient(90deg, rgb(var(--accent-400)), rgb(var(--p-sand)) 55%, rgb(var(--p-orange)));
+  }
+
+  /* 1px gradient border that keeps the element's own background */
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box, border-box;
+    background-origin: border-box;
+    background-image:
+      linear-gradient(rgb(var(--color-bg)), rgb(var(--color-bg))),
+      linear-gradient(135deg, rgb(var(--p-teal) / 0.45), rgb(var(--p-sand) / 0.35), rgb(var(--p-coral) / 0.45));
+  }
+
+  .dark .gradient-border {
+    background-image:
+      linear-gradient(rgb(var(--color-surface)), rgb(var(--color-surface))),
+      linear-gradient(135deg, rgb(var(--p-teal) / 0.6), rgb(var(--p-sand) / 0.4), rgb(var(--p-coral) / 0.6));
+  }
+
+  /* Page backdrop, painted by AnimatedBackground */
+  .bg-page-gradient {
+    background-image: linear-gradient(180deg, #ffffff 0%, rgb(var(--accent2-50)) 55%, rgb(var(--accent-50)) 100%);
+  }
+
+  .dark .bg-page-gradient {
+    background-image: linear-gradient(180deg, rgb(var(--gray-950)) 0%, #1f3a46 50%, rgb(var(--p-charcoal)) 100%);
+  }
+
+  /* old: bg-accent-600 hover:bg-accent-700 text-white */
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-accent-600 hover:bg-accent-700 text-white rounded-lg font-medium transition-colors text-sm;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm btn-gradient;
   }
 
   .btn-secondary {
     @apply inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-medium transition-colors text-sm;
   }
 
+  /* old: border border-gray-200 dark:border-gray-800 (solid border) */
   .card {
-    @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl;
+    @apply bg-white dark:bg-gray-900 rounded-xl gradient-border;
   }
 
   .tag {
@@ -318,22 +399,29 @@
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
+/* old: background: rgb(var(--accent2) / 0.16) (light) and / 0.22 (dark) */
 .trail-cursor__dot > span {
-  background: rgb(var(--accent2) / 0.16);
+  background: linear-gradient(135deg, rgb(var(--p-sand) / 0.35), rgb(var(--p-coral) / 0.35));
   filter: blur(0.5px);
 }
 
 .dark .trail-cursor__dot > span {
-  background: rgb(var(--accent2) / 0.22);
+  background: linear-gradient(135deg, rgb(var(--p-sand) / 0.4), rgb(var(--p-coral) / 0.4));
 }
 
+/* old: border: 1.5px solid rgb(var(--accent)); */
 .trail-cursor__ring > span {
-  border: 1.5px solid rgb(var(--accent));
+  border: 1.5px solid transparent;
+  background: linear-gradient(135deg, rgb(var(--p-teal)), rgb(var(--p-sand)), rgb(var(--p-coral))) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
 }
 
 .trail-cursor[data-hover] .trail-cursor__dot > span {
   transform: translate(-50%, -50%) scale(1.35);
-  background: rgb(var(--accent2) / 0.14);
+  /* old: background: rgb(var(--accent2) / 0.14); */
+  opacity: 0.7;
 }
 
 .trail-cursor[data-hover] .trail-cursor__ring > span {
