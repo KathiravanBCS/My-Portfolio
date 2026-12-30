@@ -109,7 +109,7 @@ const ImagePopup = ({
 
 const getTypeColor = (type: string) => {
   switch (type) {
-    case "achievement": return "from-accent-500 to-rose-500";
+    case "achievement": return "from-accent-500 to-accent2-500";
     case "experience":  return "from-accent-400 to-accent-600";
     case "education":   return "from-accent-300 to-accent-500";
     default:            return "from-accent-400 to-accent-600";
@@ -325,7 +325,7 @@ export default function ExperienceTimeline() {
       <div className="max-w-5xl mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
           <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-            Experience <span className="text-accent-600 dark:text-accent-400">&</span> Achievements
+            Experience <span className="text-gradient">&</span> Achievements
             <span className="inline-block ml-3">
               <FaAward className="text-accent-600 dark:text-accent-400" />
             </span>

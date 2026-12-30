@@ -20,7 +20,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Midnight Developer palette. Values live as RGB triplets in
+        // Palette theme (#264653 #2a9d8f #e9c46a #f4a261 #e76f51; was Midnight Developer). Values live as RGB triplets in
         // src/app/globals.css so one file controls the whole theme.
         accent: scale("accent"),
         accent2: scale("accent2"),

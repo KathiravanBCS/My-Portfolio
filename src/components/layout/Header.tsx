@@ -75,7 +75,7 @@ export const Header = () => {
                   href={item.path}
                   className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-accent-600 text-white"
+                      ? "bg-teal-gradient text-white" // old: bg-accent-600 text-white
                       : "text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-950/30"
                   }`}
                 >
@@ -118,7 +118,7 @@ export const Header = () => {
                 href={item.path}
                 className={`p-2.5 rounded-full transition-colors ${
                   isActive
-                    ? "bg-accent-600 text-white"
+                    ? "bg-teal-gradient text-white" // old: bg-accent-600 text-white
                     : "text-gray-500 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
                 }`}
               >

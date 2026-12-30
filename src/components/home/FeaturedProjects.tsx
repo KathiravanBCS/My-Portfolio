@@ -17,7 +17,7 @@ export function FeaturedProjects() {
             Featured Work
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            Selected <span className="text-accent-600 dark:text-accent-400">Projects</span>
+            Selected <span className="text-gradient">Projects</span>
           </h2>
         </div>
 

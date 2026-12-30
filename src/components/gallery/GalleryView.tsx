@@ -16,7 +16,7 @@ export default function GalleryView() {
         className="text-center mb-12"
       >
         <h1 className="text-2xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
-          Photo <span className="text-accent-600 dark:text-accent-400">Gallery</span>{" "}
+          Photo <span className="text-gradient">Gallery</span>{" "}
           <motion.span
             animate={{ rotate: [0, 15, -15, 0] }}
             transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}

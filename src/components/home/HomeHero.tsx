@@ -41,8 +41,9 @@ const styles = {
     "motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
   ),
-  primary: cn("bg-accent-600 text-white hover:bg-accent-700"),
-  secondary: cn("border border-accent-200 text-gray-900 hover:bg-accent-50", "dark:border-accent-800/60 dark:text-white dark:hover:bg-accent-950/30"),
+  // old: bg-accent-600 text-white hover:bg-accent-700
+  primary: cn("btn-gradient font-semibold"),
+  secondary: cn("border border-accent-200 text-gray-900 hover:bg-accent-50", "dark:border-accent-700 dark:text-white dark:hover:bg-accent-950/30"),
   social: cn("text-gray-600 hover:text-accent-600 dark:hover:text-accent-400", "dark:text-gray-400 dark:hover:text-accent-400"),
   portrait: cn("order-first mx-auto w-[calc(100%-24px)] max-w-sm", "md:order-last md:w-full", "motion-safe:animate-fade-in"),
   marquee: cn("flex w-max gap-10 whitespace-nowrap", "motion-safe:animate-marquee motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"),
@@ -66,12 +67,13 @@ export function HomeHero() {
       <div className={styles.layout}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
-            <span className="h-px w-7 bg-accent-600" aria-hidden="true" />
+            <span className="h-0.5 w-7 rounded-full bg-palette-gradient" aria-hidden="true" />
             A little about me
           </p>
           <h1 id="home-intro-title" className={styles.title}>
             Hi, I&apos;m<br />
-            <span className="text-accent-600 dark:text-accent-400">{person.name}.</span>
+            {/* old: text-accent-600 dark:text-accent-400 */}
+            <span className="text-gradient">{person.name}.</span>
           </h1>
           <p className={styles.role}>{person.role}</p>
           <p className={styles.description}>{home.subline}</p>
