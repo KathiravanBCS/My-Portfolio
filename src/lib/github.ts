@@ -32,9 +32,24 @@ export interface LanguageShare {
   percent: number;
 }
 
+export type ActivityKind =
+  | "push"
+  | "pr-opened"
+  | "pr-merged"
+  | "pr-closed"
+  | "release"
+  | "star"
+  | "fork"
+  | "create"
+  | "issue"
+  | "review";
+
 export interface RecentActivity {
-  /** e.g. "Pushed to", "Merged PR in", "Starred". */
-  action: string;
+  kind: ActivityKind;
+  /** Badge text, e.g. "Pushed", "Opened PR". */
+  label: string;
+  /** Word between the badge and the repo: "to", "in" or "". */
+  preposition: string;
   repo: string;
   url: string;
   /** ISO time of the event. */
@@ -195,33 +210,36 @@ interface GitHubEvent {
   };
 }
 
-function describeEvent(event: GitHubEvent): string | null {
+type EventDescription = Pick<RecentActivity, "kind" | "label" | "preposition">;
+
+function describeEvent(event: GitHubEvent): EventDescription | null {
   const p = event.payload || {};
   switch (event.type) {
     case "PushEvent":
-      return "Pushed to";
+      return { kind: "push", label: "Pushed", preposition: "to" };
     case "PullRequestEvent":
       // Since Aug 2025 the events API trims PR payloads, so `merged` may be
       // missing; fall back to merged_at, then to a neutral "Closed".
       if (p.action === "closed") {
-        if (p.pull_request?.merged || p.pull_request?.merged_at) return "Merged PR in";
-        if (p.pull_request?.merged === false) return null;
-        return "Closed PR in";
+        if (p.pull_request?.merged || p.pull_request?.merged_at)
+          return { kind: "pr-merged", label: "Merged PR", preposition: "in" };
+        return { kind: "pr-closed", label: "Closed PR", preposition: "in" };
       }
-      if (p.action === "opened") return "Opened PR in";
+      if (p.action === "opened" || p.action === "reopened")
+        return { kind: "pr-opened", label: "Opened PR", preposition: "in" };
       return null;
     case "ReleaseEvent":
-      return p.action === "published" ? "Released" : null;
+      return p.action === "published" ? { kind: "release", label: "Released", preposition: "" } : null;
     case "WatchEvent":
-      return "Starred";
+      return { kind: "star", label: "Starred", preposition: "" };
     case "ForkEvent":
-      return "Forked";
+      return { kind: "fork", label: "Forked", preposition: "" };
     case "CreateEvent":
-      return p.ref_type === "repository" ? "Created" : null;
+      return p.ref_type === "repository" ? { kind: "create", label: "Created", preposition: "" } : null;
     case "IssuesEvent":
-      return p.action === "opened" ? "Opened issue in" : null;
+      return p.action === "opened" ? { kind: "issue", label: "Opened issue", preposition: "in" } : null;
     case "PullRequestReviewEvent":
-      return "Reviewed PR in";
+      return { kind: "review", label: "Reviewed PR", preposition: "in" };
     default:
       return null;
   }
@@ -238,16 +256,16 @@ async function fetchRecentActivity(): Promise<RecentActivity[]> {
     const items: RecentActivity[] = [];
     const seen = new Set<string>();
     for (const event of events as GitHubEvent[]) {
-      const action = describeEvent(event);
+      const described = describeEvent(event);
       const fullName = event.repo?.name;
-      if (!action || !fullName) continue;
+      if (!described || !fullName) continue;
       // One row per action + repo, so ten pushes in a row show once.
-      const key = `${action}|${fullName}`;
+      const key = `${described.kind}|${fullName}`;
       if (seen.has(key)) continue;
       seen.add(key);
       const [owner, name] = fullName.split("/");
       items.push({
-        action,
+        ...described,
         repo: owner?.toLowerCase() === GITHUB_USERNAME.toLowerCase() ? name : fullName,
         url:
           event.payload?.pull_request?.html_url ||
