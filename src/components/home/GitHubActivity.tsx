@@ -36,13 +36,37 @@ const LANGUAGE_SHORT: Record<string, string> = {
   "Jupyter Notebook": "ipynb",
 };
 
-const LANGUAGE_PALETTE = [
-  { dot: "bg-accent-600 dark:bg-accent-500", stroke: "stroke-accent-600 dark:stroke-accent-500" },
-  { dot: "bg-accent2-500", stroke: "stroke-accent2-500" },
-  { dot: "bg-accent2-300", stroke: "stroke-accent2-300" },
-  { dot: "bg-[rgb(var(--p-periwinkle))]", stroke: "stroke-[rgb(var(--p-periwinkle))]" },
-  { dot: "bg-[rgb(var(--p-sky))]", stroke: "stroke-[rgb(var(--p-sky))]" },
-];
+// Each language's own brand colour (GitHub linguist where there is no official one).
+const LANGUAGE_COLORS: Record<string, string> = {
+  JavaScript: "#F7DF1E",
+  TypeScript: "#3178C6",
+  HTML: "#E34F26",
+  CSS: "#264DE4",
+  Python: "#3776AB",
+  Java: "#B07219",
+  "C#": "#178600",
+  "C++": "#F34B7D",
+  C: "#555555",
+  Go: "#00ADD8",
+  Rust: "#DEA584",
+  PHP: "#4F5D95",
+  Ruby: "#701516",
+  Shell: "#89E051",
+  SCSS: "#C6538C",
+  Vue: "#41B883",
+  Kotlin: "#A97BFF",
+  Swift: "#F05138",
+  Dart: "#00B4AB",
+  MDX: "#FCB32C",
+  Dockerfile: "#384D54",
+  "Jupyter Notebook": "#DA5B0B",
+  Other: "#A9ADC9",
+};
+const FALLBACK_LANGUAGE_COLOR = "#8E93B5";
+
+function languageColor(name: string) {
+  return LANGUAGE_COLORS[name] || FALLBACK_LANGUAGE_COLOR;
+}
 
 const LEVEL_CLASSES = [
   "bg-accent-500/[0.08] dark:bg-white/[0.06]",
@@ -138,9 +162,9 @@ function Donut({ languages }: { languages: LanguageShare[] }) {
   const gap = languages.length > 1 ? 1.2 : 0;
   let offset = 0;
   return (
-    <svg viewBox="0 0 42 42" className="w-24 h-24 shrink-0 -rotate-90" aria-hidden>
+    <svg viewBox="0 0 42 42" className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 -rotate-90" aria-hidden>
       <circle cx="21" cy="21" r={radius} fill="none" strokeWidth="6" className="stroke-accent-500/10" />
-      {languages.map((lang, i) => {
+      {languages.map((lang) => {
         const length = Math.max(0, lang.percent - gap);
         const segment = (
           <circle
@@ -152,7 +176,7 @@ function Donut({ languages }: { languages: LanguageShare[] }) {
             strokeWidth="6"
             strokeDasharray={`${length} ${100 - length}`}
             strokeDashoffset={-offset}
-            className={LANGUAGE_PALETTE[i % LANGUAGE_PALETTE.length].stroke}
+            stroke={languageColor(lang.name)}
           />
         );
         offset += lang.percent;
@@ -221,9 +245,6 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
       <div className="container mx-auto max-w-6xl md:px-10 w-full">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div>
-            <p className="font-mono text-accent-600 dark:text-accent-400 text-xs sm:text-sm tracking-widest uppercase mb-1.5">
-              03 — Activity
-            </p>
             <h2
               id="github-activity-title"
               className="font-mono font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-gray-900 dark:text-white"
@@ -335,26 +356,32 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
           <div className={cn(CARD, "px-4 py-4 md:px-5")}>
             <h3 className={cn(CARD_TITLE, "mb-3")}>Top languages</h3>
             {languages.length ? (
-              <div className="flex items-center gap-4 md:gap-5">
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-3 md:gap-4">
                 <Donut languages={languages} />
-                <div className="flex-1 min-w-0">
-                  <ul className="flex flex-wrap gap-x-3 gap-y-2 mb-3">
-                    {languages.map((lang, i) => (
-                      <li key={lang.name} className="flex items-center gap-1.5 font-mono text-xs text-gray-600 dark:text-gray-400">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-500/20 bg-white/50 dark:bg-white/5 px-2 py-0.5 text-sm text-gray-800 dark:text-gray-100">
-                          <span className={cn("w-2 h-2 rounded-full", LANGUAGE_PALETTE[i % LANGUAGE_PALETTE.length].dot)} aria-hidden />
-                          {lang.name}
+                <div className="w-full sm:flex-1 min-w-0">
+                  <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 mb-3">
+                    {languages.map((lang) => (
+                      <li key={lang.name} className="flex items-center justify-between gap-1.5 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 min-w-0 font-mono text-[13px] text-gray-800 dark:text-gray-100">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: languageColor(lang.name) }}
+                            aria-hidden
+                          />
+                          <span>{lang.name}</span>
                         </span>
-                        {Math.round(lang.percent)}%
+                        <span className="font-mono text-xs tabular-nums text-gray-600 dark:text-gray-400 shrink-0">
+                          {Math.round(lang.percent)}%
+                        </span>
                       </li>
                     ))}
                   </ul>
                   <div className="flex h-2 gap-[3px] overflow-hidden rounded-full" aria-hidden>
-                    {languages.map((lang, i) => (
+                    {languages.map((lang) => (
                       <span
                         key={lang.name}
-                        className={cn("h-full", LANGUAGE_PALETTE[i % LANGUAGE_PALETTE.length].dot)}
-                        style={{ width: `${lang.percent}%` }}
+                        className="h-full"
+                        style={{ width: `${lang.percent}%`, backgroundColor: languageColor(lang.name) }}
                       />
                     ))}
                   </div>
