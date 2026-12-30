@@ -43,7 +43,7 @@ const styles = {
   ),
   // old: bg-accent-600 text-white hover:bg-accent-700
   primary: cn("btn-gradient font-semibold"),
-  secondary: cn("border border-accent-200 text-gray-900 hover:bg-accent-50", "dark:border-accent-700 dark:text-white dark:hover:bg-accent-950/30"),
+  secondary: cn("border border-accent-600/40 bg-white/80 text-accent-700 shadow-sm shadow-accent-600/10 hover:border-accent-600/70 hover:bg-white", "dark:border-accent-700 dark:bg-transparent dark:text-white dark:shadow-none dark:hover:bg-accent-950/30"),
   social: cn("text-gray-600 hover:text-accent-600 dark:hover:text-accent-400", "dark:text-gray-400 dark:hover:text-accent-400"),
   portrait: cn("order-first mx-auto w-[calc(100%-24px)] max-w-sm", "md:order-last md:w-full", "motion-safe:animate-fade-in"),
   marquee: cn("flex w-max gap-10 whitespace-nowrap", "motion-safe:animate-marquee motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"),

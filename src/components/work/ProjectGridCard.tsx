@@ -48,7 +48,8 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
   index = 0,
   compact = false,
 }) => {
-  const technologies = extractTechnologies(content);
+  const allTechnologies = extractTechnologies(content);
+  const technologies = compact ? allTechnologies.slice(0, 4) : allTechnologies;
 
   return (
     <motion.div
@@ -72,7 +73,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
 
         {/* Image Container */}
         {images.length > 0 && (
-          <div className={cn("relative w-full aspect-video overflow-hidden group/image", compact && "md:aspect-[5/2]")}>
+          <div className={cn("relative w-full aspect-video overflow-hidden group/image", compact && "md:aspect-auto md:h-[clamp(7rem,calc(100svh-37rem),12rem)]")}>
             <Image
               src={images[0]}
               alt={title}
@@ -96,7 +97,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
           </p>
 
           {technologies.length > 0 && (
-            <div className={cn("flex flex-wrap gap-2 mb-5", compact && "md:mb-3")}>
+            <div className={cn("flex flex-wrap gap-2 mb-5", compact && "md:mb-3 md:max-h-7 md:overflow-hidden")}>
               {technologies.map((tech) => (
                 <span
                   key={tech}

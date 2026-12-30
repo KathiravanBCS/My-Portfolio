@@ -127,14 +127,14 @@ const styles = {
     "bg-teal-gradient shadow-lg shadow-accent-600/30 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   ),
-  terminalLink: cn("inline-flex items-center gap-1.5 font-mono text-sm font-semibold tall:text-base", "text-accent-600 hover:underline dark:text-accent-400"),
+  terminalLink: cn("inline-flex items-center gap-1.5 font-mono text-sm font-semibold tall:text-base", "rounded-xl border px-3 py-2 transition", "border-accent-600/40 bg-white/80 text-accent-700 shadow-sm hover:border-accent-600/70 hover:bg-white", "dark:border-white/15 dark:bg-white/5 dark:text-accent-300 dark:shadow-none dark:hover:border-accent-400"),
   promptTile: cn(
     "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border tall:h-14 tall:w-14",
     "border-accent-200 bg-accent-50 text-accent-600 dark:border-white/10 dark:bg-white/5 dark:text-accent-300",
   ),
   switchButton: cn(
     "inline-flex min-h-9 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition tall:min-h-11 tall:px-4 tall:text-sm",
-    "border-accent-300 bg-white/70 text-gray-900 hover:border-accent-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-accent-400",
+    "border-accent-600/40 bg-white/80 text-accent-700 shadow-sm hover:border-accent-600/70 hover:bg-white dark:border-white/15 dark:shadow-none dark:bg-white/5 dark:text-white dark:hover:border-accent-400",
   ),
   terminalWindow: cn(
     "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border",
@@ -160,13 +160,13 @@ const styles = {
   assistantLabel: cn("font-mono text-[10px] font-semibold uppercase tracking-widest tall:text-xs", "text-gray-600 dark:text-gray-400"),
   commandChip: cn(
     "rounded-md border px-1.5 py-0.5 font-mono text-[11px] transition disabled:cursor-not-allowed disabled:opacity-50 tall:px-2.5 tall:py-1 tall:text-sm",
-    "border-accent-200 bg-white/70 text-gray-800 hover:border-accent-400 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-accent-400",
+    "border-accent-600/30 bg-white/80 text-gray-800 hover:border-accent-600/60 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-accent-400",
   ),
   commandChipNext: cn("border-accent-500 text-accent-700 dark:border-accent-400 dark:text-accent-300"),
   notice: cn("rounded-xl border p-3 text-center font-mono text-sm font-medium"),
   quick: cn(
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl font-mono text-sm font-semibold transition tall:min-h-12 tall:text-base",
-    "bg-accent-100/70 text-gray-900 hover:bg-accent-200/70 dark:bg-white/5 dark:text-white dark:hover:bg-white/10",
+    "border border-accent-600/30 bg-white/80 text-accent-700 shadow-sm hover:border-accent-600/60 hover:bg-white", "dark:border-white/10 dark:bg-white/5 dark:text-white dark:shadow-none dark:hover:bg-white/10",
   ),
 };
 
@@ -747,7 +747,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
           <button
             type="button"
             onClick={() => setShowCalendar(true)}
-            className="inline-flex items-center gap-1.5 font-semibold text-accent-600 hover:underline dark:text-accent-400"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-600/40 bg-white/80 px-2.5 py-1 font-semibold text-accent-700 shadow-sm transition hover:border-accent-600/70 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-accent-300 dark:shadow-none dark:hover:border-accent-400"
           >
             <IconCalendar className="h-3.5 w-3.5" />
             Book a 1:1 call
