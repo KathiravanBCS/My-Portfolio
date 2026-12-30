@@ -245,6 +245,9 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
       <div className="container mx-auto max-w-6xl md:px-10 w-full">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div>
+            <p className="font-mono text-accent-600 dark:text-accent-400 text-xs sm:text-sm tracking-widest uppercase mb-1.5">
+              Activity
+            </p>
             <h2
               id="github-activity-title"
               className="font-mono font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-gray-900 dark:text-white"
