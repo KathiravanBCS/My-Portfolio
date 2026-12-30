@@ -150,7 +150,7 @@ const components = {
     </strong>
   ),
   blockquote: ({ children }: { children: ReactNode }) => (
-    <blockquote className="border-l-4 border-blue-600 pl-4 my-4 italic text-gray-500 dark:text-gray-400">
+    <blockquote className="border-l-4 border-accent-600 pl-4 my-4 italic text-gray-500 dark:text-gray-400">
       {children}
     </blockquote>
   ),
@@ -174,7 +174,7 @@ const components = {
     ),
   AccordionGroup: ({ children }: StubComponentProps) => <div className="space-y-2">{children}</div>,
   Card: ({ children }: StubComponentProps) => <div className="card">{children}</div>,
-  Feedback: ({ children }: StubComponentProps) => <div className="my-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">{children}</div>,
+  Feedback: ({ children }: StubComponentProps) => <div className="my-4 p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg">{children}</div>,
   Grid: ({ children }: StubComponentProps) => <div className="grid grid-cols-2 gap-4">{children}</div>,
   Icon: ({ name }: StubComponentProps & { name?: string }) => <span className="inline-block">[{name}]</span>,
   Media: ({ src, alt, ...props }: ImageProps) => src ? (
@@ -182,7 +182,7 @@ const components = {
       <Image src={src} alt={alt || ""} width={960} height={540} className="rounded-lg w-full h-auto" sizes="(max-width: 960px) 100vw, 960px" />
     </span>
   ) : null,
-  SmartLink: ({ href, children: c }: StubComponentProps & { href?: string }) => <a href={href} className="text-blue-600 dark:text-blue-400 underline">{c}</a>,
+  SmartLink: ({ href, children: c }: StubComponentProps & { href?: string }) => <a href={href} className="text-accent-600 dark:text-accent-400 underline">{c}</a>,
   Table: ({ children }: StubComponentProps) => <div className="overflow-x-auto my-4"><table className="min-w-full text-sm">{children}</table></div>,
   Text: ({ children }: StubComponentProps) => <span>{children}</span>,
 };

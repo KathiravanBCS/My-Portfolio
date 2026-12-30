@@ -61,7 +61,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
       <div className="relative h-full flex flex-col overflow-hidden rounded-2xl border border-accent-200 dark:border-accent-800/60 bg-white dark:bg-gray-900/70 shadow-lg hover:shadow-2xl transition-all duration-300">
         {/* Featured Badge */}
         <div className="absolute top-4 right-4 z-10">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-400/40 to-blue-600/40 backdrop-blur-md border border-blue-400/50 dark:border-blue-500/40 rounded-full text-white text-xs font-semibold shadow-lg hover:shadow-xl hover:from-blue-400/50 hover:to-blue-600/50 transition-all duration-300">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-accent-400/40 to-accent-600/40 backdrop-blur-md border border-accent-400/50 dark:border-accent-500/40 rounded-full text-white text-xs font-semibold shadow-lg hover:shadow-xl hover:from-accent-400/50 hover:to-accent-600/50 transition-all duration-300">
             <FiStar className="w-3.5 h-3.5 fill-yellow-300 text-yellow-300" />
             FEATURED
           </div>
@@ -105,7 +105,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-2 text-xs text-green-600 dark:text-green-400 font-medium mb-5 mt-auto">
+          <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-400 font-medium mb-5 mt-auto">
             <span className="w-2 h-2 bg-green-600 dark:bg-green-400 rounded-full" />
             All Systems Operational
           </div>
@@ -116,7 +116,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm transition-all duration-300 group/live whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-accent-600 hover:bg-accent-700 text-white rounded-lg font-semibold text-sm transition-all duration-300 group/live whitespace-nowrap"
               >
                 <FiExternalLink className="w-4 h-4 group-hover/live:translate-x-1 transition-transform" />
                 <span>Live</span>

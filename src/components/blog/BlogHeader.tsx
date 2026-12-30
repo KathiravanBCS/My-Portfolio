@@ -12,7 +12,7 @@ export function BlogHeader({ title }: { title: string }) {
       className="text-center mb-12"
     >
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
-        My <span className="text-accent-600 dark:text-accent-400">{title}</span>{" "}
+        My <span className="text-gradient">{title}</span>{" "}
         <motion.span
           animate={{ rotate: [0, 15, -15, 0] }}
           transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}

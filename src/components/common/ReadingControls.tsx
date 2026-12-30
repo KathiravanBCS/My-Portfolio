@@ -154,7 +154,7 @@ export function ReadingFontControls({
               >
                 <span>{font.label}</span>
                 {fontType === font.type && (
-                  <Check size={14} className="text-blue-500" />
+                  <Check size={14} className="text-accent-500" />
                 )}
               </button>
             ))}

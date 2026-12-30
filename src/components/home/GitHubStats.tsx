@@ -81,7 +81,7 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             GitHub Stats
           </p>
           <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
-            <span className="text-accent-600 dark:text-accent-400">Contributions</span>
+            <span className="text-gradient">Contributions</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
             My coding activity and contributions.
@@ -435,10 +435,10 @@ export function GitHubStats({ data }: { data: GitHubPageData }) {
             className="flex flex-col items-center justify-center py-12 text-center"
           >
             <PiSmileySad className="text-6xl text-accent-600 dark:text-accent-400 mb-4" />
-            <p className="text-gray-300 text-lg">
+            <p className="text-gray-700 dark:text-gray-300 text-lg">
               Unable to load GitHub data at this time.
             </p>
-            <p className="text-gray-400 text-sm mt-2">
+            <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
               Please check your connection and try again later.
             </p>
           </motion.div>

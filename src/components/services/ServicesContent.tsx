@@ -42,7 +42,7 @@ export function ServicesContent() {
           </span>
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
-          Technical <span className="text-accent-600 dark:text-accent-400">Specialties</span>
+          Technical <span className="text-gradient">Specialties</span>
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
           Full-stack development with expertise in React, TypeScript, NestJS, and AI integration. I specialize in building scalable, intelligent applications across the entire tech stack.
@@ -140,7 +140,7 @@ export function ServicesContent() {
             </p>
           </div>
           <div>
-            <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-xl bg-accent-100 dark:bg-accent-950/50 flex items-center justify-center mb-4">
               <span className="text-2xl">🔒</span>
             </div>
             <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2">

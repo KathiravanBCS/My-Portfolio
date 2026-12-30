@@ -20,7 +20,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Midnight Developer palette. Values live as RGB triplets in
+        // "Indigo Sky" palette (#2A1FE0 #6A3FD0 #B4A7F5 #A3BEFA #BFD4FA; was teal #264653 #2a9d8f #e9c46a #f4a261 #e76f51, before that Midnight Developer). Values live as RGB triplets in
         // src/app/globals.css so one file controls the whole theme.
         accent: scale("accent"),
         accent2: scale("accent2"),
