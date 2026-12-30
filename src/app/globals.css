@@ -140,6 +140,16 @@
 }
 
 @layer components {
+  .home-screen {
+    @apply flex w-full flex-col justify-center;
+  }
+
+  @media (min-width: 768px) {
+    .home-screen {
+      min-height: calc(100svh - 4.375rem);
+    }
+  }
+
   /* ── Blog article prose ── */
   .blog-content {
     font-size: var(--blog-text-size, 18px);

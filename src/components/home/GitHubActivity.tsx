@@ -275,10 +275,10 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
     <section
       id="github-activity"
       aria-labelledby="github-activity-title"
-      className="w-full px-4 py-10 md:py-12 lg:py-5 lg:min-h-[calc(100svh-4.5rem)] lg:flex lg:flex-col lg:justify-center"
+      className="home-screen px-4 py-10 md:py-4"
     >
       <div className="container mx-auto max-w-6xl md:px-10 w-full">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-5 md:mb-3">
           <div>
             <p className="font-mono text-accent-600 dark:text-accent-400 text-xs sm:text-sm tracking-widest uppercase mb-1.5">
               Activity
@@ -307,9 +307,9 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
           </a>
         </div>
 
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-3 md:mb-4">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-3">
           {kpis.map((kpi) => (
-            <div key={kpi.label} className={cn(CARD, "px-4 py-3 md:px-5 md:py-4")}>
+            <div key={kpi.label} className={cn(CARD, "px-4 py-3 md:px-5")}>
               <div className="flex items-start gap-2">
                 <dd className="flex-1 font-mono font-bold text-2xl md:text-3xl leading-tight">
                   <span className="text-gradient">{kpi.value}</span>
@@ -326,7 +326,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
           ))}
         </dl>
 
-        <div className={cn(CARD, "px-4 py-4 md:px-6 md:py-5 mb-3 md:mb-4")}>
+        <div className={cn(CARD, "px-4 py-4 md:px-6 mb-3")}>
           <h3 className={cn(CARD_TITLE, "mb-3")}>Contribution calendar</h3>
           <div className="flex gap-2">
             <div className="hidden sm:flex flex-col gap-[3px] pt-5 font-mono text-[10px] text-gray-500 dark:text-gray-400" aria-hidden>
@@ -391,8 +391,8 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-          <div className={cn(CARD, "hidden md:block px-4 py-4 md:px-5")}>
-            <h3 className={cn(CARD_TITLE, "mb-3")}>Top languages</h3>
+          <div className={cn(CARD, "hidden md:block px-4 py-3 md:px-5")}>
+            <h3 className={cn(CARD_TITLE, "mb-2")}>Top languages</h3>
             {languages.length ? (
               <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-3 md:gap-4">
                 <Donut languages={languages} />
@@ -430,10 +430,10 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
             )}
           </div>
 
-          <div className={cn(CARD, "hidden md:block px-4 py-4 md:px-5")}>
-            <h3 className={cn(CARD_TITLE, "mb-3")}>Recent activity</h3>
+          <div className={cn(CARD, "hidden md:block px-4 py-3 md:px-5")}>
+            <h3 className={cn(CARD_TITLE, "mb-2")}>Recent activity</h3>
             {recentActivity.length ? (
-              <ul className="space-y-2.5 font-mono text-sm">
+              <ul className="space-y-2 font-mono text-sm">
                 {recentActivity.map((item, index) => {
                   const style = ACTIVITY_STYLE[item.kind];
                   return (
@@ -477,7 +477,7 @@ export function GitHubActivity({ data }: { data: GitHubPageData }) {
           </div>
         </div>
       </div>
-      <NextSectionArrow className="mt-6" />
+      <NextSectionArrow className="mt-2" />
     </section>
   );
 }

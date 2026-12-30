@@ -28,7 +28,7 @@ const techStack = [
 ];
 
 const styles = {
-  section: cn("flex w-full flex-col items-center gap-12", "pb-8 pt-12 sm:pt-20"),
+  section: cn("home-screen items-center gap-12 md:gap-8", "pb-4 pt-12 md:pt-6"),
   layout: cn("grid w-full min-w-0 items-center gap-12", "md:grid-cols-[1.15fr_1fr] md:gap-10"),
   copy: cn("min-w-0 text-left", "motion-safe:animate-slide-up"),
   eyebrow: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),

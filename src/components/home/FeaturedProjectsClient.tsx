@@ -4,6 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ProjectGridCard } from "@/components/work/ProjectGridCard";
+import { cn } from "@/lib/utils";
+
+const viewAllClass =
+  "inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-accent-300 dark:border-accent-800/60 text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors";
 
 type ProjectCategory = "all" | "ai" | "others";
 
@@ -54,8 +58,9 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex gap-3"
+        className="flex w-full max-w-5xl items-center justify-center md:justify-between"
       >
+        <div className="flex gap-3">
         <button
           type="button"
           onClick={() => setActiveFilter("all")}
@@ -92,6 +97,11 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
           <span className="text-accent-600 dark:text-accent-400">⊗</span>
           Others
         </button>
+        </div>
+        <Link href="/work" className={cn(viewAllClass, "hidden md:inline-flex py-2")}>
+          View All Projects
+          <span className="text-accent-600 dark:text-accent-400">→</span>
+        </Link>
       </motion.div>
 
       {/* Projects Grid */}
@@ -114,6 +124,7 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
               liveUrl={post.metadata.liveUrl}
               githubUrl={post.metadata.githubUrl}
               index={index}
+              compact
             />
           ))}
         </div>
@@ -125,11 +136,9 @@ export function FeaturedProjectsClient({ projects }: FeaturedProjectsClientProps
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.5 }}
+        className="md:hidden"
       >
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-accent-300 dark:border-accent-800/60 text-gray-900 dark:text-white font-mono text-sm font-medium hover:bg-accent-50 dark:hover:bg-accent-950/30 transition-colors"
-        >
+        <Link href="/work" className={viewAllClass}>
           View All Projects
           <span className="text-accent-600 dark:text-accent-400">→</span>
         </Link>

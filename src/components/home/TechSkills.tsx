@@ -241,9 +241,9 @@ export function TechSkills() {
     !document.documentElement.classList.contains("light");
 
   return (
-    <section id="skills-section" className="w-full py-16 sm:py-24 relative overflow-hidden">
+    <section id="skills-section" className="home-screen relative overflow-hidden py-12 md:py-4">
 
-      <div className="flex flex-col items-center text-center gap-8">
+      <div className="flex flex-col items-center text-center gap-8 md:gap-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -255,7 +255,7 @@ export function TechSkills() {
           <p className="font-mono text-accent-600 dark:text-accent-400 text-sm tracking-widest uppercase">
             Tech Stack
           </p>
-          <h2 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-gray-900 dark:text-white">
+          <h2 className="font-mono font-bold text-4xl sm:text-5xl tracking-tight text-gray-900 dark:text-white">
             <span className="text-gradient">Skills</span>
           </h2>
           <p className="font-mono text-base sm:text-lg text-gray-700 dark:text-gray-400 max-w-2xl">
@@ -269,7 +269,7 @@ export function TechSkills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-x-6 gap-y-6 sm:gap-x-8 sm:gap-y-8 md:gap-x-12 md:gap-y-12 max-w-5xl mx-auto"
+          className="flex flex-wrap justify-center gap-x-6 gap-y-6 sm:gap-x-8 sm:gap-y-8 md:gap-x-12 md:gap-y-4 max-w-5xl mx-auto"
         >
           {techStack.map((tech) => (
             <SkillItem key={tech.id} tech={tech} isDark={isDark} />
@@ -282,7 +282,7 @@ export function TechSkills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8"
+          className="mt-2"
         >
           <Link href="/skills" className="focus:outline-none">
             <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-accent-300 dark:border-accent-800/60 bg-accent-50 dark:bg-accent-950/30 text-accent-700 dark:text-accent-400 font-mono text-sm hover:border-accent-400 dark:hover:border-accent-700 transition-colors cursor-pointer">
@@ -295,7 +295,7 @@ export function TechSkills() {
           </Link>
         </motion.div>
       </div>
-      <NextSectionArrow className="mt-10" />
+      <NextSectionArrow className="mt-6 md:mt-4" />
     </section>
   );
 }
