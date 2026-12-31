@@ -38,7 +38,7 @@ const styles = {
   description: cn("max-w-xl text-base leading-relaxed", "text-gray-600 dark:text-gray-400"),
   actions: cn("my-7 flex flex-wrap items-center gap-2 lg:flex-nowrap"),
   button: cn(
-    "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-3 text-[13px] font-medium 2xl:gap-2 2xl:px-4 2xl:text-sm",
+    "inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium",
     "motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
   ),
@@ -80,7 +80,7 @@ export function HomeHero() {
           <p className={styles.description}>{home.subline}</p>
           <div className={styles.actions}>
             <Link href="/work" className={cn(styles.button, styles.primary)}>
-              Explore my work <ArrowIcon className="hidden h-4 w-4 2xl:block" aria-hidden="true" />
+              Explore my work <ArrowIcon className="hidden h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href="/Kathiravan_V_Resume.pdf"
@@ -88,14 +88,14 @@ export function HomeHero() {
               rel="noopener noreferrer"
               className={cn(styles.button, styles.secondary)}
             >
-              Download Resume <HiArrowDownTray className="hidden h-4 w-4 2xl:block" aria-hidden="true" />
+              Download Resume <HiArrowDownTray className="hidden h-4 w-4" aria-hidden="true" />
             </a>
             <button
               type="button"
               onClick={() => scrollToSection("get-in-touch-section")}
               className={cn(styles.button, styles.secondary)}
             >
-              Let&apos;s talk <EmailIcon className="hidden h-4 w-4 2xl:block" aria-hidden="true" />
+              Let&apos;s talk <EmailIcon className="hidden h-4 w-4" aria-hidden="true" />
             </button>
             <Link href="/about" className={cn(styles.button, styles.secondary)}>About me</Link>
           </div>
