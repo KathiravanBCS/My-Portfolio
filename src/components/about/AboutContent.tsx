@@ -45,7 +45,7 @@ export function AboutContent() {
             <ProfilePortrait compact priority />
           </div>
         )}
-        <div className="flex flex-col items-center sm:items-start gap-4">
+        <div className="flex flex-col items-center sm:items-start gap-4 w-full sm:w-auto">
           <div className="text-center sm:text-left">
             <motion.h1
               initial={{ opacity: 0, x: -20 }}
@@ -66,7 +66,7 @@ export function AboutContent() {
           </div>
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
+            className="flex items-center justify-center sm:justify-start gap-2 text-sm text-gray-500 dark:text-gray-400"
           >
             {/* biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
             <svg
@@ -90,7 +90,7 @@ export function AboutContent() {
             <span>Chennai, Tamil Nadu, India</span>
           </motion.div>
           {person.languages && person.languages.length > 0 && (
-            <motion.div variants={itemVariants} className="flex gap-2">
+            <motion.div variants={itemVariants} className="flex flex-wrap justify-center sm:justify-start gap-2">
               {person.languages.map((lang) => (
                 <span
                   key={lang}
@@ -102,7 +102,7 @@ export function AboutContent() {
             </motion.div>
           )}
           {/* Social Links */}
-          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 mt-2">
+          <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mt-2">
             {social.map((item) => {
               const IconComponent = iconLibrary[item.icon];
               return IconComponent ? (
@@ -131,7 +131,7 @@ export function AboutContent() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-12 text-center sm:text-left"
         >
           <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
             {about.intro.title}{" "}
