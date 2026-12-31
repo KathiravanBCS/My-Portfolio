@@ -31,12 +31,12 @@ const techStack = [
 const styles = {
   section: cn("home-screen items-center gap-12 md:gap-8", "pb-4 pt-12 md:pt-6"),
   layout: cn("grid w-full min-w-0 items-center gap-12", "md:grid-cols-[1.15fr_1fr] md:gap-10"),
-  copy: cn("min-w-0 text-left", "motion-safe:animate-slide-up"),
-  eyebrow: cn("mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),
+  copy: cn("min-w-0 text-center md:text-left", "motion-safe:animate-slide-up"),
+  eyebrow: cn("mb-5 flex items-center justify-center gap-3 md:justify-start font-mono text-xs uppercase tracking-[0.18em]", "text-gray-600 dark:text-gray-400"),
   title: cn("font-mono text-4xl font-bold leading-tight tracking-tight lg:text-5xl", "text-gray-900 dark:text-white"),
   role: cn("mb-5 mt-4 text-xl font-medium", "text-accent-600 dark:text-accent-400"),
-  description: cn("max-w-xl text-base leading-relaxed", "text-gray-600 dark:text-gray-400"),
-  actions: cn("my-7 flex flex-wrap items-center gap-2 lg:flex-nowrap"),
+  description: cn("mx-auto max-w-xl text-base md:mx-0 leading-relaxed", "text-gray-600 dark:text-gray-400"),
+  actions: cn("my-7 flex flex-wrap items-center justify-center gap-2 md:justify-start lg:flex-nowrap"),
   button: cn(
     "inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium",
     "motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
@@ -79,7 +79,7 @@ export function HomeHero() {
           <p className={styles.role}>{person.role}</p>
           <p className={styles.description}>{home.subline}</p>
           <div className={styles.actions}>
-            <Link href="/work" className={cn(styles.button, styles.primary)}>
+            <Link href="/work" className={cn(styles.button, styles.primary, "hidden md:inline-flex")}>
               Explore my work <ArrowIcon className="hidden h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -99,7 +99,7 @@ export function HomeHero() {
             </button>
             <Link href="/about" className={cn(styles.button, styles.secondary)}>About me</Link>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center justify-center gap-5 md:justify-start">
             {socialLinks.map(({ name, icon, link }) => {
               const Icon = iconLibrary[icon];
               return (
