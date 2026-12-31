@@ -57,3 +57,29 @@ export function splitSections(content: string): CaseSection[] {
   }
   return out;
 }
+
+// "### " groups inside a section body (e.g. each feature area or tech-stack group).
+export function splitGroups(body: string): { title: string; body: string }[] {
+  return body
+    .split(/^###\s+/m)
+    .slice(1)
+    .map((b) => {
+      const i = b.indexOf('\n');
+      return {
+        title: (i === -1 ? b : b.slice(0, i)).replace(/[*_`]/g, '').trim(),
+        body: i === -1 ? '' : b.slice(i + 1).trim(),
+      };
+    });
+}
+
+// "Label → Value" rows from a tech-stack code block; falls back to the plain lines.
+export function parseStackRows(body: string): { label?: string; value: string }[] {
+  const code = body.match(/```[^\n]*\n([\s\S]*?)```/);
+  const lines = (code ? code[1] : body).split('\n').map((l) => l.trim()).filter(Boolean);
+  return lines.map((l) => {
+    const m = l.match(/^(.+?)\s*→\s*(.+)$/);
+    return m ? { label: m[1].trim(), value: m[2].trim() } : { value: l.replace(/^[-*]\s*/, '') };
+  });
+}
+
+export const stripVideo = (body: string): string => body.replace(/<Video[\s\S]*?\/>/g, '').trim();
