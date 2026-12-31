@@ -6,7 +6,7 @@ export interface Heading {
   level: number;
 }
 
-function slugify(str: string): string {
+export function slugify(str: string): string {
   return transliterate(str.replace(/&/g, " and "), {
     lowercase: true,
     separator: "-",

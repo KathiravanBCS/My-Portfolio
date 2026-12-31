@@ -32,6 +32,7 @@ type Metadata = {
   chips?: string[];
   highlights?: { title: string; text: string }[];
   facts?: string[];
+  sectionSubtitles?: Record<string, string>;
 };
 
 function getMDXFiles(dir: string) {
@@ -71,6 +72,7 @@ function readMDXFile(filePath: string) {
     chips: data.chips || [],
     highlights: data.highlights || [],
     facts: data.facts || [],
+    sectionSubtitles: data.sectionSubtitles || {},
   };
 
   return { metadata, content };

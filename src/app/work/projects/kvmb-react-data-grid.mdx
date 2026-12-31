@@ -34,6 +34,9 @@ facts:
   - "Mantine native theme"
   - "WAI-ARIA grid"
   - "Open source"
+sectionSubtitles:
+  "Business Problem Statement": "Why plain tables slow people down in business apps"
+  "Challenges & Solutions": "The hard problems behind the grid, and how each was solved"
 challenges:
   - "Keeping 100,000 rows scrollable: only about 34 rows live in the DOM, and memoized rows mean a scroll renders only the newly visible cells"
   - "Designing one serializable filter model that the quick filters, the AND/OR builder, the chips and the server all share, with no eval anywhere"
@@ -66,14 +69,22 @@ KVMB Data Grid (`@kvmb/react-data-grid`) is an enterprise React data grid for [M
 ### Pain Point 1: Big lists freeze the page
 Business apps load thousands of rows. A plain table renders every one of them, and the browser stalls on scroll, sort and filter.
 
+**Impact:** the browser stalls on scroll, sort and filter
+
 ### Pain Point 2: Filters cannot answer real questions
 "Pending invoices over 50,000 from Chennai or Coimbatore, raised this quarter" needs AND, OR and nested groups. A single search box cannot express it, and the same question has to reach the server too.
+
+**Needs:** AND, OR and nested groups, on the client and the server
 
 ### Pain Point 3: Editing and export happen somewhere else
 Users copy rows into a spreadsheet to fix values or build a report, then paste them back. The table should do both itself.
 
+**Friction:** rows copied out to spreadsheets and pasted back
+
 ### Pain Point 4: Every screen rebuilds the same table
 Each new screen re-implements sorting, paging, selection and column settings, and each one ends up slightly different and slightly inaccessible.
+
+**Cost:** the same table rebuilt, a little differently, on every screen
 
 ## Solution Architecture
 
