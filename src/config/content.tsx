@@ -5,7 +5,7 @@ const person: Person = {
   lastName: "V",
   name: "Kathiravan V",
   role: "Full-Stack Developer",
-  avatar: "/images/kathiravan-profile.jpg",
+  avatar: "/images/kathiravan-profile-clean.jpg",
   email: "kathiravanvittopa717@gmail.com",
   location: "Asia/Chennai",
   timeZone: "Asia/Kolkata",
