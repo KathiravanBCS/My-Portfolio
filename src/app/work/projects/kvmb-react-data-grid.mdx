@@ -88,30 +88,10 @@ Each new screen re-implements sorting, paging, selection and column settings, an
 
 ## Solution Architecture
 
-```
-┌──────────────────────────────────────────────────┐
-│  <DataGrid />  or  <DataGridRoot> + <DataGridView>│
-│  props · controlled or uncontrolled state         │
-└────────────────────────┬─────────────────────────┘
-                         │
-┌────────────────────────▼─────────────────────────┐
-│  core/useDataGrid                                │
-│  TanStack Table v8 · stable context · defaults   │
-└────────────────────────┬─────────────────────────┘
-                         │
-     ┌───────────────────┼───────────────────┐
-     │                   │                   │
-┌────▼──────┐   ┌────────▼────────┐   ┌──────▼──────┐
-│ features/ │   │  components/    │   │  export/    │
-│ filtering │   │  Mantine header,│   │  CSV core,  │
-│ editing   │   │  rows, cells,   │   │  Excel lazy │
-│ selection │   │  toolbar, menus │   │  (ExcelJS)  │
-│ keyboard  │   └────────┬────────┘   └─────────────┘
-└───────────┘            │
-                ┌────────▼────────┐
-                │ TanStack Virtual│
-                │ + dnd-kit       │
-                └─────────────────┘
+```diagram
+[<DataGrid /> or <DataGridRoot> + <DataGridView> | props · controlled or uncontrolled state]
+[core/useDataGrid | TanStack Table v8 · stable context · defaults]
+[features/ | filtering, editing, selection, keyboard] || [components/ | Mantine header, rows, cells, toolbar, menus] > [TanStack Virtual + dnd-kit] || [export/ | CSV core, Excel lazy (ExcelJS)]
 ```
 
 The data engine (filtering, export, server adapters, persistence) has no React or Mantine dependency and is unit-tested on its own.

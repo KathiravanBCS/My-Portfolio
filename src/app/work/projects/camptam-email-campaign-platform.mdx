@@ -43,33 +43,11 @@ A campaign to 5,000 contacts generates hundreds of replies — order enquiries, 
 
 ## Solution Architecture
 
-```
-┌──────────────────────────────────────────────────┐
-│  Next.js 16 App Router (Turbopack dev)           │
-│  Server Components → feature Client Components   │
-└────────────────────────┬─────────────────────────┘
-                         │
-┌────────────────────────▼─────────────────────────┐
-│  Route Handlers  /app/api/*/route.js             │
-│  withSession · Zod parseJsonBody · typed replies │
-└────────────────────────┬─────────────────────────┘
-                         │
-     ┌───────────────────┼───────────────────┐
-     │                   │                   │
-┌────▼──────┐   ┌────────▼────────┐   ┌──────▼──────┐
-│  Send     │   │  Inbox Sync     │   │  AI Layer   │
-│  Pipeline │   │  Gmail / Graph  │   │  classify   │
-└────┬──────┘   └────────┬────────┘   └──────┬──────┘
-     │                   │                   │
-┌────▼──────┐      ┌─────▼─────┐      ┌──────▼──────┐
-│Resend →   │      │  NDJSON   │      │  Groq →     │
-│Brevo      │      │  stream   │      │  OpenRouter │
-│(failover) │      └───────────┘      │  (failover) │
-└────┬──────┘                         └─────────────┘
-     │
-┌────▼──────────────────────────────────────────────┐
-│  PostgreSQL + Prisma 5  (BigInt IDs, Status FKs)  │
-└───────────────────────────────────────────────────┘
+```diagram
+[Next.js 16 App Router (Turbopack dev) | Server Components → feature Client Components]
+[Route Handlers  /app/api/*/route.js | withSession · Zod parseJsonBody · typed replies]
+[Send Pipeline] > [Resend → Brevo | (failover)] || [Inbox Sync | Gmail / Graph] > [NDJSON stream] || [AI Layer | classify] > [Groq → OpenRouter | (failover)]
+[PostgreSQL + Prisma 5 | BigInt IDs, Status FKs]
 ```
 
 ## Key Features
@@ -215,9 +193,9 @@ export const POST = withSession(async (request, _context, { userId }) => {
 
 User email content reaching an LLM is untrusted input. Every classification call passes through a gate before it leaves the server.
 
-```
-raw email → injection detector → PII scrubber → prompt builder
-          → Groq (or OpenRouter) → schema validation → audit log
+```diagram
+flow
+[raw email] > [injection detector] > [PII scrubber] > [prompt builder] > [Groq (or OpenRouter)] > [schema validation] > [audit log]
 ```
 
 Outputs are Zod-validated before they touch the database, so a hallucinated category never becomes a status row.
