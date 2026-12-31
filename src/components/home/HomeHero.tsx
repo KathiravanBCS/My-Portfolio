@@ -10,6 +10,7 @@ import {
   SiReact, SiTypescript, SiNextdotjs, SiNodedotjs, SiNestjs, SiPostgresql,
   SiMysql, SiFirebase, SiAmazon, SiVercel, SiJavascript, SiPrisma,
 } from "react-icons/si";
+import { HiArrowDownTray } from "react-icons/hi2";
 import { NextSectionArrow } from "@/components/home/NextSectionArrow";
 
 const techStack = [
@@ -80,6 +81,14 @@ export function HomeHero() {
             <Link href="/work" className={cn(styles.button, styles.primary)}>
               Explore my work <ArrowIcon className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <a
+              href="/Kathiravan_V_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(styles.button, styles.secondary)}
+            >
+              Download Resume <HiArrowDownTray className="h-4 w-4" aria-hidden="true" />
+            </a>
             <button
               type="button"
               onClick={() => scrollToSection("get-in-touch-section")}
