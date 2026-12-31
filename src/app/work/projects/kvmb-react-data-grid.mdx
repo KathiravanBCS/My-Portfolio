@@ -11,6 +11,41 @@ videoPoster: "/media/kvmb-data-grid/poster.jpg"
 videoCaptions: "/media/kvmb-data-grid/captions.vtt"
 liveUrl: "https://kvmb-data-table.kathiravanvittobha.com"
 githubUrl: "https://github.com/KathiravanBCS/Kvmb-Date-Table"
+tagline: "Enterprise React Data Grid for Mantine"
+pill: "2026 • Open Source • React & Mantine"
+chips:
+  - "100K+ Rows"
+  - "Nested Filters"
+  - "Inline Editing"
+  - "Tree Data"
+  - "Strict TypeScript"
+  - "Mantine Native"
+highlights:
+  - title: "100,000+ Rows Virtualized"
+    text: "Only about 34 rows live in the DOM, so scrolling stays smooth on massive datasets."
+  - title: "AND/OR Filter Builder"
+    text: "Visual nested filter groups, chips and saved presets on one serializable JSON model."
+  - title: "Inline Editing & Tree Data"
+    text: "Optimistic saves that roll back on failure, tree structures and master/detail panels."
+  - title: "CSV & Excel Export"
+    text: "CSV in the core, plus styled .xlsx with merged headers and footer formulas."
+facts:
+  - "37 kB gzip core"
+  - "Mantine native theme"
+  - "WAI-ARIA grid"
+  - "Open source"
+stats:
+  - value: "100,000"
+    label: "rows virtualized"
+  - value: "~34"
+    label: "rows in the DOM"
+  - value: "37.2 kB"
+    label: "core, minified and gzipped"
+  - value: "~120 ms"
+    label: "nested AND/OR filter over 100,000 rows"
+sectionSubtitles:
+  "Business Problem Statement": "Why plain tables slow people down in business apps"
+  "Challenges & Solutions": "The hard problems behind the grid, and how each was solved"
 challenges:
   - "Keeping 100,000 rows scrollable: only about 34 rows live in the DOM, and memoized rows mean a scroll renders only the newly visible cells"
   - "Designing one serializable filter model that the quick filters, the AND/OR builder, the chips and the server all share, with no eval anywhere"
@@ -43,41 +78,29 @@ KVMB Data Grid (`@kvmb/react-data-grid`) is an enterprise React data grid for [M
 ### Pain Point 1: Big lists freeze the page
 Business apps load thousands of rows. A plain table renders every one of them, and the browser stalls on scroll, sort and filter.
 
+**Impact:** the browser stalls on scroll, sort and filter
+
 ### Pain Point 2: Filters cannot answer real questions
 "Pending invoices over 50,000 from Chennai or Coimbatore, raised this quarter" needs AND, OR and nested groups. A single search box cannot express it, and the same question has to reach the server too.
+
+**Needs:** AND, OR and nested groups, on the client and the server
 
 ### Pain Point 3: Editing and export happen somewhere else
 Users copy rows into a spreadsheet to fix values or build a report, then paste them back. The table should do both itself.
 
+**Friction:** rows copied out to spreadsheets and pasted back
+
 ### Pain Point 4: Every screen rebuilds the same table
 Each new screen re-implements sorting, paging, selection and column settings, and each one ends up slightly different and slightly inaccessible.
 
+**Cost:** the same table rebuilt, a little differently, on every screen
+
 ## Solution Architecture
 
-```
-┌──────────────────────────────────────────────────┐
-│  <DataGrid />  or  <DataGridRoot> + <DataGridView>│
-│  props · controlled or uncontrolled state         │
-└────────────────────────┬─────────────────────────┘
-                         │
-┌────────────────────────▼─────────────────────────┐
-│  core/useDataGrid                                │
-│  TanStack Table v8 · stable context · defaults   │
-└────────────────────────┬─────────────────────────┘
-                         │
-     ┌───────────────────┼───────────────────┐
-     │                   │                   │
-┌────▼──────┐   ┌────────▼────────┐   ┌──────▼──────┐
-│ features/ │   │  components/    │   │  export/    │
-│ filtering │   │  Mantine header,│   │  CSV core,  │
-│ editing   │   │  rows, cells,   │   │  Excel lazy │
-│ selection │   │  toolbar, menus │   │  (ExcelJS)  │
-│ keyboard  │   └────────┬────────┘   └─────────────┘
-└───────────┘            │
-                ┌────────▼────────┐
-                │ TanStack Virtual│
-                │ + dnd-kit       │
-                └─────────────────┘
+```diagram
+[<DataGrid /> or <DataGridRoot> + <DataGridView> | props · controlled or uncontrolled state]
+[core/useDataGrid | TanStack Table v8 · stable context · defaults]
+[features/ | filtering, editing, selection, keyboard] || [components/ | Mantine header, rows, cells, toolbar, menus] > [TanStack Virtual + dnd-kit] || [export/ | CSV core, Excel lazy (ExcelJS)]
 ```
 
 The data engine (filtering, export, server adapters, persistence) has no React or Mantine dependency and is unit-tested on its own.

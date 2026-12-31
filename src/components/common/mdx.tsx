@@ -5,6 +5,7 @@ import { slugify as transliterate } from "transliteration";
 import Image from "next/image";
 import Link from "next/link";
 import { MdxVideo } from "@/components/common/MdxVideo";
+import { Diagram } from "@/components/common/Diagram";
 
 type ImageProps = {
   alt?: string;
@@ -120,14 +121,21 @@ const components = {
       {children}
     </code>
   ),
-  pre: ({ children, ...props }: StubComponentProps) => (
+  pre: ({ children, ...props }: StubComponentProps) => {
+    // ```diagram blocks become a rendered diagram instead of a code box
+    const child = children as React.ReactElement<{ className?: string; children?: ReactNode }> | undefined;
+    if (child?.props?.className === "language-diagram" && typeof child.props.children === "string") {
+      return <Diagram source={child.props.children} />;
+    }
+    return (
     <pre
       className="my-4 p-4 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg overflow-x-auto text-sm"
       {...props}
     >
       {children}
     </pre>
-  ),
+    );
+  },
   ul: ({ children }: { children: ReactNode }) => (
     <ul className="list-disc list-inside space-y-2 my-3 text-gray-600 dark:text-gray-400">
       {children}
