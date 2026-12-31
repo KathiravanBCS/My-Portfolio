@@ -114,8 +114,8 @@ const styles = {
     "shadow-sm dark:shadow-[0_8px_30px_-12px_rgb(var(--p-indigo)/0.45)]",
   ),
   eyebrow: cn("font-mono text-xs font-semibold uppercase tracking-[0.2em]", "text-accent-600 dark:text-accent-400"),
-  title: cn("mt-2 font-mono text-3xl font-bold leading-tight tracking-tight sm:text-4xl tall:text-5xl", "text-gray-900 dark:text-white"),
-  lead: cn("mt-2 font-mono text-sm leading-relaxed tall:text-base", "text-gray-700 dark:text-gray-400"),
+  title: cn("mt-2 whitespace-nowrap font-mono text-[1.35rem] font-bold leading-tight tracking-tight min-[400px]:text-2xl sm:whitespace-normal sm:text-4xl tall:text-5xl", "text-gray-900 dark:text-white"),
+  lead: cn("mt-2 font-mono text-[10px] leading-snug sm:text-sm sm:leading-relaxed tall:text-base", "text-gray-700 dark:text-gray-400"),
   label: cn("mb-1 block font-mono text-xs font-semibold tall:mb-1.5 tall:text-sm", "text-gray-800 dark:text-gray-200"),
   input: cn(
     "w-full rounded-xl border px-3.5 py-2.5 font-mono text-sm transition focus:outline-none tall:px-4 tall:py-3 tall:text-base",
@@ -649,7 +649,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
             <p className={styles.lead}>Project, opportunity or just hello. I usually reply within a day.</p>
 
             <form onSubmit={handleStandardSubmit} className="mt-4 flex flex-1 flex-col gap-3 tall:mt-5">
-              <div className="grid grid-cols-2 gap-3 tall:gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 tall:gap-4">
                 <div>
                   <label htmlFor="name" className={styles.label}>Name</label>
                   <input
@@ -691,8 +691,8 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <button type="submit" disabled={formStatus === "submitting"} className={styles.submit}>
+              <div className="flex flex-nowrap items-center justify-between gap-2 pt-1 sm:flex-wrap sm:gap-3">
+                <button type="submit" disabled={formStatus === "submitting"} className={cn(styles.submit, "min-h-9 gap-1.5 px-3 py-2 text-xs sm:min-h-11 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm tall:min-h-12 tall:px-6 tall:text-base")}>
                   {formStatus === "submitting" ? "Sending…" : "Send message"}
                   <IconArrowUpRight className="h-4 w-4" />
                 </button>
@@ -702,7 +702,7 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
                     setIsTerminalMode(true);
                     setHasUserInteracted(false);
                   }}
-                  className={styles.terminalLink}
+                  className={cn(styles.terminalLink, "gap-1 px-2.5 py-2 text-xs sm:gap-1.5 sm:px-3 sm:text-sm tall:text-base")}
                 >
                   <IconTerminal className="h-4 w-4" />
                   Prefer a terminal?
@@ -739,15 +739,15 @@ export default function ContactPage({ titleAs = "h2" }: ContactPageProps) {
           </a>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs tall:text-sm text-gray-600 dark:text-gray-400">
-          <span className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_0_3px_rgb(34_197_94/0.2)]" aria-hidden="true" />
+        <div className="mt-3 flex flex-nowrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[9px] leading-tight sm:flex-wrap sm:gap-x-4 sm:text-xs tall:text-sm text-gray-600 dark:text-gray-400">
+          <span className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-green-500 shadow-[0_0_0_3px_rgb(34_197_94/0.2)]" aria-hidden="true" />
             Based in Chennai · IST (UTC+5:30) · Open to remote
           </span>
           <button
             type="button"
             onClick={() => setShowCalendar(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-600/40 bg-white/80 px-2.5 py-1 font-semibold text-accent-700 shadow-sm transition hover:border-accent-600/70 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-accent-300 dark:shadow-none dark:hover:border-accent-400"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-accent-600/40 bg-white/80 px-2 py-1 text-[10px] font-semibold sm:gap-1.5 sm:px-2.5 sm:text-xs tall:text-sm text-accent-700 shadow-sm transition hover:border-accent-600/70 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-accent-300 dark:shadow-none dark:hover:border-accent-400"
           >
             <IconCalendar className="h-3.5 w-3.5" />
             Book a 1:1 call
