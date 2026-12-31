@@ -1,14 +1,14 @@
 'use client';
 
-import { useTheme } from 'next-themes';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FiArrowLeft, FiArrowRight, FiExternalLink, FiCheckCircle } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa6';
 import { HiOutlineCalendarDays } from 'react-icons/hi2';
+import { FiFileText } from 'react-icons/fi';
 import { LuLayers } from 'react-icons/lu';
-import { useRef, useMemo } from 'react';
+import { useMemo } from 'react';
 import { ShareButton } from '@/components/ShareButton';
 import { baseURL, work } from '@/config';
 
@@ -32,6 +32,11 @@ interface PostMetadata {
   videoCaptions?: string;
   challenges?: string[];
   team?: TeamMember[];
+  tagline?: string;
+  pill?: string;
+  chips?: string[];
+  highlights?: { title: string; text: string }[];
+  facts?: string[];
 }
 
 interface Post {
@@ -85,205 +90,202 @@ const extractChallenges = (frontmatterChallenges: string[] | undefined, content:
   return lines.slice(0, 4).map((line) => line.replace(/^[-*]\s*/, '').trim()).filter(Boolean);
 };
 
+const stripMd = (text: string): string =>
+  text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .trim();
+
+// Fallback for projects without `highlights` in the frontmatter: one card per "### " under "## Key Features".
+const extractHighlights = (content: string): { title: string; text: string }[] => {
+  const sec = content.match(/##\s+Key Features\s*\n([\s\S]*?)(?=\n##\s|$)/i);
+  if (!sec) return [];
+  const out: { title: string; text: string }[] = [];
+  for (const block of sec[1].split(/^###\s+/m).slice(1)) {
+    const [title, ...rest] = block.split('\n');
+    const line = rest.map((l) => l.replace(/^\s*[-*]\s*/, '').trim()).find((l) => l && !l.startsWith('```'));
+    if (title.trim() && line) out.push({ title: title.trim(), text: stripMd(line) });
+  }
+  return out.slice(0, 4);
+};
+
+const glassCard =
+  'rounded-2xl border border-accent-200/70 bg-white/75 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04]';
+
 export default function ProjectDetailClient({
   post,
   prevPost,
   nextPost,
 }: ProjectDetailClientProps) {
-  const containerRef = useRef(null);
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
-
+  const m = post.metadata;
   const technologies = useMemo(() => extractTechnologies(post.content), [post.content]);
-  const challenges = useMemo(() => extractChallenges(post.metadata.challenges, post.content), [post.metadata.challenges, post.content]);
+  const challenges = useMemo(() => extractChallenges(m.challenges, post.content), [m.challenges, post.content]);
+  const highlights = useMemo(
+    () => (m.highlights && m.highlights.length > 0 ? m.highlights : extractHighlights(post.content)),
+    [m.highlights, post.content],
+  );
 
-  const accentColor = post.metadata.color || 'from-accent-600 to-accent-400';
-  const publishDate = new Date(post.metadata.publishedAt).toLocaleDateString('en-US', {
+  // Title / subtitle: use `tagline` when given, otherwise split "Name: Subtitle" from the title.
+  const colon = m.title.indexOf(': ');
+  const mainTitle = colon > 0 ? m.title.slice(0, colon) : m.title;
+  const subtitle = m.tagline || (colon > 0 ? m.title.slice(colon + 2) : '');
+  const pill = m.pill || m.publishedAt.split('-')[0];
+  const accentColor = m.color || 'from-accent-600 to-accent-400';
+  const host = (() => {
+    try {
+      return m.liveUrl ? new URL(m.liveUrl).hostname : 'localhost:3000';
+    } catch {
+      return 'localhost:3000';
+    }
+  })();
+  const publishDate = new Date(m.publishedAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   });
 
-  return (
-    <div className={`min-h-screen pb-20 relative overflow-x-hidden transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-transparent'}`} ref={containerRef}>
+  const btn =
+    'inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600';
+  const navBtn =
+    'flex h-10 w-10 items-center justify-center rounded-lg border border-accent-200 bg-white/80 text-gray-700 transition-colors hover:bg-white hover:text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white';
 
-      <div className="container mx-auto px-4 md:px-6 pt-16 md:pt-20 max-w-6xl">
-        {/* Header with navigation */}
+  return (
+    <div className="relative min-h-screen overflow-x-hidden pb-20 lg:overflow-x-visible">
+      <div className="mx-auto w-full px-0 pt-10 md:pt-14 lg:relative lg:left-1/2 lg:w-[min(72rem,calc(100vw-3rem))] lg:-translate-x-1/2">
+        {/* Top row: back link left, Share + prev/next right */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 md:mb-12 flex justify-between items-center gap-4 flex-wrap"
+          className="mb-6 flex items-center justify-between gap-3 md:mb-8"
         >
           <Link
             href="/work"
-            className={`group flex items-center gap-2 transition-colors px-4 py-2 border border-transparent ${
-              isLight
-                ? 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 hover:border-gray-200'
-                : 'text-gray-400 hover:text-white hover:bg-white/5 hover:border-white/10'
-            }`}
+            className="group flex items-center gap-2 rounded-lg py-2 pr-3 text-sm font-medium text-gray-700 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
           >
-            <FiArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span className="text-sm font-medium">All Projects</span>
+            <FiArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            All Projects
           </Link>
 
-          <ShareButton title={post.metadata.title} url={`${baseURL}${work.path}/${post.slug}`} />
-
-          {/* Prev/Next navigation */}
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <ShareButton title={m.title} url={`${baseURL}${work.path}/${post.slug}`} />
             {prevPost && (
-              <Link
-                href={`/work/${prevPost.slug}`}
-                className={`w-10 h-10 flex items-center justify-center border transition-all ${
-                  isLight
-                    ? 'border-gray-200 bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200'
-                    : 'border-white/10 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'
-                }`}
-                title={`Previous: ${prevPost.title}`}
-              >
-                <FiArrowLeft className="w-4 h-4" />
+              <Link href={`/work/${prevPost.slug}`} className={navBtn} title={`Previous: ${prevPost.title}`} aria-label={`Previous project: ${prevPost.title}`}>
+                <FiArrowLeft className="h-4 w-4" />
               </Link>
             )}
             {nextPost && (
-              <Link
-                href={`/work/${nextPost.slug}`}
-                className={`w-10 h-10 flex items-center justify-center border transition-all ${
-                  isLight
-                    ? 'border-gray-200 bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200'
-                    : 'border-white/10 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'
-                }`}
-                title={`Next: ${nextPost.title}`}
-              >
-                <FiArrowRight className="w-4 h-4" />
+              <Link href={`/work/${nextPost.slug}`} className={navBtn} title={`Next: ${nextPost.title}`} aria-label={`Next project: ${nextPost.title}`}>
+                <FiArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>
         </motion.div>
 
-        {/* Hero section */}
-        <div className="grid lg:grid-cols-2 gap-8 items-start mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            {/* Metadata badges */}
-            <div className="flex flex-wrap gap-3 mb-4">
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium border ${
-                isLight ? 'bg-accent-100 text-accent-600 border-accent-200' : 'bg-accent-500/10 text-accent-400 border-accent-500/20'
-              }`}>
-                <HiOutlineCalendarDays className="w-3 h-3" />
-                {post.metadata.publishedAt.split('-')[0]}
-              </span>
-            </div>
+        {/* Hero */}
+        <div className="mb-12 grid items-start gap-8 lg:mb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
+            <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-accent-200 bg-white/70 px-3 py-1 text-xs font-medium text-accent-700 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-accent-300">
+              <HiOutlineCalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              {pill}
+            </span>
 
-            {/* Title */}
-            <h1 className={`text-2xl md:text-3xl font-semibold mb-4 tracking-tight leading-snug ${isLight ? 'text-gray-900' : 'text-white'}`}>
-              {post.metadata.title}
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white md:text-4xl lg:text-[2.6rem]">
+              {mainTitle}
             </h1>
+            {subtitle && (
+              <p className="text-gradient mt-1 text-lg font-semibold leading-snug md:text-xl lg:text-2xl">{subtitle}</p>
+            )}
 
-            {/* Summary */}
-            <p className={`text-sm md:text-base leading-relaxed mb-6 max-w-lg ${isLight ? 'text-gray-600' : 'text-gray-400'}`}>
-              {post.metadata.summary}
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-700 dark:text-gray-300 md:text-base">
+              {m.summary}
             </p>
 
-            {/* Action buttons */}
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
-              {post.metadata.liveUrl && (
+            {m.chips && m.chips.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Highlights">
+                {m.chips.map((chip) => (
+                  <li
+                    key={chip}
+                    className="rounded-full border border-accent-200 bg-white/70 px-3 py-1 text-xs font-medium text-gray-800 dark:border-white/15 dark:bg-white/5 dark:text-gray-200"
+                  >
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {m.liveUrl && (
                 <a
-                  href={post.metadata.liveUrl}
+                  href={m.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative w-full sm:w-auto flex justify-center items-center gap-2 px-5 py-2.5 font-semibold overflow-hidden hover:scale-[1.02] transition-all text-sm ${
-                    isLight
-                      ? 'bg-gray-900 text-white shadow-lg'
-                      : 'bg-white text-black shadow-lg'
-                  }`}
+                  className={`${btn} bg-accent-600 text-white shadow-md hover:bg-accent-700`}
                 >
-                  <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity ${
-                    isLight ? 'bg-gradient-to-r from-gray-800 to-gray-900' : 'bg-gradient-to-r from-gray-100 to-white'
-                  }`} />
-                  <span className="relative flex items-center gap-2">
-                    Live Demo
-                    <FiExternalLink className="w-3.5 h-3.5 group-hover:rotate-45 transition-transform" />
-                  </span>
+                  Live Demo
+                  <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
-              {post.metadata.githubUrl && (
+              {m.githubUrl && (
                 <a
-                  href={post.metadata.githubUrl}
+                  href={m.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group w-full sm:w-auto flex justify-center items-center gap-2 px-5 py-2.5 font-semibold border transition-all hover:scale-[1.02] text-sm ${
-                    isLight
-                      ? 'bg-gray-100 text-gray-900 border-gray-300 hover:border-gray-400 hover:bg-gray-200'
-                      : 'bg-[#161B22] text-white border-gray-700/50 hover:border-gray-600 hover:bg-[#1C2128]'
-                  }`}
+                  className={`${btn} bg-gray-900 text-white shadow-md hover:bg-gray-800 dark:bg-gray-800 dark:hover:bg-gray-700`}
                 >
-                  <FaGithub className="w-3.5 h-3.5" />
+                  <FaGithub className="h-4 w-4" aria-hidden="true" />
                   Source Code
                 </a>
               )}
               <Link
                 href={`/work/${post.slug}/details`}
-                className={`group w-full sm:w-auto flex justify-center items-center gap-2 px-5 py-2.5 font-semibold border transition-all hover:scale-[1.02] text-sm ${
-                  isLight
-                    ? 'bg-accent-600 text-white border-accent-700 hover:bg-accent-700 hover:border-accent-800'
-                    : 'bg-accent-600/80 text-white border-accent-600 hover:bg-accent-600 hover:border-accent-500'
-                }`}
+                className={`${btn} border border-gray-300 bg-white/70 text-gray-900 hover:bg-white dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10`}
               >
-                📄 View Full Document
+                <FiFileText className="h-4 w-4" aria-hidden="true" />
+                View Full Document
               </Link>
             </div>
           </motion.div>
 
-          {/* Hero image - browser frame */}
+          {/* Video / image in a browser frame */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <div className={`border shadow-xl overflow-hidden rounded-lg ${isLight ? 'bg-white border-gray-200' : 'bg-[#1C1C1C] border-gray-800'}`}>
-              <div className={`h-8 flex items-center px-3 gap-1.5 border-b ${isLight ? 'bg-gray-100 border-gray-200' : 'bg-[#2A2A2A] border-gray-800'}`}>
-                <div className="flex gap-1">
-                  <div className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-                  <div className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
-                  <div className="w-2 h-2 rounded-full bg-[#27C93F]" />
+            <div className="overflow-hidden rounded-2xl border border-accent-200/80 bg-white p-2 shadow-xl shadow-accent-600/10 dark:border-white/10 dark:bg-gray-900">
+              <div className="flex h-8 items-center gap-2 px-2">
+                <div className="flex gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
                 </div>
-                <div className="flex-1 mx-2">
-                  <div className={`text-[9px] font-mono ${isLight ? 'text-gray-500' : 'text-gray-500'}`}>
-                    {post.metadata.liveUrl ? new URL(post.metadata.liveUrl).hostname : 'localhost:3000'}
-                  </div>
-                </div>
+                <span className="truncate font-mono text-xs text-gray-600 dark:text-gray-400">{host}</span>
               </div>
-
-              <div className="relative aspect-[16/10] w-full group cursor-pointer bg-gray-900">
-                {post.metadata.video ? (
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
+                {m.video ? (
                   <video
                     controls
                     playsInline
                     preload="metadata"
-                    poster={post.metadata.videoPoster || post.metadata.images?.[0]}
-                    aria-label={post.metadata.title}
-                    className="absolute inset-0 w-full h-full object-contain bg-black"
+                    poster={m.videoPoster || m.images?.[0]}
+                    aria-label={m.title}
+                    className="absolute inset-0 h-full w-full bg-black object-contain"
                   >
-                    <source src={post.metadata.video} type="video/mp4" />
-                    {post.metadata.videoCaptions && (
-                      <track kind="captions" src={post.metadata.videoCaptions} srcLang="en" label="English" default />
-                    )}
+                    <source src={m.video} type="video/mp4" />
+                    {m.videoCaptions && <track kind="captions" src={m.videoCaptions} srcLang="en" label="English" default />}
                   </video>
-                ) : post.metadata.images && post.metadata.images.length > 0 ? (
+                ) : m.images && m.images.length > 0 ? (
                   <Image
-                    src={post.metadata.images[0]}
-                    alt={`${post.metadata.title} - ${post.metadata.summary}`}
+                    src={m.images[0]}
+                    alt={`${m.title} - ${m.summary}`}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 600px"
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 560px"
                     priority
                   />
                 ) : (
-                  <div className={`w-full h-full ${isLight ? 'bg-gray-100' : 'bg-gray-800'} flex items-center justify-center`}>
-                    <span className={isLight ? 'text-gray-400' : 'text-gray-600'}>No image available</span>
+                  <div className="flex h-full w-full items-center justify-center bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                    No image available
                   </div>
                 )}
               </div>
@@ -291,105 +293,66 @@ export default function ProjectDetailClient({
           </motion.div>
         </div>
 
-        {/* Content grid */}
-        <div className="grid lg:grid-cols-3 gap-12 lg:gap-20">
-          {/* Main content */}
-          <div className="lg:col-span-2 space-y-16">
-            {/* Project Overview */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className={`text-lg font-semibold mb-6 flex items-center gap-3 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                <span className={`w-1.5 h-8 bg-gradient-to-b ${accentColor}`} />
+        {/* Overview + Tech stack */}
+        <div className="grid gap-8 lg:grid-cols-[1fr_21rem] lg:gap-10">
+          <div className="min-w-0 space-y-12">
+            <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <h2 className="mb-5 flex items-center gap-3 text-xl font-semibold text-gray-900 dark:text-white">
+                <span className={`h-7 w-1.5 rounded-full bg-gradient-to-b ${accentColor}`} aria-hidden="true" />
                 Project Overview
               </h2>
-              <div className={`prose prose-lg max-w-none leading-relaxed ${isLight ? 'prose-gray text-gray-600' : 'prose-invert text-gray-300/90'}`}>
-                <p>{post.metadata.summary}</p>
-              </div>
+              {highlights.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+                  {highlights.map((h) => (
+                    <div key={h.title} className={`${glassCard} p-4`}>
+                      <h3 className="text-sm font-semibold leading-snug text-gray-900 dark:text-white">{h.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{h.text}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-base leading-relaxed text-gray-700 dark:text-gray-300">{m.summary}</p>
+              )}
             </motion.section>
 
-            {/* Technical Challenges */}
             {challenges.length > 0 && (
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className={`text-2xl font-bold mb-8 flex items-center gap-3 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  <span className={`w-1.5 h-8 bg-gradient-to-b ${accentColor}`} />
+              <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <h2 className="mb-5 flex items-center gap-3 text-xl font-semibold text-gray-900 dark:text-white">
+                  <span className={`h-7 w-1.5 rounded-full bg-gradient-to-b ${accentColor}`} aria-hidden="true" />
                   Technical Challenges
                 </h2>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid gap-3 md:grid-cols-2">
                   {challenges.map((challenge, index) => (
-                    <motion.div
-                      key={`challenge-${challenge.substring(0, 10)}-${index}`}
-                      whileHover={{ y: -5 }}
-                      className={`p-6 border transition-all group ${
-                        isLight
-                          ? 'bg-gray-50 border-gray-200 hover:bg-gray-100 hover:border-gray-300'
-                          : 'bg-black/40 border-white/10 hover:bg-black/60 hover:border-white/20'
-                      }`}
-                    >
-                      <div className={`mb-4 w-10 h-10 rounded-full bg-gradient-to-br border flex items-center justify-center transition-colors ${
-                        isLight
-                          ? 'from-gray-200 to-gray-100 border-gray-300 text-gray-600 group-hover:text-gray-900 group-hover:border-gray-400'
-                          : 'from-gray-800 to-black border-gray-700 text-gray-300 group-hover:text-white group-hover:border-gray-500'
-                      }`}>
-                        <span className="font-mono text-sm">{index + 1}</span>
-                      </div>
-                      <p className={`leading-relaxed text-sm ${isLight ? 'text-gray-600' : 'text-gray-300'}`}>
-                        {challenge}
-                      </p>
-                    </motion.div>
+                    <div key={`challenge-${challenge.substring(0, 10)}-${index}`} className={`${glassCard} flex gap-3 p-4`}>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-600 font-mono text-sm text-white">
+                        {index + 1}
+                      </span>
+                      <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">{challenge}</p>
+                    </div>
                   ))}
                 </div>
               </motion.section>
             )}
 
-            {/* Team Members */}
-            {post.metadata.team && post.metadata.team.length > 0 && (
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className={`text-2xl font-bold mb-8 flex items-center gap-3 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  <span className={`w-1.5 h-8 bg-gradient-to-b ${accentColor}`} />
+            {m.team && m.team.length > 0 && (
+              <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <h2 className="mb-5 flex items-center gap-3 text-xl font-semibold text-gray-900 dark:text-white">
+                  <span className={`h-7 w-1.5 rounded-full bg-gradient-to-b ${accentColor}`} aria-hidden="true" />
                   Team
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {post.metadata.team.map((member) => (
-                    <div
-                      key={member.name}
-                      className={`flex items-center gap-4 p-5 border transition-all ${
-                        isLight
-                          ? 'bg-gray-50 border-gray-200 hover:bg-gray-100 hover:border-gray-300'
-                          : 'bg-black/40 border-white/10 hover:bg-black/60 hover:border-white/20'
-                      }`}
-                    >
-                      <Image
-                        src={member.avatar}
-                        alt={member.name}
-                        width={48}
-                        height={48}
-                        className="rounded-full border shrink-0 border-gray-200 dark:border-gray-700"
-                      />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {m.team.map((member) => (
+                    <div key={member.name} className={`${glassCard} flex items-center gap-4 p-4`}>
+                      <Image src={member.avatar} alt={member.name} width={48} height={48} className="shrink-0 rounded-full border border-gray-200 dark:border-gray-700" />
                       <div className="min-w-0">
                         {member.linkedIn ? (
-                          <a
-                            href={member.linkedIn}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`text-sm font-semibold block hover:text-accent-600 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}
-                          >
+                          <a href={member.linkedIn} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-gray-900 transition-colors hover:text-accent-700 dark:text-white dark:hover:text-accent-300">
                             {member.name}
                           </a>
                         ) : (
-                          <p className={`text-sm font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>{member.name}</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">{member.name}</p>
                         )}
-                        <p className="text-xs text-gray-500 mt-0.5">{member.role}</p>
+                        <p className="mt-0.5 text-xs text-gray-700 dark:text-gray-400">{member.role}</p>
                       </div>
                     </div>
                   ))}
@@ -399,62 +362,53 @@ export default function ProjectDetailClient({
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-8">
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="sticky top-32"
-            >
-              {/* Tech Stack */}
-              <div className={`backdrop-blur-xl border p-8 shadow-xl mb-8 ${
-                isLight ? 'bg-white/80 border-gray-200' : 'bg-black/40 border-white/10'
-              }`}>
-                <h3 className={`text-base font-semibold mb-6 flex items-center gap-2 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  <LuLayers className={`w-5 h-5 ${isLight ? 'text-accent-600' : 'text-accent-400'}`} />
+          <motion.aside
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-4 lg:sticky lg:top-28 lg:self-start"
+          >
+            {technologies.length > 0 && (
+              <div className={`${glassCard} p-5`}>
+                <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white">
+                  <LuLayers className="h-5 w-5 text-accent-600 dark:text-accent-400" aria-hidden="true" />
                   Tech Stack
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {technologies.map((tech) => (
-                    <div
+                    <li
                       key={tech}
-                      className={`flex items-center gap-2 px-3 py-2 border transition-all cursor-default group ${
-                        isLight
-                          ? 'bg-gray-50 border-gray-200 hover:bg-gray-100 hover:border-gray-300'
-                          : 'bg-black/40 border-white/10 hover:bg-black/60 hover:border-white/20'
-                      }`}
+                      className="rounded-lg border border-accent-200 bg-white/80 px-2.5 py-1 text-xs font-medium text-gray-800 dark:border-white/10 dark:bg-white/5 dark:text-gray-200"
                     >
-                      <span className={`text-sm font-medium ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>{tech}</span>
-                    </div>
+                      {tech}
+                    </li>
                   ))}
-                </div>
+                </ul>
+                {m.facts && m.facts.length > 0 && (
+                  <p className="mt-4 border-t border-accent-200/70 pt-3 text-xs leading-relaxed text-gray-700 dark:border-white/10 dark:text-gray-400">
+                    {m.facts.join(' • ')}
+                  </p>
+                )}
               </div>
+            )}
 
-              {/* Status */}
-              <div className={`backdrop-blur-xl border p-8 shadow-xl ${
-                isLight
-                  ? 'bg-gradient-to-br from-white/80 to-gray-50/80 border-gray-200'
-                  : 'bg-black/40 border-white/10'
-              }`}>
-                <h3 className={`text-base font-semibold mb-6 flex items-center gap-2 ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  <FiCheckCircle className={`w-5 h-5 ${isLight ? 'text-green-600' : 'text-green-400'}`} />
-                  Status
-                </h3>
-                <div className="space-y-6">
-                  <div className={`relative pl-6 border-l ${isLight ? 'border-gray-200' : 'border-white/10'}`}>
-                    <div className={`absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-green-500 ring-4 ${isLight ? 'ring-white' : 'ring-[#0D1117]'}`} />
-                    <p className="text-xs text-gray-500 font-mono uppercase mb-1">Current Status</p>
-                    <p className={`font-medium ${isLight ? 'text-gray-900' : 'text-white'}`}>Completed & Live</p>
-                  </div>
-                  <div className={`relative pl-6 border-l ${isLight ? 'border-gray-200' : 'border-white/10'}`}>
-                    <div className={`absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-gray-400 ring-4 ${isLight ? 'ring-white' : 'ring-[#0D1117]'}`} />
-                    <p className="text-xs text-gray-500 font-mono uppercase mb-1">Published</p>
-                    <p className={`font-medium ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>{publishDate}</p>
-                  </div>
+            <div className={`${glassCard} p-5`}>
+              <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white">
+                <FiCheckCircle className="h-5 w-5 text-green-700 dark:text-green-400" aria-hidden="true" />
+                Status
+              </h3>
+              <dl className="space-y-2 text-sm">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-gray-700 dark:text-gray-400">Current</dt>
+                  <dd className="font-medium text-gray-900 dark:text-white">Completed &amp; Live</dd>
                 </div>
-              </div>
-            </motion.div>
-          </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-gray-700 dark:text-gray-400">Published</dt>
+                  <dd className="font-medium text-gray-900 dark:text-white">{publishDate}</dd>
+                </div>
+              </dl>
+            </div>
+          </motion.aside>
         </div>
 
         {/* Next Project */}
@@ -463,26 +417,19 @@ export default function ProjectDetailClient({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`mt-32 border-t pt-16 ${isLight ? 'border-gray-200' : 'border-white/10'}`}
+            className="mt-16 border-t border-accent-200/70 pt-10 dark:border-white/10"
           >
-            <div className="text-center mb-12">
-              <p className={`mb-2 ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>Continue Exploring</p>
-              <h2 className={`text-2xl md:text-3xl font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>Next Project</h2>
-            </div>
-
-            <Link href={`/work/${nextPost.slug}`} className="block group">
-              <div className={`relative overflow-hidden border ${isLight ? 'bg-white border-gray-200' : 'bg-[#161B22] border-white/10'}`}>
-                <div className="grid md:grid-cols-2">
-                  <div className={`relative aspect-video md:aspect-auto p-8 md:p-12 flex flex-col justify-center ${isLight ? 'bg-gray-50' : 'bg-gray-900/50'}`}>
-                    <span className={`font-mono text-sm mb-3 group-hover:underline ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>
-                      View Details →
-                    </span>
-                    <h3 className={`text-3xl md:text-4xl font-bold mb-4 group-hover:text-accent-600 transition-colors ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                      {nextPost.title}
-                    </h3>
-                  </div>
-                </div>
+            <Link
+              href={`/work/${nextPost.slug}`}
+              className={`${glassCard} group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-white dark:hover:bg-white/[0.08] md:p-6`}
+            >
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-700 dark:text-gray-400">Next Project</p>
+                <h3 className="mt-1 text-lg font-semibold text-gray-900 transition-colors group-hover:text-accent-700 dark:text-white dark:group-hover:text-accent-300 md:text-xl">
+                  {nextPost.title}
+                </h3>
               </div>
+              <FiArrowRight className="h-5 w-5 shrink-0 text-gray-700 transition-transform group-hover:translate-x-1 dark:text-gray-300" aria-hidden="true" />
             </Link>
           </motion.div>
         )}

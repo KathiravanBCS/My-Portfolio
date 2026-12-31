@@ -26,6 +26,12 @@ type Metadata = {
   video?: string;
   videoPoster?: string;
   videoCaptions?: string;
+  // Optional detail-page extras (all derived from existing fields when absent)
+  tagline?: string;
+  pill?: string;
+  chips?: string[];
+  highlights?: { title: string; text: string }[];
+  facts?: string[];
 };
 
 function getMDXFiles(dir: string) {
@@ -60,6 +66,11 @@ function readMDXFile(filePath: string) {
     video: data.video || "",
     videoPoster: data.videoPoster || "",
     videoCaptions: data.videoCaptions || "",
+    tagline: data.tagline || "",
+    pill: data.pill || "",
+    chips: data.chips || [],
+    highlights: data.highlights || [],
+    facts: data.facts || [],
   };
 
   return { metadata, content };
